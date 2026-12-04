@@ -13,7 +13,8 @@ const ETUDES = {
       doc: { type:"annonce", titre:"Men wanted",
         lignes:["for hazardous journey. Low wages, bitter cold, long hours of complete darkness. Safe return doubtful. Honour and recognition in event of success."],
         signature:"Ernest Shackleton · 4 Burlington st.",
-        legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition." },
+        legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition.",
+        figures:[{src:"documents/exploration/endurance-ad.jpg", alt:"L'annonce originale « Men wanted » de Shackleton", legende:"The original document."}] },
       etapes: [
         { titre:"Guess who?", icone:"🔮", activites: [
           { type:"qcm", titre:"1. Great explorers", consigne:"Warm-up : qui a fait quoi ?", items:[
@@ -82,7 +83,8 @@ const ETUDES = {
         {p:"All hands are beginning to feel the restriction of being confined on board. It is a good thing that permission has now been given for members to go out on the floe again for exercise."},
         {p:"Another emperor penguin was secured today. Poor things they have to pay dearly for their inquisitiveness. They come walking towards us in a dignified manner probably believing the ship to be a rock & us penguins."},
         {h:"Tuesday, 26 October 1915"},
-        {p:"In view of having to abandon the ship we lowered three boats onto the floe, sledges & stores, but slept quietly enough on board for the night of the 26th to 27th."} ]},
+        {p:"In view of having to abandon the ship we lowered three boats onto the floe, sledges & stores, but slept quietly enough on board for the night of the 26th to 27th."} ],
+        figures:[{src:"documents/exploration/carte-endurance.jpg", alt:"Carte de l'Imperial Trans-Antarctic Expedition : trajet de l'Endurance, dérive sur la glace, Elephant Island et South Georgia, avec les dates.", legende:"Map · Imperial Trans-Antarctic Expedition, from Endurance's arrest to final rescue."}] },
       etapes: [
         { titre:"Before reading", icone:"🔮", activites: [
           { type:"relie", titre:"Match the words and their definitions", paires:[
@@ -104,7 +106,7 @@ const ETUDES = {
             {q:"7 August 1915", r:"Life on board and curious penguins"},
             {q:"26 October 1915", r:"Getting ready to abandon the ship"} ]},
           { type:"clic", titre:"3. Feelings and difficulties", consigne:"Clique sur les mots qui montrent que le voyage est difficile et que Lee souffre.", cibles:["seasick","homesick","misery","suicidal","mad","restriction","confined","abandon"], bonus:["sink","dearly","slow"] },
-          { type:"ordre", titre:"4. The map: put the journey in order", consigne:"Sur la carte du voyage, on trouve ces étapes. Remets-les dans l'ordre chronologique.", items:[
+          { type:"ordre", titre:"4. The map: put the journey in order", consigne:"Regarde la carte sous le journal : on y trouve ces étapes. Remets-les dans l'ordre chronologique.", items:[
             "18 January 1915: the Endurance is trapped in the ice.",
             "27 October 1915: the Endurance is crushed by the ice.",
             "21 November 1915: the Endurance sinks.",
@@ -234,7 +236,9 @@ const ETUDES = {
         {h:"New images show remarkable state of preservation of Ernest Shackleton's ship"},
         {p:"Composite images of Endurance compiled from 25,000 digital scans mapped by underwater robots."},
         {p:"(Video) 3D scan reveals Sir Ernest Shackleton's ship Endurance in extraordinary detail."},
-        {p:"More than a century after it sank below the icy Weddell Sea in Antarctica, forcing its crew to embark on one of the most celebrated survival quests in history, new images have revealed the remarkable state of preservation of Ernest Shackleton's ship Endurance."} ]},
+        {p:"More than a century after it sank below the icy Weddell Sea in Antarctica, forcing its crew to embark on one of the most celebrated survival quests in history, new images have revealed the remarkable state of preservation of Ernest Shackleton's ship Endurance."} ],
+        figures:[{src:"documents/exploration/guardian-3d-endurance.jpg", alt:"Capture de l'article du Guardian : image 3D de l'épave de l'Endurance au fond de la mer.", legende:"Screenshot of the article (with the 3D image of the wreck)."}],
+        source:{texte:"The Guardian, Esther Addley, « New images show remarkable state of preservation of Ernest Shackleton's ship », 10 October 2024", lien:"https://www.theguardian.com/world/2024/oct/10/new-images-show-remarkable-state-of-preservation-of-ernest-shackletons-ship"} },
       etapes: [
         { titre:"Anticipation", icone:"🔮", activites: [
           { type:"questions", titre:"“3D scans reconstitution”", consigne:"Avant de lire : à quoi peuvent servir des scans en 3D ?", items:[

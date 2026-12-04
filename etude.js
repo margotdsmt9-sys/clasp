@@ -16,7 +16,14 @@
   // Découpe un texte en mots cliquables
   const motsCliquables = t => echap(t).replace(/[A-Za-z][A-Za-z’'\-]*/g, m=>`<span class="et-w" data-w="${nmot(m)}">${m}</span>`);
   // Le document lui-même
+  // Images et source ajoutées à n'importe quel document (figures:[{src,alt,legende}], source:{texte,lien})
   function htmlDocument(){
+    const d = D.doc;
+    const figs = (d.figures||[]).map(f=>`<figure class="et-figure et-fig-plus"><img src="${f.src}" alt="${echap(f.alt||'')}" loading="lazy">${f.legende?`<figcaption>${echap(f.legende)}</figcaption>`:''}</figure>`).join('');
+    const src = d.source ? `<p class="et-source">📎 Source : ${echap(d.source.texte)}${d.source.lien?` · <a href="${d.source.lien}" target="_blank" rel="noopener">lire l'article en ligne ↗</a>`:''}</p>` : '';
+    return htmlDocBase() + figs + src;
+  }
+  function htmlDocBase(){
     const d = D.doc;
     if(d.type==='texte') return `<div class="et-texte">${d.parties.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
     if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
