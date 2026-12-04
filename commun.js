@@ -46,8 +46,7 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
 (function(){
   const z=document.getElementById('niveaux'); if(!z) return;
   const th=COURS[NIV][TH];
-  z.outerHTML=`<div class="ariane">Cours › ${NIVEAUX[NIV].nom} › ${th.titre}</div>
-   <div class="niveaux">${Object.entries(NIVEAUX).map(([k,n])=>`<a href="${lien(PAGE,k,themesTries(k)[0][0])}" class="${k===NIV?'actif':''}">${n.nom} · ${n.titre}</a>`).join('')}</div>
+  z.outerHTML=`<div class="ariane">Cours › <a href="niveau.html?niveau=${NIV}">${NIVEAUX[NIV].nom}</a> › ${th.titre}</div>
    <div class="niveaux themes">${themesTries(NIV).map(([t,x])=>`<a href="${lien(PAGE,NIV,t)}" class="${t===TH?'actif':''}">${x.titre}</a>`).join('')}</div>
    <div class="rubriques">${RUBRIQUES.map(([h,x,c])=>`<a href="${lien(h)}" class="r-${c}${h===PAGE?' actif':''}">${x}</a>`).join('')}</div>`;
   const rc=RUBRIQUES.find(r=>r[0]===PAGE); if(rc) document.body.classList.add('page-'+rc[2]);
@@ -67,8 +66,6 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
   const n=NIVEAUX[NIV];
   document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=n.nom+' · '+n.titre);
   document.title=`${n.nom} · Clasp`;
-  const autres=document.getElementById('niv-autres');
-  if(autres) autres.innerHTML=Object.entries(NIVEAUX).map(([k,x])=>`<a href="niveau.html?niveau=${k}" class="${k===NIV?'actif':''}">${x.nom} · ${x.titre}</a>`).join('');
   z.innerHTML=themesTries(NIV).map(([t,th],i)=>`<a class="carte theme-carte" href="${lien('vocabulaire.html',NIV,t)}">
     <div class="theme-num">Thème ${i+1} ${pointsDiff(NIV,t)}</div><h2>${th.titre}</h2>
     ${th.resume?`<p><strong>📚 Vocabulaire :</strong> ${th.resume.voc}</p><p><strong>✏️ Grammaire :</strong> ${th.resume.gram}</p>`:''}
