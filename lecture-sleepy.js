@@ -5,7 +5,6 @@ LECTURES.b1.push({
   titre: "The Legend of Sleepy Hollow",
   auteur: "Washington Irving · adaptation VOA Learning English",
   duree: "9 min",
-  image: "images/sleepy-hollow.jpg",
   source: "Texte : VOA Learning English (voanews.com), domaine public.",
   texte: `Today's story is called "The Legend of Sleepy Hollow." It is about something strange that happened long ago in a [valley|vallée] called "Sleepy Hollow".
 The valley known as Sleepy Hollow hides from the world in the high hills of New York state. There are many stories told about the quiet valley. But the story that people believe most is about a man who rides a horse at night. The story says the man died many years ago during the American revolutionary war. His head was shot off. Every night he rises from his [burial place|tombe], jumps on his horse and rides through the valley looking for his lost head.
