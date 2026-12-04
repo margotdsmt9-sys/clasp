@@ -1,18 +1,49 @@
-// Documents d'étude du thème : la liste est dans data.js (champ documents de chaque thème)
+// Page d'accueil d'un thème : le parcours des documents d'étude (chronologie fléchée, dans l'ordre),
+// et sur le côté droit les autres rubriques (vocabulaire, grammaire, exercices, quiz, fiche à imprimer).
+// La liste des documents est dans data.js (champ documents de chaque thème), les icônes dans etudes-data.js.
 (function(){
   const T = COURS[NIV][TH], docs = T.documents || [], z = document.getElementById('docs');
-  const ico = l => /\.pdf$/i.test(l) ? '📕' : /\.(docx?|odt)$/i.test(l) ? '📘' : /\.(pptx?|odp)$/i.test(l) ? '📙' : /\.(png|jpe?g|webp)$/i.test(l) ? '🖼️' : '🔗';
-  let html = T.introDocs ? `<p class="astuce">🧭 ${T.introDocs}</p>` : '';
-  html += '<div class="cartes docs">';
-  // Un document avec une page d'étude (champ etude) s'ouvre dans le site ; les autres ouvrent le fichier ou le lien
-  html += docs.map(d=>d.etude
-    ? `<div class="carte doc doc-etude"><div class="emoji">📖</div><h2>${d.titre}</h2>${d.desc?`<p>${d.desc}</p>`:''}<a class="btn" href="etude.html?niveau=${NIV}&theme=${TH}&doc=${d.etude}">Étudier le document →</a>${d.pdf?`<a class="doc-ouvrir" href="${d.pdf}" target="_blank" rel="noopener">⬇️ Télécharger le PDF</a>`:''}</div>`
-    : `<a class="carte doc" href="${d.lien}" target="_blank" rel="noopener"><div class="emoji">${ico(d.lien)}</div><h2>${d.titre}</h2>${d.desc?`<p>${d.desc}</p>`:''}<span class="doc-ouvrir">Ouvrir →</span></a>`).join('');
-  // Fiche générée automatiquement à partir du vocabulaire du thème
-  html += `<div class="carte doc"><div class="emoji">🖨️</div><h2>Fiche de vocabulaire</h2><p>Tous les mots du thème, prêts à imprimer.</p><button class="btn" id="imprimer">Imprimer la fiche</button></div>`;
-  html += '</div>';
-  if(!docs.length) html += `<p class="astuce">💡 D'autres documents d'étude seront bientôt ajoutés pour ce thème.</p>`;
-  html += `<div id="fiche" class="fiche"><h2>Clasp · ${NIVEAUX[NIV].nom} · ${T.titre} — Vocabulaire</h2>${Object.entries(T.vocab).map(([g,m])=>`<h3>${g}</h3><table>${m.map(([en,fr])=>`<tr><td>${en}</td><td>${fr}</td></tr>`).join('')}</table>`).join('')}</div>`;
-  z.innerHTML = html;
+  const lot = (typeof ETUDES!=='undefined' && ETUDES[NIV+'-'+TH]) || {};
+  const vu = id => { try{ return localStorage.getItem(`clasp-vu-${NIV}-${TH}-${id}`)==='1'; }catch(e){ return false; } };
+  const icoLien = l => /youtu|vimeo|video/i.test(l) ? '🎬' : /\.(png|jpe?g|webp)$/i.test(l) ? '🖼️' : '🔗';
+  document.querySelectorAll('.titre-theme').forEach(e=>e.textContent = T.titre);
+
+  // ===== Le parcours (colonne de gauche) =====
+  let etapes = docs.map((d,i)=>{
+    const E = d.etude ? lot[d.etude] : null, fait = d.etude && vu(d.etude);
+    const icone = (E && E.icone) || (d.etude ? '📖' : icoLien(d.lien||''));
+    const href = d.etude ? `etude.html?niveau=${NIV}&theme=${TH}&doc=${d.etude}` : d.lien;
+    const cible = d.etude ? '' : ' target="_blank" rel="noopener"';
+    return `<a class="etape${fait?' etape-faite':''}" href="${href}"${cible}>
+      <span class="etape-num">${fait?'✓':i+1}</span>
+      <span class="etape-ico">${icone}</span>
+      <span class="etape-txt"><span class="etape-label">Document ${i+1}${fait?' · étudié':''}</span><strong>${d.titre}</strong>${d.desc?`<span class="etape-desc">${d.desc}</span>`:''}</span>
+      <span class="etape-go">${d.etude?(fait?'Revoir':'Commencer'):'Ouvrir'} →</span></a>`;
+  });
+  // Sans documents d'étude : le parcours passe par les rubriques du thème
+  if(!docs.length) etapes = [['vocabulaire.html','📚','Apprendre le vocabulaire','Les mots du thème, à écouter et à mémoriser.'],
+    ['grammaire.html','✏️','Comprendre la grammaire','Les règles du thème expliquées pas à pas.'],
+    ['exercices.html','📝','S\'entraîner','Des exercices corrigés, rangés par catégorie.']]
+    .map(([h,ic,t,ds],i)=>`<a class="etape" href="${lien(h)}"><span class="etape-num">${i+1}</span><span class="etape-ico">${ic}</span><span class="etape-txt"><span class="etape-label">Étape ${i+1}</span><strong>${t}</strong><span class="etape-desc">${ds}</span></span><span class="etape-go">Commencer →</span></a>`);
+  const fleche = '<div class="etape-fleche" aria-hidden="true"><span></span>▼</div>';
+  const parcours = `<div class="parcours">${etapes.join(fleche)}${fleche}
+    <a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><strong>${docs.length?'Bravo, tu as fini le parcours !':'Dernière étape : se tester'}</strong><span class="etape-desc">Vérifie tes connaissances avec le quiz du thème.</span></span><span class="etape-go">Faire le quiz →</span></a>
+    ${docs.length?'':'<p class="astuce">💡 Les documents d\'étude de ce thème arrivent bientôt.</p>'}</div>`;
+
+  // ===== Les rubriques (colonne de droite) =====
+  const nbMots = Object.values(T.vocab||{}).reduce((n,g)=>n+g.length,0);
+  const nbQuiz = Object.values(T.quiz||{}).reduce((n,g)=>n+g.length,0);
+  const nbEx = (T.exercices||[]).length;
+  const cote = `<aside class="cote" aria-label="Rubriques du thème">
+    <p class="cote-titre">Les rubriques du thème</p>
+    <a class="cote-lien r-voc" href="${lien('vocabulaire.html')}"><span class="cote-ico">📚</span><span><strong>Vocabulaire</strong><small>${nbMots} mots à écouter et retenir</small></span></a>
+    <a class="cote-lien r-gram" href="${lien('grammaire.html')}"><span class="cote-ico">✏️</span><span><strong>Grammaire</strong><small>${T.resume?T.resume.gram:'Les règles du thème'}</small></span></a>
+    <a class="cote-lien r-ex" href="${lien('exercices.html')}"><span class="cote-ico">📝</span><span><strong>Exercices</strong><small>${nbEx} exercices corrigés</small></span></a>
+    <a class="cote-lien r-quiz" href="${lien('quiz.html')}"><span class="cote-ico">🎯</span><span><strong>Quiz</strong><small>${nbQuiz} questions</small></span></a>
+    <button class="cote-lien cote-imprimer" id="imprimer" type="button"><span class="cote-ico">🖨️</span><span><strong>Fiche de vocabulaire</strong><small>Tous les mots, à imprimer</small></span></button>
+  </aside>`;
+
+  z.innerHTML = `<div class="theme-page">${parcours}${cote}</div>
+    <div id="fiche" class="fiche"><h2>Clasp · ${NIVEAUX[NIV].nom} · ${T.titre} — Vocabulaire</h2>${Object.entries(T.vocab).map(([g,m])=>`<h3>${g}</h3><table>${m.map(([en,fr])=>`<tr><td>${en}</td><td>${fr}</td></tr>`).join('')}</table>`).join('')}</div>`;
   document.getElementById('imprimer').onclick = () => window.print();
 })();

@@ -11,7 +11,7 @@ const _p = new URLSearchParams(location.search);
 const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get('niveau') : 'a1';
 const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
 const PAGE = location.pathname.split('/').pop() || 'index.html';
-const RUBRIQUES = [["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"],["documents.html","📄 Documents d'étude","doc"]];
+const RUBRIQUES = [["documents.html","🧭 Parcours","doc"],["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"]];
 const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
 // Thèmes d'un niveau, du plus facile au plus difficile (champ difficulte de data.js)
 const themesTries = k => Object.entries(COURS[k]).sort((a,b)=>(a[1].difficulte||99)-(b[1].difficulte||99));
@@ -25,7 +25,7 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
     cols+=`<div class="col"><a class="col-titre" href="niveau.html?niveau=${k}">${n.nom}<span>${n.titre}</span></a>`;
     for(const [t,th] of themesTries(k)){
       const ici = enCours && NIV===k && TH===t;
-      cols+=`<a href="${lien(ici?PAGE:'vocabulaire.html',k,t)}" class="theme-lien${ici?' actif':''}">${th.titre}</a>`;
+      cols+=`<a href="${lien(ici?PAGE:'documents.html',k,t)}" class="theme-lien${ici?' actif':''}">${th.titre}</a>`;
     }
     cols+='</div>';
   }
@@ -57,7 +57,7 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
 (function(){
   const z=document.getElementById('niv-cartes'); if(!z) return;
   z.innerHTML=Object.entries(NIVEAUX).map(([k,n])=>`<div class="carte niv-carte"><a class="niv-tete" href="niveau.html?niveau=${k}"><div class="niv-code">${n.nom}</div><h2>${n.titre}</h2></a>`+
-    `<div class="niv-themes">${themesTries(k).map(([t,th])=>`<a class="theme-mini" href="${lien('vocabulaire.html',k,t)}"><strong>${th.titre}</strong>${pointsDiff(k,t)}${th.resume?`<span>${th.resume.gram}</span>`:''}</a>`).join('')}</div>`+
+    `<div class="niv-themes">${themesTries(k).map(([t,th])=>`<a class="theme-mini" href="${lien('documents.html',k,t)}"><strong>${th.titre}</strong>${pointsDiff(k,t)}${th.resume?`<span>${th.resume.gram}</span>`:''}</a>`).join('')}</div>`+
     `<a class="btn btn-clair niv-voir" href="niveau.html?niveau=${k}">Voir les thèmes ${n.nom} →</a></div>`).join('');
 })();
 // Page d'un niveau (niveau.html) : les thèmes, du plus facile au plus difficile
@@ -66,7 +66,7 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
   const n=NIVEAUX[NIV];
   document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=n.nom+' · '+n.titre);
   document.title=`${n.nom} · Clasp`;
-  z.innerHTML=themesTries(NIV).map(([t,th],i)=>`<a class="carte theme-carte" href="${lien('vocabulaire.html',NIV,t)}">
+  z.innerHTML=themesTries(NIV).map(([t,th],i)=>`<a class="carte theme-carte" href="${lien('documents.html',NIV,t)}">
     <div class="theme-num">Thème ${i+1} ${pointsDiff(NIV,t)}</div><h2>${th.titre}</h2>
     ${th.resume?`<p><strong>📚 Vocabulaire :</strong> ${th.resume.voc}</p><p><strong>✏️ Grammaire :</strong> ${th.resume.gram}</p>`:''}
     <span class="theme-go">Commencer le thème →</span></a>`).join('');

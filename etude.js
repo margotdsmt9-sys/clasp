@@ -6,7 +6,7 @@
   const docId = new URLSearchParams(location.search).get('doc');
   const lot = (typeof ETUDES!=='undefined' && ETUDES[NIV+'-'+TH]) || {};
   const D = lot[docId];
-  if(!D){ z.innerHTML = `<p class="astuce">Ce document n'existe pas. <a href="${lien('documents.html')}">Retour aux documents d'étude</a></p>`; return; }
+  if(!D){ z.innerHTML = `<p class="astuce">Ce document n'existe pas. <a href="${lien('documents.html')}">Retour au parcours du thème</a></p>`; return; }
   const T = COURS[NIV][TH];
   const echap = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const norm = s => String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
@@ -204,14 +204,19 @@
   // ===== Assemblage de la page =====
   document.title = D.titre+' · Clasp'; document.body.classList.add('page-doc');
   const voc = T.vocab[D.vocab]||[];
-  z.innerHTML = `<p class="ariane"><a href="${lien('documents.html')}">← Documents d'étude</a></p>
+  z.innerHTML = `<p class="ariane"><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p>
     <h1>${D.icone||'📄'} ${echap(D.titre)}</h1><p class="et-intro">${echap(D.intro||'')}</p>
     <nav class="et-sommaire">${D.etapes.map((e,i)=>`<a href="#etape-${i}">${e.icone||''} ${echap(e.titre)}</a>`).join('')}</nav>
     <section class="regle et-doc" id="et-doc"><h2>📄 Le document</h2>${htmlDocument()}
       ${D.pdf?`<p class="et-pdf">${D.pdf.map(p=>`<a class="btn btn-clair" href="${p.lien}" target="_blank" rel="noopener">⬇️ ${echap(p.titre)}</a>`).join(' ')}</p>`:''}</section>
     <section class="regle et-voc"><h2>📚 Vocabulaire du document</h2><p>Ces mots sont aussi dans l'onglet <a href="${lien('vocabulaire.html')}">Vocabulaire</a> du thème. Clique sur 🔊 pour les écouter.</p>
       <table>${voc.map(([en,fr])=>`<tr><td><button class="et-petit" aria-label="Écouter">🔊</button> ${echap(en)}</td><td>${echap(fr)}</td></tr>`).join('')}</table></section>`+
-    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}</div>`).join('')}</section>`).join('');
+    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}</div>`).join('')}</section>`).join('') + (()=>{
+      // Document suivant dans le parcours du thème
+      const L=(T.documents||[]).filter(d=>d.etude), k=L.findIndex(d=>d.etude===docId), s=L[k+1];
+      return `<div class="et-suivant">${s?`<a class="etape" href="etude.html?niveau=${NIV}&theme=${TH}&doc=${s.etude}"><span class="etape-num">${k+2}</span><span class="etape-txt"><span class="etape-label">Document suivant</span><strong>${echap(s.titre)}</strong></span><span class="etape-go">Continuer →</span></a>`
+        :`<a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><span class="etape-label">Dernier document terminé</span><strong>Teste-toi avec le quiz du thème</strong></span><span class="etape-go">Faire le quiz →</span></a>`}
+        <p><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p></div>`; })();
   z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
   z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });
 })();
@@ -222,6 +227,7 @@
   const T = COURS[NIV][TH];
   const DD = ((typeof ETUDES!=='undefined' && ETUDES[NIV+'-'+TH]) || {})[new URLSearchParams(location.search).get('doc')];
   const DOC_TITRE = (DD && DD.titre) || T.titre;
+  try{ localStorage.setItem(`clasp-vu-${NIV}-${TH}-${new URLSearchParams(location.search).get('doc')}`,'1'); }catch(e){}
   zone.insertAdjacentHTML('afterbegin','<p class="et-aide gv-astuce">💡 Clique sur un mot du document pour l\'écouter, l\'ajouter à ton carnet ou ouvrir la fiche de grammaire.</p>');
   const echapG = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const base = s => s.toLowerCase().replace(/[’]/g,"'").replace(/\(.*?\)/g,'').replace(/^(to|a|an|the)\s+/,'').trim();
