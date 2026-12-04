@@ -98,3 +98,4 @@
 /* Images ajoutées sous un document + source */
 .et-fig-plus{margin-top:1rem}.et-fig-plus img{max-width:720px;margin:0 auto}
 .et-source{font-size:.9rem;margin-top:.8rem;color:var(--texte-doux)}.et-source a{font-weight:600}
+#et-doc .et-w{cursor:pointer}#et-doc .et-w:hover{background:rgba(95,127,160,.15)}#et-doc .et-w.gv-choisi{background:rgba(95,127,160,.28)}

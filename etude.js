@@ -215,3 +215,52 @@
   z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
   z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });
 })();
+
+// ===== Clic sur un mot du document : traduction (si connue), ajout au carnet, fiche de grammaire =====
+(function(){
+  const zone = document.getElementById('et-doc'); if(!zone) return;
+  const T = COURS[NIV][TH];
+  const DD = ((typeof ETUDES!=='undefined' && ETUDES[NIV+'-'+TH]) || {})[new URLSearchParams(location.search).get('doc')];
+  const DOC_TITRE = (DD && DD.titre) || T.titre;
+  zone.insertAdjacentHTML('afterbegin','<p class="et-aide gv-astuce">💡 Clique sur un mot du document pour l\'écouter, l\'ajouter à ton carnet ou ouvrir la fiche de grammaire.</p>');
+  const echapG = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const base = s => s.toLowerCase().replace(/[’]/g,"'").replace(/\(.*?\)/g,'').replace(/^(to|a|an|the)\s+/,'').trim();
+  // Traduction tirée du vocabulaire du thème, quand le mot y figure
+  function traduction(mot){
+    const m = base(mot);
+    for(const g of Object.values(T.vocab||{})) for(const [en,fr] of g){ if(en.split('/').map(base).some(x=>x===m || x===m.replace(/s$/,''))) return fr; }
+    return '';
+  }
+  // Phrase qui contient le mot cliqué
+  function phraseDe(span){
+    const p = span.closest('p,li,.et-carte') || span.parentElement, t = p.textContent;
+    let off = 0; for(const n of p.querySelectorAll('.et-w')){ const k = t.indexOf(n.textContent, off); if(n===span){ off=k; break; } off = k + n.textContent.length; }
+    const avant = t.slice(0, off), apres = t.slice(off);
+    const d = Math.max(avant.lastIndexOf('.'), avant.lastIndexOf('!'), avant.lastIndexOf('?'));
+    const f = apres.search(/[.!?]/);
+    return (avant.slice(d+1) + (f<0 ? apres : apres.slice(0, f+1))).trim();
+  }
+  let bulle = null;
+  const fermer = () => { if(bulle){ bulle.remove(); bulle=null; } zone.querySelectorAll('.et-w.gv-choisi').forEach(e=>e.classList.remove('gv-choisi')); };
+  zone.addEventListener('click', e=>{
+    const s = e.target.closest('.et-w'); if(!s) return;
+    e.stopPropagation(); fermer(); s.classList.add('gv-choisi');
+    const mot = s.textContent.replace(/^[’']+|[’']+$/g,''), phrase = phraseDe(s), fr = traduction(mot);
+    const gram = (typeof GRAMMAIRE_VOLANTE!=='undefined') ? GRAMMAIRE_VOLANTE.boutons(mot, phrase, NIV) : '';
+    const dansCarnet = typeof CARNET!=='undefined' && CARNET.a(mot);
+    bulle = document.createElement('div'); bulle.className = 'gv-bulle';
+    bulle.innerHTML = `<span class="gv-mot">${echapG(mot)}</span>${fr?`<span class="gv-fr">${echapG(fr)}</span>`:''}
+      <div class="gv-actions"><button type="button" class="gv-act" data-x="ecoute">🔊</button>${typeof CARNET!=='undefined'?(dansCarnet?'<span class="gv-ok">✓ Déjà dans ton carnet</span>':'<button type="button" class="gv-act" data-x="carnet">＋ Carnet</button>'):''}</div>
+      ${gram?`<div>${gram}</div>`:'<span class="gv-sans">Pas de fiche de grammaire pour ce mot.</span>'}`;
+    document.body.appendChild(bulle);
+    const r = s.getBoundingClientRect(), bw = Math.min(300, innerWidth-16);
+    bulle.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - bw - 8)) + 'px';
+    bulle.style.top = (r.bottom + scrollY + 6) + 'px';
+    bulle.addEventListener('click', ev=>ev.stopPropagation());
+    bulle.querySelector('[data-x=ecoute]').onclick = () => parler(mot);
+    const bc = bulle.querySelector('[data-x=carnet]');
+    if(bc) bc.onclick = () => { CARNET.ajouter({mot, fr, phrase, texte:DOC_TITRE, lien:location.pathname.split('/').pop()+location.search}); bc.outerHTML = `<span class="gv-ok">✓ Ajouté au carnet${fr?'':' : complète la traduction dans ton carnet'}</span>`; };
+  });
+  document.addEventListener('click', e=>{ if(bulle && !bulle.contains(e.target)) fermer(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') fermer(); });
+})();
