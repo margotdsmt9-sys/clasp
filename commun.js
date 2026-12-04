@@ -101,3 +101,15 @@ function confettis(){
     document.body.appendChild(d); setTimeout(()=>d.remove(),4500);
   }
 }
+// ===== Logo Clasp (provisoire) : ajouté devant le titre et utilisé comme icône d'onglet =====
+(function(){
+  const logo=document.querySelector('.logo');
+  if(logo && !logo.querySelector('.logo-img')){
+    const nom=logo.querySelector('.logo-nom'), sous=logo.querySelector('.logo-sous');
+    const txt=document.createElement('span'); txt.className='logo-texte';
+    if(nom) txt.appendChild(nom); if(sous) txt.appendChild(sous);
+    const img=document.createElement('img'); img.src='logo.svg'; img.alt=''; img.className='logo-img';
+    logo.prepend(img); logo.appendChild(txt);
+  }
+  document.querySelectorAll('link[rel="icon"]').forEach(l=>l.href='logo.svg');
+})();
