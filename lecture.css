@@ -1,0 +1,98 @@
+/* ===== Lecture VO et Carnet de vocabulaire (styles propres à ces pages) ===== */
+.docs-vo{margin-top:-.3rem}
+.docs-vo a{font-size:.95rem;display:inline-flex;align-items:center;gap:.45rem}
+.docs-vo .badge{margin-left:0;font-size:.72rem;padding:.08rem .5rem;border-radius:999px;background:rgba(176,125,91,.18);color:var(--brun);font-weight:700}
+.docs-vo a.actif .badge{background:rgba(255,250,243,.25);color:#fffaf3}
+.illus-vo{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-bottom:1rem;box-shadow:var(--ombre)}
+.auteur-vo{margin:-.6rem 0 .4rem;color:var(--texte-doux);font-style:italic}
+.outils-vo{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-bottom:1rem}
+.outils-vo .btn{margin-top:0}
+.vitesse-vo{color:var(--texte-doux);font-size:.95rem}
+.vitesse-vo select,.outils-carnet input{font:inherit;color:var(--texte);background:var(--verre-fort);border:1px solid var(--bord);border-radius:999px;padding:.35rem .8rem;margin-left:.3rem}
+.lien-carnet{color:var(--brun);font-weight:700;text-decoration:none;padding:.35rem .9rem;border-radius:999px;background:var(--verre);border:1px solid var(--bord)}
+.lien-carnet:hover{background:var(--verre-fort)}
+.lien-carnet.pulse{animation:pulse-carnet .6s ease}
+@keyframes pulse-carnet{40%{transform:scale(1.12);background:rgba(160,185,140,.45)}}
+.texte-vo p{margin:0 0 1rem;padding:.2rem .5rem;border-radius:10px;transition:background .3s}
+.texte-vo p.en-cours{background:rgba(232,196,168,.35)}
+.texte-vo .w{cursor:pointer;border-radius:4px;transition:background .15s}
+.texte-vo .w:hover{background:rgba(176,125,91,.16)}
+.texte-vo .w.choisi,.texte-vo .mot-vo.choisi{background:rgba(176,125,91,.32)}
+.texte-vo .mot-vo{cursor:pointer}
+.source-vo{font-size:.85rem;color:var(--texte-doux);margin-top:1rem}
+/* Bulle du traducteur */
+.pop-trad{position:absolute;z-index:50;min-width:190px;max-width:min(330px,90vw);padding:.8rem 1rem;border-radius:16px;background:rgba(255,250,243,.92);border:1px solid var(--bord);backdrop-filter:var(--flou);-webkit-backdrop-filter:var(--flou);box-shadow:0 12px 34px rgba(120,90,60,.25);animation:apparait .18s ease both}
+.pop-mot{font-weight:800;color:var(--brun);font-size:1.1rem;display:flex;align-items:center;gap:.4rem}
+.pop-fr{margin:.25rem 0 .5rem;font-size:1.02rem}
+.pop-rien{color:var(--texte-doux);font-style:italic}
+.pop-bas{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;font-size:.85rem}
+.pop-ok{color:var(--vert);font-weight:700}
+.pop-bas button,.pop-ecoute,.fiche-suppr{font:inherit;cursor:pointer;border:none;background:rgba(176,125,91,.14);color:var(--brun);border-radius:999px;padding:.15rem .6rem}
+.pop-bas button:hover,.pop-ecoute:hover,.fiche-suppr:hover{background:rgba(176,125,91,.28)}
+.pop-wr{color:var(--texte-doux)}
+/* Carnet */
+.outils-carnet{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.outils-carnet .btn{margin-top:0;padding:.55rem 1.1rem;font-size:.92rem}
+.outils-carnet .btn.actif{background:var(--vert)}
+.outils-carnet .btn-discret{background:none;color:var(--rouge);box-shadow:none;border:1px solid rgba(184,102,90,.4)}
+.outils-carnet input{margin:0;flex:1 1 200px}
+.compte{color:var(--texte-doux);font-weight:600}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin:1rem 0}
+.fiche-carnet{padding:1rem 1.1rem;border-radius:18px;background:var(--verre);border:1px solid var(--bord);backdrop-filter:var(--flou);-webkit-backdrop-filter:var(--flou);box-shadow:var(--ombre);animation:apparait .35s ease both}
+.fiche-haut{display:flex;align-items:center;gap:.4rem}
+.fiche-mot{font-size:1.2rem;color:var(--brun);margin-right:auto}
+.fiche-suppr{font-size:.8rem}
+.fiche-fr{margin:.4rem 0;padding:.2rem .4rem;border-radius:8px;font-size:1.05rem;outline:none;border:1px dashed transparent}
+.fiche-fr:hover,.fiche-fr:focus{border-color:rgba(176,125,91,.45);background:rgba(255,250,243,.6)}
+.fiche-fr:empty::before{content:attr(data-placeholder);color:var(--texte-doux);font-style:italic}
+.fiche-phrase{font-size:.9rem;color:var(--texte-doux);margin:.3rem 0;font-style:italic}
+.fiche-phrase mark{background:rgba(232,196,168,.7);color:var(--texte);border-radius:3px;padding:0 .1rem}
+.fiche-source{font-size:.82rem;color:var(--brun)}
+.fiche-carnet.cachee{cursor:pointer}
+.fiche-carnet.cachee .fiche-fr,.fiche-carnet.cachee .fiche-phrase mark{filter:blur(7px);transition:filter .3s}
+.fiche-carnet.cachee.revelee .fiche-fr,.fiche-carnet.cachee.revelee .fiche-phrase mark{filter:none}
+@media print{
+  header,footer,.fond,.halo,.outils-carnet,.astuce,.pop-ecoute,.fiche-suppr{display:none!important}
+  body{background:#fff}
+  .fiche-carnet{break-inside:avoid;box-shadow:none;background:#fff;border:1px solid #ccc;backdrop-filter:none}
+  .fiche-carnet.cachee .fiche-fr,.fiche-carnet.cachee .fiche-phrase mark{filter:none}
+}
+/* Dialogue */
+.texte-vo p.replique{position:relative;max-width:85%;padding:.55rem 1rem .6rem;border-radius:18px;background:var(--verre);border:1px solid var(--bord);margin-bottom:.8rem}
+.texte-vo p.replique::before{content:attr(data-perso);display:block;font-size:.78rem;font-weight:800;letter-spacing:.03em;color:var(--brun);text-transform:uppercase;line-height:1.4}
+.texte-vo p.replique.gauche{border-bottom-left-radius:6px}
+.texte-vo p.replique.droite{margin-left:auto;border-bottom-right-radius:6px;background:rgba(232,196,168,.35)}
+.texte-vo p.replique.droite::before{text-align:right}
+.texte-vo p.replique.en-cours{background:rgba(176,125,91,.25)}
+/* Exercice à trous (glisser-déposer) */
+.consigne-trous{color:var(--texte-doux)}
+.banque{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem;min-height:3.2rem;border-radius:16px;background:rgba(255,250,243,.5);border:1px dashed rgba(176,125,91,.45);margin:.6rem 0 1rem}
+.etiquette{display:inline-block;padding:.3rem .85rem;border-radius:999px;background:linear-gradient(135deg,#a0705a,#8a5f45);color:#fffaf3;font-weight:700;cursor:grab;user-select:none;touch-action:none;box-shadow:0 3px 10px rgba(138,95,69,.25);transition:transform .15s,box-shadow .15s}
+.etiquette:hover{transform:translateY(-2px)}
+.etiquette.choisie{outline:3px solid var(--vert);outline-offset:2px}
+.etiquette.en-vol{opacity:.3}
+.etiquette.fantome{position:fixed;z-index:100;pointer-events:none;cursor:grabbing;transform:rotate(-3deg) scale(1.08);box-shadow:0 10px 24px rgba(138,95,69,.4);text-align:center}
+.texte-trous{font-size:1.1rem;line-height:2.4}
+.case-vide{display:inline-block;min-width:6.5rem;min-height:1.9rem;vertical-align:middle;border-bottom:2px solid var(--accent);border-radius:8px;background:rgba(255,250,243,.55);text-align:center;cursor:pointer;transition:background .2s;line-height:1.6;margin:0 .1rem}
+.en-choix .case-vide:not(.rempli){background:rgba(160,185,140,.25)}
+.case-vide.survol{background:rgba(160,185,140,.45)}
+.case-vide.rempli{min-width:0;border-bottom-color:transparent;background:none}
+.case-vide.juste .etiquette{background:var(--vert)}
+.case-vide.faux .etiquette{background:var(--rouge)}
+.boutons-trous .btn{margin-top:.4rem}
+.btn-clair{background:var(--verre-fort);color:var(--brun);box-shadow:none;border:1px solid var(--bord)}
+.score-trous{font-weight:700;color:var(--brun);min-height:1.4rem}
+/* Chasse aux mots */
+.liste-recherche{padding-left:1.4rem}
+.liste-recherche li{margin:.55rem 0;padding:.5rem .7rem;border-radius:14px;background:rgba(255,250,243,.45);border:1px solid var(--bord);transition:background .2s}
+.indice-rech{display:block;margin-bottom:.35rem}
+.saisie-rech{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.saisie-rech input{font:inherit;flex:0 1 13rem;min-width:0;padding:.35rem .7rem;border-radius:10px;border:1.5px solid rgba(138,95,69,.35);background:rgba(255,255,255,.75);color:var(--texte)}
+.saisie-rech input:focus{outline:none;border-color:var(--brun);box-shadow:0 0 0 3px rgba(176,125,91,.2)}
+.liste-recherche li.juste{background:rgba(160,185,140,.28)}
+.liste-recherche li.juste input{border-color:var(--vert);font-weight:700;color:#4d6b40}
+.liste-recherche li.faux input{border-color:var(--rouge)}
+.petit-btn{font:inherit;font-size:.85rem;cursor:pointer;border:none;background:rgba(176,125,91,.14);color:var(--brun);border-radius:999px;padding:.3rem .75rem}
+.petit-btn:hover{background:rgba(176,125,91,.28)}
+.texte-vo p.para-indice{background:rgba(160,185,140,.3);box-shadow:0 0 0 2px rgba(122,154,106,.4)}
+.texte-vo .mot-trouve{background:#a0b98c!important;color:#fff;border-radius:4px;animation:pulse-carnet .6s ease 2}

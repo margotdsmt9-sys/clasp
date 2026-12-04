@@ -1,0 +1,89 @@
+// Prononciation avec la synthèse vocale du navigateur
+function parler(texte){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(texte);
+  u.lang='en-GB'; u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+// Niveau et thème choisis (dans l'adresse : ?niveau=a1&theme=1)
+const _p = new URLSearchParams(location.search);
+const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get('niveau') : 'a1';
+const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
+const PAGE = location.pathname.split('/').pop() || 'index.html';
+const RUBRIQUES = [["vocabulaire.html","📚 Vocabulaire"],["grammaire.html","✏️ Grammaire"],["exercices.html","📝 Exercices"],["quiz.html","🎯 Quiz"],["documents.html","📄 Documents d'étude"]];
+const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
+// Menu principal : Accueil, Cours (déroulant : niveau → thème → rubriques), Lecture VO
+(function(){
+  const nav=document.getElementById('menu'); if(!nav) return;
+  const enCours = RUBRIQUES.some(r=>r[0]===PAGE);
+  let cols='';
+  for(const [k,n] of Object.entries(NIVEAUX)){
+    cols+=`<div class="col"><div class="col-titre">${n.nom}<span>${n.titre}</span></div>`;
+    for(const [t,th] of Object.entries(COURS[k])){
+      const ici = enCours && NIV===k && TH===t;
+      cols+=`<div class="theme${ici?' ici':''}"><div class="theme-titre">${th.titre}</div><div class="theme-liens">`+
+        RUBRIQUES.map(([h,x])=>`<a href="${lien(h,k,t)}" class="${ici&&PAGE===h?'actif':''}">${x}</a>`).join('')+'</div></div>';
+    }
+    cols+='</div>';
+  }
+  nav.innerHTML=`<a href="index.html" class="${PAGE==='index.html'?'actif':''}">Accueil</a>
+    <div class="deroulant"><button class="${enCours?'actif':''}" aria-expanded="false" aria-haspopup="true">Cours <span class="fleche">▾</span></button>
+    <div class="panneau">${cols}</div></div>
+    <div class="deroulant deroulant-lecture"><button class="${['lecture.html','carnet.html'].includes(PAGE)?'actif':''}" aria-expanded="false" aria-haspopup="true">Lecture VO <span class="fleche">▾</span></button>
+    <div class="panneau panneau-liste">${Object.entries(NIVEAUX).map(([k,n])=>`<a href="lecture.html?niveau=${k}" class="${PAGE==='lecture.html'&&NIV===k?'actif':''}">📖 ${n.nom} <span>${n.titre}</span></a>`).join('')}
+    <a href="carnet.html" class="lien-carnet-menu ${PAGE==='carnet.html'?'actif':''}">📒 Carnet de vocabulaire</a></div></div>`;
+  nav.querySelectorAll('.deroulant').forEach(d=>{ const b=d.querySelector('button');
+    const fermer=()=>{d.classList.remove('ouvert');b.setAttribute('aria-expanded',false);};
+    b.addEventListener('click',e=>{e.stopPropagation(); nav.querySelectorAll('.deroulant.ouvert').forEach(x=>{if(x!==d)x.classList.remove('ouvert');}); const o=d.classList.toggle('ouvert'); b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',e=>{if(!d.contains(e.target))fermer();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});
+  });
+})();
+// En haut des pages de cours : fil d'Ariane + choix du niveau, du thème et de la rubrique
+(function(){
+  const z=document.getElementById('niveaux'); if(!z) return;
+  const th=COURS[NIV][TH];
+  z.outerHTML=`<div class="ariane">Cours › ${NIVEAUX[NIV].nom} › ${th.titre}</div>
+   <div class="niveaux">${Object.entries(NIVEAUX).map(([k,n])=>`<a href="${lien(PAGE,k,'1')}" class="${k===NIV?'actif':''}">${n.nom} · ${n.titre}</a>`).join('')}</div>
+   <div class="niveaux themes">${Object.entries(COURS[NIV]).map(([t,x])=>`<a href="${lien(PAGE,NIV,t)}" class="${t===TH?'actif':''}">${x.titre}</a>`).join('')}</div>
+   <div class="rubriques">${RUBRIQUES.map(([h,x])=>`<a href="${lien(h)}" class="${h===PAGE?'actif':''}">${x}</a>`).join('')}</div>`;
+  document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=NIVEAUX[NIV].nom+' · '+th.titre);
+  document.title=document.title.replace(' ·',' '+NIVEAUX[NIV].nom+' '+th.titre+' ·');
+})();
+// Cartes des niveaux sur la page d'accueil
+(function(){
+  const z=document.getElementById('niv-cartes'); if(!z) return;
+  z.innerHTML=Object.entries(NIVEAUX).map(([k,n])=>`<div class="carte niv-carte"><div class="niv-code">${n.nom}</div><h2>${n.titre}</h2><p>${n.desc}</p>`+
+    Object.entries(COURS[k]).map(([t,th])=>`<div class="mini-theme"><strong>${th.titre}</strong><div class="liens">${RUBRIQUES.map(([h,x])=>`<a href="${lien(h,k,t)}">${x}</a>`).join('')}</div></div>`).join('')+'</div>').join('');
+})();
+// Fond animé (bulles floues) + halo qui suit la souris
+const fond=document.createElement('div'); fond.className='fond';
+fond.innerHTML='<div class="bulle"></div><div class="bulle"></div><div class="bulle"></div>';
+document.body.prepend(fond);
+if(matchMedia('(pointer:fine)').matches){
+  const halo=document.createElement('div'); halo.className='halo'; document.body.appendChild(halo);
+  addEventListener('mousemove',e=>{halo.style.left=e.clientX+'px'; halo.style.top=e.clientY+'px'; halo.classList.add('actif');});
+  document.addEventListener('mouseleave',()=>halo.classList.remove('actif'));
+}
+// Cartes qui s'inclinent en 3D sous la souris
+document.querySelectorAll('.carte').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`;
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+// Apparition des blocs au défilement
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay='',800);}}),{threshold:.12});
+document.querySelectorAll('.regle,.carte,.hero').forEach((el,i)=>{el.classList.add('revele');el.style.transitionDelay=(i%3*.08)+'s';obs.observe(el);});
+// Confettis (utilisés à la fin d'un quiz réussi)
+function confettis(){
+  const cols=['#c49a78','#e8c4a8','#8a5f45','#d8c3a5','#a0b98c'];
+  for(let k=0;k<70;k++){
+    const d=document.createElement('div'); d.className='confetti';
+    d.style.left=Math.random()*100+'vw'; d.style.background=cols[k%cols.length];
+    d.style.animationDuration=(1.8+Math.random()*1.8)+'s'; d.style.animationDelay=Math.random()*.4+'s';
+    document.body.appendChild(d); setTimeout(()=>d.remove(),4500);
+  }
+}

@@ -1,0 +1,346 @@
+// ===== Contenus du site, rangés par NIVEAU puis par THÈME =====
+// Chaque niveau (a1, b1, c1) contient deux thèmes (1 et 2). Chaque thème a :
+//   titre : le nom affiché dans le menu et sur les pages
+//   vocab : des groupes de mots  →  "Nom du groupe": [["mot anglais","traduction"], ...]
+//   exercices (texte à trous) :  {p:"phrase avec ___", a:"aide", r:["réponse acceptée", ...], e:"explication"}
+//   documents (documents d'étude) :  {titre:"Nom", desc:"description courte", lien:"documents/fichier.pdf" ou "https://..."}
+//   quiz (QCM) :  "Nom du quiz": [{q:"énoncé", c:[choix], r:index de la bonne réponse (0 = premier), e:"explication"}]
+// La grammaire de chaque thème se trouve dans grammaire.html (sections data-niveau / data-theme).
+const NIVEAUX = {
+  "a1": {
+    "nom": "A1-A2",
+    "titre": "Débutant",
+    "desc": "Halloween, l'Australie et les cultures autochtones du Canada : can, be + V-ing, prétérit, comparatif, superlatif et impératif."
+  },
+  "b1": {
+    "nom": "B1-B2",
+    "titre": "Intermédiaire",
+    "desc": "Les grandes expéditions et les procès de Salem : voix passive, adjectifs en -ed / -ing, obligation, discours indirect."
+  },
+  "c1": {
+    "nom": "C1-C2",
+    "titre": "Avancé",
+    "desc": "Maîtriser les nuances : inversions, conditionnels mixtes, expressions idiomatiques."
+  }
+};
+
+const COURS = {
+  a1: {
+    1: {
+      titre: "🎃 This is Halloween",
+      documents: [],
+      vocab: {
+        "👻 Créatures": [["a witch","une sorcière"],["a ghost","un fantôme"],["a vampire","un vampire"],["a zombie","un zombie"],["a werewolf","un loup-garou"],["a mummy","une momie"],["a skeleton","un squelette"],["a monster","un monstre"],["a bat","une chauve-souris"],["a spider","une araignée"],["a black cat","un chat noir"],["a pumpkin","une citrouille"]],
+        "🧟 Le corps": [["the head","la tête"],["the eyes","les yeux"],["the nose","le nez"],["the mouth","la bouche"],["the teeth (a tooth)","les dents (une dent)"],["the ears","les oreilles"],["the hair","les cheveux"],["an arm","un bras"],["a hand","une main"],["a leg","une jambe"],["the feet (a foot)","les pieds (un pied)"],["claws","des griffes"],["a tail","une queue"],["wings","des ailes"]],
+        "📏 Décrire un monstre": [["tall","grand"],["short","petit"],["fat","gros"],["thin","mince"],["huge","énorme"],["tiny","minuscule"],["ugly","laid"],["hairy","poilu"],["pointy","pointu"],["sharp","tranchant, acéré"],["slimy","visqueux, gluant"],["scary","qui fait peur"],["funny","drôle"]],
+        "🏚️ Lieux & peur": [["a haunted house","une maison hantée"],["a graveyard","un cimetière"],["a castle","un château"],["a dark forest","une forêt sombre"],["spooky","qui donne la chair de poule"],["frightening","effrayant"],["to be scared","avoir peur"],["to scream","crier, hurler"],["a costume","un déguisement"],["sweets / candy","des bonbons"],["Trick or treat!","Des bonbons ou un sort !"],["a jack-o'-lantern","une citrouille-lanterne"]],
+        "🌧️ La météo": [["What's the weather like?","Quel temps fait-il ?"],["It's raining.","Il pleut."],["It's windy.","Il y a du vent."],["It's foggy.","Il y a du brouillard."],["It's stormy.","Il y a de l'orage."],["thunder","le tonnerre"],["lightning","les éclairs"],["It's cold.","Il fait froid."],["It's dark.","Il fait nuit, il fait sombre."],["a full moon","une pleine lune"]],
+        "🔥 Les origines": [["the Celts","les Celtes"],["Samhain","Samhain, la fête celte de fin d'été"],["the harvest","la récolte"],["a bonfire","un feu de joie"],["the spirits","les esprits"],["the dead","les morts"],["a mask","un masque"],["to celebrate","fêter, célébrer"],["to carve a pumpkin","creuser une citrouille"]]
+      },
+      exercices: [
+        {p:"A vampire ___ fly.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale, à toutes les personnes."},
+        {p:"A zombie ___ run fast.", a:"ne pas pouvoir", r:["can't","cannot"], e:"Négation de can → can't (ou cannot, en un seul mot)."},
+        {p:"There ___ three ghosts in the haunted house.", a:"there is / there are", r:["are"], e:"Pluriel (three ghosts) → there are."},
+        {p:"There ___ a black cat on the wall.", a:"there is / there are", r:["is","'s"], e:"Singulier (a black cat) → there is."},
+        {p:"The spider is ___ the bed.", a:"sous", r:["under"], e:"sous = under, sur = on, dans = in."},
+        {p:"The witch's nose is ___ than the vampire's nose.", a:"long", r:["longer"], e:"Adjectif court → adjectif + -er + than."},
+        {p:"It's a ___ monster.", a:"big / green (dans le bon ordre)", r:["big green"], e:"La taille se place avant la couleur : a big green monster."},
+        {p:"A long time ago, the Celts ___ Samhain.", a:"celebrate", r:["celebrated"], e:"Verbe régulier au prétérit → -ed (celebrate → celebrated)."},
+        {p:"Last Halloween, we ___ pumpkins.", a:"carve", r:["carved"], e:"Prétérit régulier : carve → carved."}
+      ],
+      quiz: {
+        "Can / can't": [
+          {q:"A ghost ___ walk through walls.", c:["can","cans","can to"], r:0, e:"can ne prend jamais de -s et n'est jamais suivi de to."},
+          {q:"A mummy ___ run fast: it's too slow!", c:["can","can't","doesn't can"], r:1, e:"Incapacité → can't."},
+          {q:"___ a werewolf climb trees?", c:["Does","Can","Is"], r:1, e:"Question : Can + sujet + base verbale ?"},
+          {q:"A bat can ___ in the dark.", c:["flies","flying","fly"], r:2, e:"Après can → base verbale, sans -s ni -ing."},
+          {q:"« Je ne suis pas capable de voler » se dit…", c:["I am not able to fly.","I am not able fly.","I don't able to fly."], r:0, e:"be able to = être capable de : I am not able to fly."}
+        ],
+        "There is / prépositions": [
+          {q:"___ a pumpkin next to the door.", c:["There is","There are","It is"], r:0, e:"Singulier → there is."},
+          {q:"___ two bats in the castle.", c:["There is","There are","They are"], r:1, e:"Pluriel → there are."},
+          {q:"The cat is ___ the table. (sur)", c:["under","on","behind"], r:1, e:"sur = on."},
+          {q:"The ghost is ___ the door. (derrière)", c:["in front of","next to","behind"], r:2, e:"derrière = behind, devant = in front of, à côté de = next to."}
+        ],
+        "Comparatif & prétérit": [
+          {q:"A vampire is ___ than a zombie.", c:["scarier","more scary","scaryer"], r:0, e:"scary → scarier (le y devient i)."},
+          {q:"This costume is ___ than that one.", c:["more frightening","frighteninger","most frightening"], r:0, e:"Adjectif long → more + adjectif + than."},
+          {q:"Her hat is ___ than his nose.", c:["pointyer","pointier","more pointy"], r:1, e:"pointy → pointier."},
+          {q:"Last year, I ___ to a Halloween party.", c:["go","goed","went"], r:2, e:"go est irrégulier : went."},
+          {q:"The Celts ___ bonfires.", c:["lit","light","lighted on"], r:0, e:"light est irrégulier : lit."}
+        ],
+        "Vocabulaire d'Halloween": [
+          {q:"Comment dit-on « loup-garou » ?", c:["werewolf","wolfman","wild wolf"], r:0, e:"loup-garou = werewolf."},
+          {q:"« A graveyard », c'est…", c:["un château","un cimetière","une grotte"], r:1, e:"graveyard = cimetière."},
+          {q:"« It's foggy » veut dire…", c:["Il pleut.","Il y a du brouillard.","Il fait chaud."], r:1, e:"fog = le brouillard."},
+          {q:"Comment dit-on « une chauve-souris » ?", c:["a bird","a bat","a rat"], r:1, e:"chauve-souris = bat."},
+          {q:"« Trick or treat! » veut dire…", c:["Joyeux Halloween !","Des bonbons ou un sort !","Attention, un monstre !"], r:1, e:"Ce que disent les enfants en sonnant aux portes."}
+        ]
+      }
+    },
+    2: {
+      titre: "🦘 Welcome to Australia",
+      documents: [
+        {titre:"72 Dangerous Animals: Australia", desc:"Vidéo : ce que peuvent faire les animaux dangereux d'Australie.", lien:"https://www.youtube.com/watch?v=6o1h0cpcMBs"},
+        {titre:"Come and Say G'day", desc:"Vidéo : la publicité de l'office du tourisme australien.", lien:"https://www.youtube.com/watch?v=DEjgK96R0GA"}
+      ],
+      vocab: {
+        "🏞️ Paysages": [["an island","une île"],["a continent","un continent"],["a mountain","une montagne"],["the seaside","le bord de mer"],["a beach","une plage"],["a desert","un désert"],["the Outback","l'Outback, l'intérieur désertique"],["a rainforest","une forêt tropicale"],["a reef","un récif"],["the coast","la côte"],["a rock","un rocher"]],
+        "🐨 Animaux": [["a kangaroo","un kangourou"],["a koala","un koala"],["a crocodile","un crocodile"],["a shark","un requin"],["a jellyfish","une méduse"],["a snake","un serpent"],["a spider","une araignée"],["a platypus","un ornithorynque"],["a wombat","un wombat"],["a quokka","un quokka"],["a whale","une baleine"],["an emu","un émeu"],["a stonefish","un poisson-pierre"]],
+        "⚠️ Le danger": [["to bite","mordre"],["to sting","piquer"],["to kill","tuer"],["to drown","noyer"],["to poison","empoisonner"],["to attack","attaquer"],["to crush","écraser"],["to knock out","assommer"],["to hit","frapper"],["to leave scars","laisser des séquelles"],["deadly","mortel"],["venomous","venimeux"],["dangerous","dangereux"]],
+        "👥 Les habitants": [["a local","un habitant du coin"],["an inhabitant","un habitant"],["Australian","australien"],["an Aussie","un Australien (familier)"],["Indigenous Australians","les Aborigènes d'Australie"],["a settler","un colon"],["a colonizer","un colonisateur"],["G'day!","Bonjour ! (argot australien)"],["a mate","un copain"]],
+        "🏙️ Villes & tourisme": [["a trip","un voyage"],["a tour","une visite guidée"],["a tourist","un touriste"],["a travel agent","un agent de voyages"],["to visit","visiter"],["to wander","flâner"],["wildlife","la faune sauvage"],["to surf","surfer"],["to go snorkelling","faire de la plongée avec masque et tuba"],["a barbecue / a barbie","un barbecue"],["the Sydney Opera House","l'opéra de Sydney"],["sun cream","la crème solaire"]]
+      },
+      exercices: [
+        {p:"Emma ___ on the beach right now.", a:"surf", r:["is surfing","'s surfing"], e:"« right now » → be + V-ing : is surfing."},
+        {p:"Look! The kangaroos ___!", a:"jump", r:["are jumping","'re jumping"], e:"« Look! » → action en cours : are jumping."},
+        {p:"Ben ___ a koala at the moment.", a:"not / watch", r:["isn't watching","is not watching"], e:"Négation : be + not + V-ing."},
+        {p:"The box jellyfish is the ___ animal in Australia.", a:"dangerous", r:["most dangerous"], e:"Adjectif long → the most + adjectif."},
+        {p:"The quokka is the ___ animal in the world.", a:"cute", r:["cutest"], e:"Adjectif court → the + adjectif + -est (cute → cutest)."},
+        {p:"Uluru is one of the ___ rocks in the world.", a:"big", r:["biggest"], e:"big → biggest : on double la consonne finale."},
+        {p:"___ in the sea when there are jellyfish!", a:"ne pas nager (impératif)", r:["Don't swim","Do not swim"], e:"Impératif négatif → Don't + base verbale."},
+        {p:"___ sun cream every day!", a:"wear (impératif)", r:["Wear"], e:"Impératif affirmatif → base verbale, sans sujet."},
+        {p:"A crocodile ___ kill you.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale."}
+      ],
+      quiz: {
+        "Be + V-ing": [
+          {q:"How ___ your trip going?", c:["is","does","are"], r:0, e:"your trip = singulier → is + going."},
+          {q:"They ___ in the Outback now.", c:["walks","are walking","is walking"], r:1, e:"They → are + V-ing."},
+          {q:"I ___ a photo of the Opera House.", c:["am taking","am takeing","taking"], r:0, e:"take → taking (le e disparaît)."},
+          {q:"___ you swimming with the dolphins?", c:["Do","Is","Are"], r:2, e:"Question : Are you + V-ing ?"}
+        ],
+        "Superlatif": [
+          {q:"The saltwater crocodile is the ___ reptile in the world.", c:["biggest","bigest","most big"], r:0, e:"big → the biggest."},
+          {q:"The box jellyfish is the ___ animal in Australia.", c:["dangerousest","most dangerous","more dangerous"], r:1, e:"Adjectif long → the most + adjectif."},
+          {q:"Sydney is the ___ city in Australia.", c:["larger","largest","most large"], r:1, e:"large → the largest."},
+          {q:"The quokka is the ___ animal of the island.", c:["happiest","happyest","most happy"], r:0, e:"happy → the happiest (le y devient i)."},
+          {q:"Le superlatif de « good » est…", c:["the goodest","the most good","the best"], r:2, e:"Irrégulier : good → better → the best."}
+        ],
+        "Impératif": [
+          {q:"___ the koalas, please!", c:["Don't touch","Not touch","You don't touch"], r:0, e:"Défense → Don't + base verbale."},
+          {q:"___ to the Great Barrier Reef!", c:["Going","Go","You go"], r:1, e:"Impératif → base verbale, sans sujet."},
+          {q:"___ go surfing together!", c:["Let's","Lets","Let us to"], r:0, e:"Let's + base verbale = proposition (allons…)."},
+          {q:"Dans « Wander through the rainforest », le verbe sert à…", c:["raconter un souvenir","donner un conseil ou une suggestion","poser une question"], r:1, e:"L'impératif sert à donner un ordre, un conseil ou une suggestion."}
+        ],
+        "Vocabulaire": [
+          {q:"« To sting », c'est…", c:["mordre","piquer","noyer"], r:1, e:"sting = piquer (une méduse, une abeille)."},
+          {q:"Comment dit-on « un ornithorynque » ?", c:["a platypus","a wombat","an emu"], r:0, e:"ornithorynque = platypus."},
+          {q:"« The Outback », c'est…", c:["la côte","l'intérieur désertique","la forêt tropicale"], r:1, e:"L'Outback désigne l'intérieur sec et peu peuplé de l'Australie."},
+          {q:"« G'day, mate! » veut dire…", c:["Bonjour, l'ami !","Bonne journée !","Au revoir !"], r:0, e:"G'day = good day = bonjour ; mate = copain."},
+          {q:"Comment dit-on « venimeux » ?", c:["venimous","venomous","poisoned"], r:1, e:"venimeux = venomous."}
+        ]
+      }
+    },
+    3: {
+      titre: "🪶 Indigenous Canada",
+      documents: [],
+      vocab: {
+        "🌲 La nature": [["a river","une rivière"],["a lake","un lac"],["a tree","un arbre"],["a forest","une forêt"],["snow","la neige"],["the land","la terre, le territoire"],["a bear","un ours"],["a wolf (wolves)","un loup (des loups)"],["an eagle","un aigle"],["a moose","un élan, un orignal"],["a beaver","un castor"],["a salmon","un saumon"],["a buffalo","un bison"]],
+        "🪶 La culture autochtone": [["Indigenous","autochtone"],["First Nations","les Premières Nations"],["the Inuit","les Inuits"],["the Métis","les Métis"],["a community","une communauté"],["a tradition","une tradition"],["beliefs","les croyances"],["knowledge","les savoirs"],["an elder","un aîné, un ancien"],["to hunt","chasser"],["to fish","pêcher"],["to gather","cueillir"],["to share","partager"],["a ceremony","une cérémonie"],["residential schools","les pensionnats autochtones"]],
+        "🌍 Un pays multiculturel": [["multicultural","multiculturel"],["a language","une langue"],["a nationality","une nationalité"],["an ethnic group","un groupe ethnique"],["a province","une province"],["heritage","l'héritage, le patrimoine"],["to celebrate","célébrer"],["National Indigenous Peoples Day","la Journée nationale des peuples autochtones (21 juin)"],["reconciliation","la réconciliation"],["outstanding","remarquable"],["own","propre (à soi)"]],
+        "🎨 L'art": [["a mural","une peinture murale"],["a painting","un tableau, une peinture"],["a poem","un poème"],["a calligram","un calligramme"],["a song","un chant"],["a dance","une danse"],["a drum","un tambour"],["jewelry","les bijoux"],["beadwork","le travail de perles"],["weaving","le tissage"],["a totem pole","un mât totémique"],["a dreamcatcher","un attrape-rêves"],["to tell a story","raconter une histoire"]],
+        "💬 Donner son avis": [["I think that…","Je pense que…"],["I believe that…","Je crois que…"],["I suppose that…","Je suppose que…"],["In my opinion,…","À mon avis,…"],["There is… / There are…","Il y a…"]]
+      },
+      exercices: [
+        {p:"There are ___ Indigenous communities in Canada.", a:"beaucoup (dénombrable)", r:["many","a lot of","lots of","plenty of"], e:"communities est dénombrable → many (ou a lot of)."},
+        {p:"They don't have ___ time.", a:"beaucoup (indénombrable)", r:["much","a lot of","lots of"], e:"time est indénombrable → much (surtout à la forme négative)."},
+        {p:"There are ___ wolves in the forest.", a:"quelques", r:["a few","some"], e:"Dénombrable → a few (quelques-uns)."},
+        {p:"You ___ respect the elders.", a:"obligation", r:["must","have to","need to"], e:"Obligation → must, have to ou need to + base verbale."},
+        {p:"She ___ to learn her language.", a:"have, 3e personne", r:["has","needs"], e:"have to se conjugue : she has to."},
+        {p:"You ___ touch the totem pole! It's forbidden.", a:"interdiction", r:["mustn't","must not"], e:"Interdiction → mustn't (et non don't have to, qui veut dire « pas besoin »)."},
+        {p:"In 2020, the artist ___ a huge mural.", a:"paint", r:["painted"], e:"Verbe régulier au prétérit → -ed."},
+        {p:"They ___ a story with their dance.", a:"tell, au prétérit", r:["told"], e:"tell est irrégulier : told."},
+        {p:"___ my opinion, art is very important.", a:"à mon avis", r:["In"], e:"In my opinion = à mon avis."}
+      ],
+      quiz: {
+        "Quantifieurs": [
+          {q:"There are ___ lakes in Canada.", c:["much","many","a little"], r:1, e:"lakes est dénombrable → many."},
+          {q:"How ___ snow is there?", c:["many","much","few"], r:1, e:"snow est indénombrable → much."},
+          {q:"Is there ___ salmon in the river?", c:["any","many","a few"], r:0, e:"Question → any."},
+          {q:"There are ___ of festivals in summer.", c:["plenty","much","many"], r:0, e:"plenty of = beaucoup de (dénombrable ou non)."}
+        ],
+        "L'obligation": [
+          {q:"Children ___ go to school.", c:["have to","has to","haves to"], r:0, e:"Children (pluriel) → have to."},
+          {q:"You ___ throw rubbish in the lake! It's forbidden.", c:["don't have to","mustn't","needn't"], r:1, e:"Interdiction → mustn't."},
+          {q:"You ___ bring food: there is plenty.", c:["mustn't","don't have to","must"], r:1, e:"Absence d'obligation → don't have to (pas besoin)."},
+          {q:"He ___ to speak his language more.", c:["need","needs","must"], r:1, e:"need to à la 3e personne → he needs to."}
+        ],
+        "Prétérit": [
+          {q:"In 1990, they ___ a big ceremony.", c:["organise","organised","organising"], r:1, e:"Verbe régulier → -ed."},
+          {q:"Yesterday, we ___ a totem pole.", c:["saw","seed","seen"], r:0, e:"see → saw."},
+          {q:"My grandmother ___ me a story.", c:["telled","told","tells"], r:1, e:"tell → told."},
+          {q:"___ you go to the festival last year?", c:["Do","Did","Were"], r:1, e:"Question au prétérit : Did + base verbale."}
+        ],
+        "Culture & vocabulaire": [
+          {q:"Les trois groupes autochtones reconnus au Canada sont…", c:["First Nations, Inuit, Métis","Celts, Inuit, Aztecs","Aborigines, Maori, Inuit"], r:0, e:"Le Canada reconnaît les Premières Nations, les Inuits et les Métis."},
+          {q:"La Journée nationale des peuples autochtones a lieu le…", c:["1er juillet","21 juin","31 octobre"], r:1, e:"Le 21 juin, jour du solstice d'été."},
+          {q:"« An elder », c'est…", c:["un aîné","un élan","un enfant"], r:0, e:"Les elders transmettent les savoirs et les traditions."},
+          {q:"Comment dit-on « une peinture murale » ?", c:["a wall","a mural","a painting wall"], r:1, e:"peinture murale = mural."},
+          {q:"Comment dit-on « castor » ?", c:["beaver","bear","badger"], r:0, e:"Le castor (beaver) est un symbole du Canada."}
+        ]
+      }
+    }
+  },
+  b1: {
+    1: {
+      titre: "🧭 Voyages & expeditions",
+      documents: [
+        {titre:"Shackleton's motivations", desc:"Vidéo : écoute les raisons qui ont poussé Shackleton à partir.", lien:"https://youtu.be/TP6R1uMkvEo"}
+      ],
+      vocab: {
+        "🧭 Voyage & découverte": [["a journey","un voyage, un trajet"],["a voyage","une traversée (en mer)"],["an expedition","une expédition"],["an explorer","un explorateur"],["the crew","l'équipage"],["a ship","un navire"],["to set sail","prendre la mer"],["to discover","découvrir"],["a discovery","une découverte"],["the unknown","l'inconnu"],["to volunteer","se porter volontaire"],["hazardous / perilous","périlleux"],["a hardship","une épreuve"],["to survive","survivre"],["glory","la gloire"],["endurance","l'endurance"]],
+        "❄️ L'Antarctique": [["Antarctica","l'Antarctique"],["the South Pole","le pôle Sud"],["ice","la glace"],["pack ice","la banquise"],["an iceberg","un iceberg"],["frozen","gelé"],["freezing","glacial"],["a blizzard","un blizzard"],["an emperor penguin","un manchot empereur"],["a seal","un phoque"],["to be stuck","être coincé"],["to sink (sank, sunk)","couler"],["to crush","écraser, broyer"],["a lifeboat","un canot de sauvetage"],["a wreck","une épave"],["frostbite","les engelures"]],
+        "📰 L'annonce de Shackleton": [["Men wanted","On recherche des hommes"],["small wages","un maigre salaire"],["bitter cold","un froid mordant"],["complete darkness","l'obscurité totale"],["constant danger","un danger permanent"],["safe return doubtful","retour sain et sauf incertain"],["honour and recognition","l'honneur et la reconnaissance"],["in case of success","en cas de succès"],["By endurance we conquer","C'est par l'endurance que nous vainquons (devise de Shackleton)"]],
+        "🔬 Explorer aujourd'hui": [["a 3D scan","un scan en 3D"],["an underwater drone","un drone sous-marin"],["to locate","localiser"],["to reveal","révéler"],["remarkably preserved","remarquablement conservé"],["a legacy","un héritage"],["space exploration","l'exploration spatiale"],["a spacecraft","un vaisseau spatial"],["to recruit","recruter"],["a team member","un membre de l'équipe"]]
+      },
+      exercices: [
+        {p:"The crew was ___ after months on the ice.", a:"exhaust (-ed ou -ing ?)", r:["exhausted"], e:"-ed décrit ce que l'on ressent : they were exhausted."},
+        {p:"The journey across the ice was ___.", a:"terrify (-ed ou -ing ?)", r:["terrifying"], e:"-ing décrit ce qui provoque l'émotion : the journey was terrifying."},
+        {p:"The Endurance ___ by the ice in 1915.", a:"crush, voix passive au prétérit", r:["was crushed"], e:"Passif au prétérit : was / were + participe passé."},
+        {p:"A penguin ___ for dinner yesterday.", a:"catch, voix passive au prétérit", r:["was caught"], e:"catch → caught (irrégulier)."},
+        {p:"The wreck of the ship ___ in 2022.", a:"find, voix passive au prétérit", r:["was found","was discovered"], e:"find → found : the wreck was found in 2022."},
+        {p:"Today, expeditions ___ by satellites.", a:"follow, voix passive au présent", r:["are followed"], e:"Passif au présent : am / is / are + participe passé."},
+        {p:"Shackleton is the explorer ___ led the expedition.", a:"pronom relatif", r:["who","that"], e:"Pour une personne → who (ou that)."},
+        {p:"Endurance was the ship ___ sank in the Weddell Sea.", a:"pronom relatif", r:["which","that"], e:"Pour une chose → which (ou that)."},
+        {p:"___ the ship, the men camped on the ice.", a:"leave, participe présent", r:["Leaving"], e:"Participe présent en début de phrase : Leaving the ship, … (« En quittant le navire »)."}
+      ],
+      quiz: {
+        "Adjectifs en -ed / -ing": [
+          {q:"The film about Antarctica was really ___.", c:["bored","boring","bore"], r:1, e:"Le film provoque l'ennui → boring."},
+          {q:"The sailors were ___ by the storm.", c:["frightened","frightening","fright"], r:0, e:"Ce que les marins ressentent → frightened."},
+          {q:"Discovering a new land must be ___.", c:["excited","exciting","excite"], r:1, e:"La découverte provoque l'excitation → exciting."},
+          {q:"I'm ___ in polar expeditions.", c:["interesting","interested","interest"], r:1, e:"Je ressens de l'intérêt → interested."}
+        ],
+        "Voix passive": [
+          {q:"The ship ___ by the ice.", c:["was trapped","trapped","was trap"], r:0, e:"Passif prétérit : was + participe passé."},
+          {q:"Every year, the South Pole ___ by scientists.", c:["is visited","visits","is visit"], r:0, e:"Passif présent : is + participe passé."},
+          {q:"The men ___ in August 1916.", c:["were rescued","was rescued","rescued"], r:0, e:"The men (pluriel) → were rescued."},
+          {q:"Mise au passif : « Explorers discovered the island. »", c:["The island discovered explorers.","The island was discovered by explorers.","The island is discovered by explorers."], r:1, e:"Le complément devient sujet ; prétérit → was + participe passé + by."}
+        ],
+        "Who / which, participe présent": [
+          {q:"The dogs ___ pulled the sledges were very strong.", c:["who","which","what"], r:1, e:"Pour des animaux ou des choses → which (ou that)."},
+          {q:"Frank Worsley was the captain ___ navigated to South Georgia.", c:["which","who","whose"], r:1, e:"Pour une personne → who."},
+          {q:"___ the lifeboat, they sailed for 16 days.", c:["Using","Used","Use"], r:0, e:"Participe présent : Using the lifeboat, … (« En utilisant le canot »)."},
+          {q:"« By endurance we conquer » est…", c:["une annonce de recrutement","la devise de Shackleton","le nom d'un navire"], r:1, e:"C'est la devise de la famille Shackleton, qui a donné son nom au navire Endurance."}
+        ],
+        "L'expédition de Shackleton": [
+          {q:"Quel était le nom du navire de Shackleton ?", c:["Titanic","Endurance","Discovery"], r:1, e:"L'Endurance, parti d'Angleterre en 1914."},
+          {q:"Que s'est-il passé en 1915 ?", c:["Le navire a atteint le pôle Sud.","Le navire a été pris dans la glace puis broyé.","L'équipage s'est révolté."], r:1, e:"Bloqué dans la banquise de la mer de Weddell, l'Endurance a été broyé et a coulé en novembre 1915."},
+          {q:"Combien d'hommes de l'équipage sont morts ?", c:["Aucun","La moitié","Tous sauf Shackleton"], r:0, e:"Les 28 hommes ont tous survécu : c'est ce qui rend cette histoire célèbre."},
+          {q:"Quand l'épave a-t-elle été retrouvée ?", c:["En 1916","En 1998","En 2022"], r:2, e:"En 2022, à plus de 3 000 m de profondeur, remarquablement conservée."}
+        ]
+      }
+    },
+    2: {
+      titre: "🧹 The Salem Witch Trials",
+      documents: [
+        {titre:"History and Haunting Walking Tour of Salem", desc:"Vidéo : Salem aujourd'hui, entre histoire et tourisme.", lien:"https://ladigitale.dev/digiview/#/v/0b858b7c1948955c"}
+      ],
+      vocab: {
+        "⚖️ La justice": [["a trial","un procès"],["a court","un tribunal"],["a judge","un juge"],["the jury","le jury"],["a lawyer","un avocat"],["the defence","la défense"],["the prosecution","l'accusation"],["a witness","un témoin"],["evidence","des preuves"],["to accuse somebody of","accuser quelqu'un de"],["the accused","l'accusé(e)"],["guilty / innocent","coupable / innocent"],["to confess","avouer"],["to testify","témoigner"],["a sentence","une peine"],["to sentence to death","condamner à mort"],["to hang (hanged)","pendre"],["a court clerk","un greffier"],["Your Honour","Votre Honneur"]],
+        "🧙 La sorcellerie": [["a witch","une sorcière"],["witchcraft","la sorcellerie"],["a witch hunt","une chasse aux sorcières"],["the Devil","le Diable"],["to cast a spell","jeter un sort"],["a curse","une malédiction"],["possessed","possédé(e)"],["a fit","une crise"],["spectral evidence","une « preuve » spectrale (vision, rêve)"],["evil","maléfique, le mal"],["hysteria","l'hystérie"]],
+        "⛪ Puritanisme & société": [["the Puritans","les puritains"],["a colony","une colonie"],["a settler","un colon"],["strict","strict"],["a sin","un péché"],["to obey","obéir"],["to be forbidden to","être interdit de"],["to be expected to","être censé"],["to be supposed to","être censé"],["a reputation","une réputation"],["an outcast","un(e) exclu(e)"],["gossip","les ragots"],["misogyny","la misogynie"],["a scapegoat","un bouc émissaire"]],
+        "🏛️ Salem aujourd'hui": [["a walking tour","une visite à pied"],["haunted","hanté"],["a museum","un musée"],["a memorial","un mémorial"],["entertainment","le divertissement"],["to make money out of","faire de l'argent avec"],["accurate","fidèle, exact"],["disrespectful","irrespectueux"]],
+        "🔗 Cause & conséquence": [["because + phrase","parce que"],["because of + nom","à cause de"],["as / since","comme, puisque"],["so","donc"],["therefore","par conséquent"],["as a result","en conséquence"],["consequently","par conséquent"],["that's why","c'est pourquoi"]]
+      },
+      exercices: [
+        {p:"In Puritan society, women ___ obey their husbands.", a:"obligation, au passé", r:["had to","were expected to","were supposed to"], e:"Obligation au passé → had to (must n'a pas de prétérit)."},
+        {p:"Children ___ allowed to play on Sundays.", a:"be, négatif, au prétérit", r:["were not","weren't"], e:"Interdiction → be not allowed to."},
+        {p:"In 1692, two young girls ___ strange fits.", a:"have", r:["had"], e:"have → had (prétérit irrégulier)."},
+        {p:"Bridget Bishop ___ in June 1692.", a:"hang, voix passive", r:["was hanged"], e:"Pour une exécution, hang est régulier : hanged."},
+        {p:"\"I am innocent,\" she said. → She said that she ___ innocent.", a:"discours indirect", r:["was"], e:"Au discours indirect, on recule d'un temps : am → was."},
+        {p:"\"Confess!\" the judge told her. → The judge told her ___ confess.", a:"discours indirect (ordre)", r:["to"], e:"Ordre rapporté → tell somebody to + base verbale."},
+        {p:"\"Do you see the Devil?\" he asked. → He asked her ___ she saw the Devil.", a:"discours indirect (question)", r:["if","whether"], e:"Question fermée rapportée → if / whether."},
+        {p:"There was no real evidence. ___, many innocent people died.", a:"conséquence", r:["therefore","as a result","consequently"], e:"Conséquence → therefore, as a result, consequently."},
+        {p:"She was accused ___ she lived alone.", a:"cause", r:["because","as","since"], e:"Cause suivie d'une phrase → because (ou as, since)."}
+      ],
+      quiz: {
+        "Obligation & interdiction": [
+          {q:"Puritans ___ go to church every Sunday.", c:["had to","must to","didn't have"], r:0, e:"Obligation au passé → had to."},
+          {q:"Women ___ to speak in church.", c:["weren't allowed","didn't allowed","mustn't"], r:0, e:"Interdiction au passé → weren't allowed to."},
+          {q:"You ___ dance: it was considered a sin!", c:["couldn't","didn't have to","needn't"], r:0, e:"Impossibilité / interdiction au passé → couldn't."},
+          {q:"Society made women ___ silent.", c:["to stay","stay","staying"], r:1, e:"make somebody do something (sans to) = forcer quelqu'un à faire."}
+        ],
+        "Discours indirect": [
+          {q:"\"I saw her with the Devil.\" → He said he ___ her with the Devil.", c:["saw","had seen","has seen"], r:1, e:"Prétérit → past perfect : had seen."},
+          {q:"\"I will confess.\" → She said she ___ confess.", c:["will","would","wills"], r:1, e:"will → would."},
+          {q:"Quelle phrase est correcte ?", c:["She said me that…","She told me that…","She told that…"], r:1, e:"tell + personne ; say sans personne (ou say to somebody)."},
+          {q:"\"Where were you?\" → The judge asked her where ___.", c:["were you","she had been","had she been"], r:1, e:"Pas d'inversion au discours indirect + recul du temps."}
+        ],
+        "Cause & conséquence": [
+          {q:"She was accused ___ her strange behaviour.", c:["because","because of","so"], r:1, e:"because of + nom."},
+          {q:"The girls had fits; ___ people believed in witchcraft.", c:["therefore","because","as"], r:0, e:"Conséquence → therefore."},
+          {q:"___ there was no evidence, the trials were unfair.", c:["So","As","Therefore"], r:1, e:"As + phrase = comme, puisque (cause)."},
+          {q:"Many were hanged. ___, Salem is famous today.", c:["Because of","As a result","Since"], r:1, e:"Conséquence en début de phrase → As a result,"}
+        ],
+        "Les procès de Salem": [
+          {q:"En quelle année ont eu lieu les procès de Salem ?", c:["1492","1692","1892"], r:1, e:"De 1692 à 1693, dans la colonie du Massachusetts."},
+          {q:"Combien de personnes ont été exécutées ?", c:["2","20","200"], r:1, e:"19 personnes pendues et un homme écrasé sous des pierres ; plus de 200 personnes ont été accusées."},
+          {q:"Qu'est-ce que la « spectral evidence » ?", c:["Une preuve scientifique","Un témoignage basé sur des visions ou des rêves","Un aveu écrit"], r:1, e:"Les témoins affirmaient voir l'esprit de l'accusé les attaquer : aucune preuve réelle."},
+          {q:"Les puritains étaient…", c:["des protestants très stricts","des sorciers","des marins anglais"], r:0, e:"Des protestants venus d'Angleterre, qui vivaient selon des règles religieuses très strictes."}
+        ]
+      }
+    }
+  },
+  c1: {
+    1: {
+      titre: "Thème 1",
+      documents: [],
+      vocab: {
+        "🧩 Connecteurs logiques": [["however","cependant"],["nevertheless","néanmoins"],["whereas","alors que"],["furthermore","de plus"],["consequently","par conséquent"],["although","bien que"],["thus","ainsi"],["in spite of","malgré"],["provided that","à condition que"],["notwithstanding","nonobstant"]],
+        "✨ Adjectifs nuancés": [["reluctant","réticent"],["thorough","minutieux"],["outspoken","franc, direct"],["ruthless","impitoyable"],["shrewd","astucieux, perspicace"],["daunting","intimidant"],["compelling","convaincant"],["unwieldy","encombrant, peu maniable"],["mundane","banal"],["far-fetched","tiré par les cheveux"]],
+        "⚖️ Société & débat": [["to tackle an issue","s'attaquer à un problème"],["a breakthrough","une avancée majeure"],["a loophole","une faille juridique"],["to undermine","saper, affaiblir"],["a stakeholder","une partie prenante"],["to outweigh","l'emporter sur"],["bias","parti pris, biais"],["to foster","favoriser"],["a trade-off","un compromis"],["unprecedented","sans précédent"]]
+      },
+      exercices: [
+        {p:"If I had studied harder, I ___ the exam.", a:"pass", r:["would have passed","'d have passed"], e:"3e conditionnel : if + past perfect, would have + participe passé."},
+        {p:"I wish I ___ more time to finish this project.", a:"have", r:["had"], e:"wish + prétérit pour un regret sur le présent."},
+        {p:"She suggested that he ___ a doctor.", a:"see", r:["see","should see"], e:"Subjonctif après suggest that : base verbale (ou should + base)."},
+        {p:"By next year, they ___ the new hospital.", a:"build", r:["will have built","'ll have built"], e:"Futur antérieur : will have + participe passé."},
+        {p:"It's high time we ___ action on climate change.", a:"take", r:["took"], e:"It's (high) time + prétérit."}
+      ],
+      quiz: {
+        "Conditionnels avancés": [
+          {q:"If I had taken the job, I ___ in London now.", c:["would live","would be living","would have lived"], r:1, e:"Conditionnel mixte : passé → conséquence présente."},
+          {q:"If she were more organised, she ___ the deadline last week.", c:["wouldn't miss","wouldn't have missed","won't miss"], r:1, e:"Mixte : caractère présent → conséquence passée."},
+          {q:"___ for your help, I would have failed.", c:["If it wasn't","Had it not been","Unless"], r:1, e:"Had it not been for = sans (registre soutenu)."},
+          {q:"I'd rather you ___ smoke here.", c:["don't","didn't","won't"], r:1, e:"I'd rather + sujet + prétérit."}
+        ],
+        "Connecteurs": [
+          {q:"___ the rain, the match went ahead.", c:["Although","Despite","However"], r:1, e:"Despite + nom. Although + proposition."},
+          {q:"He is rich; ___, he is unhappy.", c:["nevertheless","whereas","because"], r:0, e:"nevertheless = néanmoins."},
+          {q:"You can go out ___ you finish your work first.", c:["unless","provided that","whereas"], r:1, e:"provided that = à condition que."},
+          {q:"I like tea, ___ my sister prefers coffee.", c:["whereas","therefore","moreover"], r:0, e:"whereas = alors que (opposition)."}
+        ]
+      }
+    },
+    2: {
+      titre: "Thème 2",
+      documents: [],
+      vocab: {
+        "🗣️ Expressions idiomatiques": [["a piece of cake","du gâteau, très facile"],["to break the ice","briser la glace"],["to hit the nail on the head","mettre le doigt dessus"],["once in a blue moon","tous les trente-six du mois"],["to cost an arm and a leg","coûter les yeux de la tête"],["to beat around the bush","tourner autour du pot"],["to be on the same page","être sur la même longueur d'onde"],["to let the cat out of the bag","vendre la mèche"],["under the weather","patraque"],["the last straw","la goutte d'eau qui fait déborder le vase"]],
+        "🎭 Faux amis": [["actually","en fait (≠ actuellement)"],["eventually","finalement (≠ éventuellement)"],["sensible","raisonnable (≠ sensible)"],["to pretend","faire semblant (≠ prétendre)"],["a library","une bibliothèque (≠ librairie)"],["to attend","assister à (≠ attendre)"],["deception","tromperie (≠ déception)"],["a lecture","un cours magistral (≠ lecture)"],["to resume","reprendre (≠ résumer)"],["genial","cordial, aimable (≠ génial)"]]
+      },
+      exercices: [
+        {p:"Never ___ I seen such a beautiful sunset.", a:"have", r:["have"], e:"Inversion après une négation en tête de phrase : Never have I…"},
+        {p:"Hardly ___ we arrived when it started to rain.", a:"have", r:["had"], e:"Hardly had + sujet + participe passé… when…"},
+        {p:"Had I known, I ___ you.", a:"tell", r:["would have told","'d have told"], e:"Inversion = 3e conditionnel sans if : Had I known…"}
+      ],
+      quiz: {
+        "Inversions": [
+          {q:"Not only ___ late, but he also forgot the documents.", c:["he was","was he","he is"], r:1, e:"Not only + inversion : was he."},
+          {q:"Rarely ___ such talent.", c:["we see","do we see","we do see"], r:1, e:"Rarely + auxiliaire + sujet."},
+          {q:"___ you need help, call me.", c:["Should","Would","Could"], r:0, e:"Should you need = If you need (registre soutenu)."},
+          {q:"Under no circumstances ___ leave the room.", c:["you should","should you","you must"], r:1, e:"Under no circumstances + inversion."},
+          {q:"Little ___ that she was being watched.", c:["she knew","did she know","knew she"], r:1, e:"Little did she know… : inversion avec did."}
+        ],
+        "Idiomes": [
+          {q:"« It costs an arm and a leg » signifie que c'est…", c:["dangereux","très cher","douloureux"], r:1, e:"cost an arm and a leg = coûter les yeux de la tête."},
+          {q:"« Once in a blue moon » signifie…", c:["la nuit","très rarement","par hasard"], r:1, e:"= tous les trente-six du mois."},
+          {q:"Stop beating around the ___ and tell me!", c:["tree","bush","garden"], r:1, e:"beat around the bush = tourner autour du pot."},
+          {q:"« Actually » se traduit par…", c:["actuellement","en fait","activement"], r:1, e:"Faux ami : actually = en fait. Actuellement = currently."},
+          {q:"« Eventually » se traduit par…", c:["éventuellement","finalement","évidemment"], r:1, e:"Faux ami : eventually = finalement."}
+        ]
+      }
+    }
+  }
+};
