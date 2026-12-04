@@ -22,6 +22,7 @@
     if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
     if(d.type==='cartes') return `<p class="et-consigne">${echap(d.consigne||'')}</p><div class="et-cartes">${d.ordreAffiche.map((k,i)=>`<div class="et-carte"><span class="et-lettre">${String.fromCharCode(65+i)}</span><p>${motsCliquables(d.cartes[k])}</p></div>`).join('')}</div>`+
       (d.original?`<details class="et-original"><summary>🖼️ Voir le document original (après l'activité de remise en ordre !)</summary><img src="${d.original}" alt="${echap(d.alt||'')}" loading="lazy"></details>`:'');
+    if(d.type==='video') return `<div class="et-video"><iframe src="${d.src}" title="${echap(d.alt||'Vidéo')}" loading="lazy" allowfullscreen></iframe></div><p class="et-figure"><a class="btn btn-clair" href="${d.src}" target="_blank" rel="noopener">▶️ Ouvrir la vidéo dans un nouvel onglet</a></p>${d.legende?`<p class="et-aide">${echap(d.legende)}</p>`:''}`;
     return '';
   }
   // ===== Les activités =====

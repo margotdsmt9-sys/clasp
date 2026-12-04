@@ -241,6 +241,69 @@ const ETUDES = {
               {label:"J'utilise au moins 5 mots du vocabulaire du thème", mots:["fits","spectral evidence","witchcraft","court","governor","accused","executed","fear","hysteria","beggar","slave","prison","trial","judge"], min:5} ]}
         ]}
       ]
+    },
+    // ===== Document 4 : vidéo Viator, Salem aujourd'hui =====
+    video: {
+      titre: "History and Haunting Walking Tour of Salem",
+      icone: "🎥",
+      intro: "Une vidéo qui présente une visite guidée de Salem aujourd'hui. Que reste-t-il de 1692 ? Peut-on transformer l'histoire en divertissement ?",
+      vocab: "🎥 Doc 4 · Salem today",
+      doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/0b858b7c1948955c", alt:"Vidéo Viator : History and Haunting Walking Tour of Salem, Massachusetts", legende:"Regarde la vidéo trois fois : une première fois sans rien noter, puis deux fois en prenant des notes pour les activités." },
+      etapes: [
+        { titre:"Look and react!", icone:"🔮", activites: [
+          { type:"questions", titre:"What is Salem today?", consigne:"Avant de regarder : que sais-tu de Salem aujourd'hui ? Fais des hypothèses.", items:[
+            {q:"What is Salem today? What can tourists do there?", r:"Salem is a small town in Massachusetts which is very touristic. People come to visit museums, memorials and cemeteries, to take ghost tours and to celebrate Halloween."},
+            {q:"Why do you think so many tourists go to Salem in October?", r:"I think they go there for Halloween, because Salem is famous for its witches."} ]},
+          { type:"relie", titre:"Words you will need", consigne:"Relie chaque mot à sa définition.", paires:[
+            ["a walking tour","A visit of a town on foot, with a guide"],["a tour guide","The person who shows tourists around"],["haunted","Visited by ghosts"],
+            ["a legend","An old story that may not be true"],["spooky","Strange and a bit frightening"],["a memorial","A place built to remember people who died"],
+            ["a souvenir shop","A shop where tourists buy objects to remember their trip"],["accurate","Correct, true to the facts"] ]}
+        ]},
+        { titre:"Listening", icone:"🎧", activites: [
+          { type:"questions", titre:"1. First listening: what is the video about?", consigne:"Première écoute, sans prendre de notes. Puis réponds.", items:[
+            {q:"What kind of document is it?", r:"It's a promotional video (an advertisement) for a guided walking tour of Salem, sold on Viator, a website that sells tours and activities."},
+            {q:"What is the video about?", r:"It presents a tour that mixes the real history of the 1692 witch trials with ghost stories and haunted places."},
+            {q:"Who is the video for?", r:"It is for tourists who want to visit Salem and book a tour."} ]},
+          { type:"questions", titre:"2. Second listening: take notes", consigne:"Deuxième écoute : note ce que tu entends et ce que tu vois. Trouve toi-même les catégories, puis compare avec la proposition.", items:[
+            {q:"Places you can see or visit", r:"Proposition de catégorie : PLACES (cemetery, houses, streets, memorial…)."},
+            {q:"Facts about the history of the trials", r:"Proposition de catégorie : HISTORY (1692, the trials, the accused, the judges…)."},
+            {q:"Ghosts, legends and haunted places", r:"Proposition de catégorie : HAUNTING / ENTERTAINMENT (ghost stories, spooky places, legends…)."},
+            {q:"Practical information for tourists", r:"Proposition de catégorie : TOURISM (the guide, the length of the tour, the price, how to book…)."} ]},
+          { type:"classe", titre:"3. History or entertainment?", consigne:"Range chaque élément : est-ce de l'histoire, ou du divertissement pour touristes ?", categories:["History","Entertainment"], items:[
+            ["the 1692 witch trials",0],["the names of the victims",0],["the judges and the court",0],["a memorial to the victims",0],["Puritan houses",0],["spectral evidence",0],
+            ["ghost stories",1],["haunted houses",1],["witch costumes",1],["souvenir shops",1],["spooky legends",1],["Halloween parties",1] ]}
+        ]},
+        { titre:"Think about it", icone:"💬", activites: [
+          { type:"qcm", titre:"1. What do you think?", consigne:"Il n'y a pas toujours une seule bonne réponse : lis bien l'explication.", items:[
+            {q:"What is the main goal of a video like this one?", c:["To teach history in a neutral way","To make people want to book a tour","To judge the victims"], r:1, e:"It's a promotional video: its goal is to attract tourists, even if it also gives some history."},
+            {q:"The victims of 1692 were…", c:["real witches","innocent people accused because of fear","actors"], r:1, e:"They were innocent people: the trials were based on fear and spectral evidence."},
+            {q:"Mixing history and ghost stories can…", c:["make history more attractive but less accurate","make history more accurate","have no effect"], r:0, e:"It can attract people to history, but it can also distort the facts."} ]},
+          { type:"questions", titre:"2. Compare with what you know", items:[
+            {q:"Based on your knowledge, does this video accurately reflect the history of the town? Justify.", r:"In my opinion, it does not completely reflect the history: the victims were not witches but innocent people, mostly women, who were hanged because of fear. Ghost stories make the trials look like entertainment, whereas it was a real tragedy."},
+            {q:"Who makes money out of the history of Salem today?", r:"Tour companies, shops, museums and the town itself make money out of it, because many tourists come every year."} ]}
+        ]},
+        { titre:"Grammar: debating", icone:"✏️", activites: [
+          { type:"grammaire", titre:"La leçon : donner son avis et débattre", ids:["g-opinion","g-debat"] },
+          { type:"trous", titre:"Build your arguments", consigne:"Complète avec le mot qui manque.", items:[
+            {p:"On the one hand, tourism helps people learn history. On the ___ hand, it can be disrespectful.", a:"d'un autre côté", r:["other"], e:"On the one hand… on the other hand…"},
+            {p:"I see your ___, but I disagree.", a:"point de vue", r:["point"], e:"I see your point, but… = je comprends ton point de vue, mais…"},
+            {p:"I ___ with you: it's a good way to remember the victims.", a:"être d'accord", r:["agree"], e:"I agree with you. (sans « am » !)"},
+            {p:"___, Salem makes a lot of money out of the trials.", a:"De plus", r:["moreover","what's more","what is more"], e:"Moreover / What's more = de plus."},
+            {p:"To ___, I think history should be respected.", a:"pour conclure", r:["conclude"], e:"To conclude, = pour conclure."},
+            {p:"___ my view, ghost tours are disrespectful.", a:"à mon avis", r:["in"], e:"In my view = à mon avis."} ]}
+        ]},
+        { titre:"Debate", icone:"🖊️", activites: [
+          { type:"redaction", titre:"Is it acceptable to turn history into entertainment?", consigne:"Choisis ton camp et prépare tes arguments pour le débat en classe. Tu peux prendre d'autres exemples : le Titanic, la Révolution française…", mots:"80 à 120 mots",
+            choix:[
+              {titre:"👍 Yes, it is acceptable", sujet:"Explain why turning history into entertainment can be a good thing.", amorces:["Firstly,…","Thanks to tourism, people…","It helps young people…","Moreover,…","For example, the Titanic…","To conclude,…"]},
+              {titre:"👎 No, it isn't", sujet:"Explain why turning history into entertainment can be a problem.", amorces:["Firstly,…","The victims were…","It is disrespectful because…","Moreover, companies make money out of…","However,…","To conclude,…"]} ],
+            criteres:[
+              {label:"J'organise mes idées (firstly, moreover, however, to conclude…)", mots:["firstly","secondly","moreover","what's more","however","on the one hand","on the other hand","to conclude","finally"], min:3},
+              {label:"Je donne mon opinion", mots:["i think","i believe","in my opinion","in my view","i'm convinced","i am convinced","i agree","i disagree"], min:1},
+              {label:"J'utilise au moins 4 mots du vocabulaire du thème", mots:["tourism","tourists","victims","history","entertainment","disrespectful","memorial","haunted","trials","accurate","money","witch"], min:4},
+              {label:"Je donne un exemple", mots:["for example","for instance","like"], min:1} ]}
+        ]}
+      ]
     }
   }
 };

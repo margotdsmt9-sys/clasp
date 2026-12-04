@@ -2,7 +2,8 @@
 (function(){
   const T = COURS[NIV][TH], docs = T.documents || [], z = document.getElementById('docs');
   const ico = l => /\.pdf$/i.test(l) ? '📕' : /\.(docx?|odt)$/i.test(l) ? '📘' : /\.(pptx?|odp)$/i.test(l) ? '📙' : /\.(png|jpe?g|webp)$/i.test(l) ? '🖼️' : '🔗';
-  let html = '<div class="cartes docs">';
+  let html = T.introDocs ? `<p class="astuce">🧭 ${T.introDocs}</p>` : '';
+  html += '<div class="cartes docs">';
   // Un document avec une page d'étude (champ etude) s'ouvre dans le site ; les autres ouvrent le fichier ou le lien
   html += docs.map(d=>d.etude
     ? `<div class="carte doc doc-etude"><div class="emoji">📖</div><h2>${d.titre}</h2>${d.desc?`<p>${d.desc}</p>`:''}<a class="btn" href="etude.html?niveau=${NIV}&theme=${TH}&doc=${d.etude}">Étudier le document →</a>${d.pdf?`<a class="doc-ouvrir" href="${d.pdf}" target="_blank" rel="noopener">⬇️ Télécharger le PDF</a>`:''}</div>`

@@ -86,3 +86,4 @@
 @media(max-width:600px){.et-cats{margin-left:0}.et-cherche .et-fr{min-width:0;flex-basis:100%}.et-trous input{width:7rem}}
 @media print{.et-act:not(:has(.et-redac)),.et-etape:not(:has(.et-redac)) > h2,.et-doc,.et-voc,.et-sommaire,.et-intro,#etude h1,.ariane,.et-sujets,.et-amorces,.et-criteres,#etude .btn{display:none!important}.et-redac{border:none;font-size:12pt;height:auto}}
 #etude .ariane a,#etude p a{color:var(--brun)}
+.et-video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.et-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
