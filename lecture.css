@@ -123,3 +123,4 @@
 .ordre-fl button:hover:not(:disabled){background:rgba(176,125,91,.3)}
 .comp-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
 .comp-bas .btn{margin-top:0}
+.pop-gram{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.1rem 0 .55rem}

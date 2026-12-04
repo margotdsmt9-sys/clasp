@@ -89,6 +89,8 @@
   function fermer(){ pop.hidden = true; document.querySelectorAll('.w.choisi,.mot-vo.choisi').forEach(e=>e.classList.remove('choisi')); cible=null; }
   function majCompteur(){ const n=document.getElementById('nb-carnet'); if(n){ n.textContent = nbCarnet(); n.parentElement.classList.remove('pulse'); void n.offsetWidth; n.parentElement.classList.add('pulse'); } }
 
+  // Fiches de grammaire volantes (module grammaire-volante.js) : 0 à 2 boutons « 📘 … » selon la forme cliquée
+  const gram = (mot, phrase) => { try{ const h = typeof GRAMMAIRE_VOLANTE!=='undefined' ? GRAMMAIRE_VOLANTE.boutons(mot, phrase, niv) : ''; return h ? `<div class="pop-gram">${h}</div>` : ''; }catch(e){ return ''; } };
   async function traduire(mot, phrase, ancre, traductionDonnee){
     cible = mot;
     pop.innerHTML = `<div class="pop-mot">${echap(mot)} <button class="pop-ecoute" title="Écouter">🔊</button></div><div class="pop-fr">Traduction…</div>`;
@@ -103,11 +105,13 @@
       majCompteur();
       pop.innerHTML = `<div class="pop-mot">${echap(mot)} <button class="pop-ecoute" title="Écouter">🔊</button></div>
         <div class="pop-fr">${echap(fr)}</div>
+        ${gram(mot, phrase)}
         <div class="pop-bas"><span class="pop-ok">✓ Ajouté au carnet</span> <button class="pop-annuler">Retirer</button> ${wr}</div>`;
       pop.querySelector('.pop-annuler').onclick = () => { CARNET.retirer(mot); majCompteur(); pop.querySelector('.pop-bas').innerHTML = `<span>Retiré du carnet.</span> ${wr}`; };
     } else {
       pop.innerHTML = `<div class="pop-mot">${echap(mot)} <button class="pop-ecoute" title="Écouter">🔊</button></div>
         <div class="pop-fr pop-rien">Traduction introuvable pour l'instant.</div>
+        ${gram(mot, phrase)}
         <div class="pop-bas"><button class="pop-ajout">Ajouter quand même</button> ${wr}</div>`;
       pop.querySelector('.pop-ajout').onclick = () => { CARNET.ajouter({mot, fr:'', phrase, texte:L.titre, lien:`lecture.html?niveau=${niv}&texte=${L.id}`}); majCompteur(); pop.querySelector('.pop-bas').innerHTML = `<span class="pop-ok">✓ Ajouté : complète la traduction dans ton carnet</span>`; };
     }
