@@ -205,3 +205,24 @@ body.page-voc main h1{color:#6f8f62}body.page-gram main h1{color:#5f7fa0}body.pa
 /* Cartes des documents qui ont une page d'étude (fil Thèmes, 2026-12-04) */
 .carte.doc-etude .btn{margin-top:auto;margin-bottom:.6rem}
 .carte.doc-etude .doc-ouvrir{margin-top:0;font-size:.9rem;text-decoration:none}
+
+/* Accueil : niveaux et thèmes */
+.niv-tete{text-decoration:none;color:inherit;display:block}
+.niv-tete:hover h2{text-decoration:underline}
+.niv-themes{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0 1rem}
+.theme-mini{display:block;text-decoration:none;color:var(--texte,inherit);padding:.6rem .8rem;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--bord);transition:background .2s,transform .2s}
+.theme-mini:hover{background:rgba(255,255,255,.85);transform:translateX(3px)}
+.theme-mini strong{color:var(--brun)}
+.theme-mini span:not(.diff){display:block;font-size:.85rem;color:var(--texte-doux);margin-top:.2rem}
+.diff{color:var(--brun);letter-spacing:.1em;font-size:.8rem;margin-left:.5rem;white-space:nowrap}
+.niv-voir{display:inline-block}
+.panneau a.col-titre{display:block;text-decoration:none;color:var(--brun);font-weight:800;border-radius:0;background:none}
+.nav a.col-titre:hover{text-decoration:underline}
+.themes-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.2rem}
+.theme-carte{text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.theme-carte h2{margin:.3rem 0 .6rem}
+.theme-carte p{margin:.35rem 0;font-size:.95rem}
+.theme-num{font-size:.85rem;font-weight:700;color:var(--texte-doux);text-transform:uppercase;letter-spacing:.05em}
+.theme-go{margin-top:auto;padding-top:.8rem;font-weight:700;color:var(--brun)}
+.theme-carte:hover .theme-go{text-decoration:underline}
+.ariane a{color:inherit}

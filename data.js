@@ -29,6 +29,8 @@ const COURS = {
   a1: {
     1: {
       titre: "🎃 This is Halloween",
+      difficulte: 1,
+      resume: { voc: "Les créatures, le corps et la météo pour décrire un monstre et une maison hantée.", gram: "can / can't, there is / there are, les prépositions de lieu, le comparatif et un premier prétérit." },
       documents: [],
       vocab: {
         "👻 Créatures": [["a witch","une sorcière"],["a ghost","un fantôme"],["a vampire","un vampire"],["a zombie","un zombie"],["a werewolf","un loup-garou"],["a mummy","une momie"],["a skeleton","un squelette"],["a monster","un monstre"],["a bat","une chauve-souris"],["a spider","une araignée"],["a black cat","un chat noir"],["a pumpkin","une citrouille"]],
@@ -81,6 +83,8 @@ const COURS = {
     },
     2: {
       titre: "🦘 Welcome to Australia",
+      difficulte: 2,
+      resume: { voc: "Les paysages, les animaux, les dangers et les villes d'Australie.", gram: "be + V-ing pour décrire ce qui se passe, le superlatif, l'impératif et can." },
       documents: [
         {titre:"72 Dangerous Animals: Australia", desc:"Vidéo : ce que peuvent faire les animaux dangereux d'Australie.", lien:"https://www.youtube.com/watch?v=6o1h0cpcMBs"},
         {titre:"Come and Say G'day", desc:"Vidéo : la publicité de l'office du tourisme australien.", lien:"https://www.youtube.com/watch?v=DEjgK96R0GA"}
@@ -134,6 +138,8 @@ const COURS = {
     },
     3: {
       titre: "🪶 Indigenous Canada",
+      difficulte: 3,
+      resume: { voc: "La nature, la culture autochtone, l'art et un pays multiculturel ; savoir donner son avis.", gram: "les quantifieurs (some, any, much, many), l'obligation (must, have to) et le prétérit." },
       documents: [],
       vocab: {
         "🌲 La nature": [["a river","une rivière"],["a lake","un lac"],["a tree","un arbre"],["a forest","une forêt"],["snow","la neige"],["the land","la terre, le territoire"],["a bear","un ours"],["a wolf (wolves)","un loup (des loups)"],["an eagle","un aigle"],["a moose","un élan, un orignal"],["a beaver","un castor"],["a salmon","un saumon"],["a buffalo","un bison"]],
@@ -185,6 +191,8 @@ const COURS = {
   b1: {
     1: {
       titre: "🧭 Voyages & expeditions",
+      difficulte: 1,
+      resume: { voc: "L'exploration, l'Antarctique et l'expédition de Shackleton, à travers une annonce, un journal de bord et un article de presse.", gram: "les adjectifs en -ed / -ing, la voix passive, les relatifs who / which et le participe présent." },
       documents: [
         {titre:"Men wanted: the Endurance ad", desc:"Annonce · la petite annonce attribuée à Shackleton.", etude:"annonce"},
         {titre:"Excerpt from Lee's journal", desc:"Journal de bord + carte du voyage, puis activité « mix & match » sur les risques.", etude:"journal"},
@@ -279,6 +287,8 @@ const COURS = {
     },
     2: {
       titre: "🧹 The Salem Witch Trials",
+      difficulte: 2,
+      resume: { voc: "Le puritanisme, la justice et la sorcellerie à Salem en 1692, puis Salem aujourd'hui.", gram: "l'obligation et la pression sociale, le prétérit et le passif, le discours indirect, argumenter (cause, conséquence, avis) et le son schwa." },
       documents: [
         {titre:"Exploring the History of the Puritans in Salem", desc:"Texte · qui étaient les puritains, la fondation de Salem, la place des femmes.", etude:"puritains"},
         {titre:"Justice in Salem", desc:"Image · une lithographie de Joseph E. Baker (vers 1892) représentant un procès de sorcière.", etude:"justice"},
@@ -387,6 +397,8 @@ const COURS = {
   c1: {
     1: {
       titre: "Thème 1",
+      difficulte: 1,
+      resume: { voc: "Connecteurs logiques, adjectifs nuancés et vocabulaire du débat de société.", gram: "les conditionnels, le regret et le souhait (I wish, if only), le subjonctif et le futur antérieur." },
       documents: [],
       vocab: {
         "🧩 Connecteurs logiques": [["however","cependant"],["nevertheless","néanmoins"],["whereas","alors que"],["furthermore","de plus"],["consequently","par conséquent"],["although","bien que"],["thus","ainsi"],["in spite of","malgré"],["provided that","à condition que"],["notwithstanding","nonobstant"]],
@@ -417,6 +429,8 @@ const COURS = {
     },
     2: {
       titre: "Thème 2",
+      difficulte: 2,
+      resume: { voc: "Expressions idiomatiques et faux amis.", gram: "l'inversion après les adverbes négatifs (never, hardly, not only…)." },
       documents: [],
       vocab: {
         "🗣️ Expressions idiomatiques": [["a piece of cake","du gâteau, très facile"],["to break the ice","briser la glace"],["to hit the nail on the head","mettre le doigt dessus"],["once in a blue moon","tous les trente-six du mois"],["to cost an arm and a leg","coûter les yeux de la tête"],["to beat around the bush","tourner autour du pot"],["to be on the same page","être sur la même longueur d'onde"],["to let the cat out of the bag","vendre la mèche"],["under the weather","patraque"],["the last straw","la goutte d'eau qui fait déborder le vase"]],
