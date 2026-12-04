@@ -13,8 +13,7 @@ const ETUDES = {
       doc: { type:"annonce", titre:"Men wanted",
         lignes:["for hazardous journey. Low wages, bitter cold, long hours of complete darkness. Safe return doubtful. Honour and recognition in event of success."],
         signature:"Ernest Shackleton · 4 Burlington st.",
-        legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition.",
-        figures:[{src:"documents/exploration/endurance-ad.jpg", alt:"L'annonce originale « Men wanted » de Shackleton", legende:"The original document."}] },
+        legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition." },
       etapes: [
         { titre:"Guess who?", icone:"🔮", activites: [
           { type:"qcm", titre:"1. Great explorers", consigne:"Warm-up : qui a fait quoi ?", items:[
@@ -237,7 +236,6 @@ const ETUDES = {
         {p:"Composite images of Endurance compiled from 25,000 digital scans mapped by underwater robots."},
         {p:"(Video) 3D scan reveals Sir Ernest Shackleton's ship Endurance in extraordinary detail."},
         {p:"More than a century after it sank below the icy Weddell Sea in Antarctica, forcing its crew to embark on one of the most celebrated survival quests in history, new images have revealed the remarkable state of preservation of Ernest Shackleton's ship Endurance."} ],
-        figures:[{src:"documents/exploration/guardian-3d-endurance.jpg", alt:"Capture de l'article du Guardian : image 3D de l'épave de l'Endurance au fond de la mer.", legende:"Screenshot of the article (with the 3D image of the wreck)."}],
         source:{texte:"The Guardian, Esther Addley, « New images show remarkable state of preservation of Ernest Shackleton's ship », 10 October 2024", lien:"https://www.theguardian.com/world/2024/oct/10/new-images-show-remarkable-state-of-preservation-of-ernest-shackletons-ship"} },
       etapes: [
         { titre:"Anticipation", icone:"🔮", activites: [
@@ -451,7 +449,6 @@ const ETUDES = {
       intro: "Comment tout a commencé, comment la peur s'est répandue et comment les procès ont pris fin.",
       vocab: "🕰️ Doc 3 · A chronology of events",
       doc: { type:"cartes", consigne:"Voici les 8 événements de la chronologie, dans le désordre. Lis-les attentivement.",
-        original:"documents/salem/timeline-salem-trials.jpg", alt:"La frise chronologique des procès de Salem, de janvier 1692 à 1711.",
         ordreAffiche:[4,0,6,2,7,1,5,3],
         cartes:[
           "Two young cousins, Betty Parris and Abigail Williams, began having violent fits. They screamed, convulsed, and claimed to see spirits.",
@@ -469,7 +466,7 @@ const ETUDES = {
             {q:"How did it end? For how long?", r:"I suppose it ended when important people were accused. The trials lasted about one year, from 1692 to 1693."} ]}
         ]},
         { titre:"Reading", icone:"🔍", activites: [
-          { type:"ordre", titre:"1. Put the events in the right order", consigne:"Utilise les flèches ▲▼ pour remettre les 8 événements dans l'ordre, puis vérifie. Ensuite, regarde le document original.", items:[
+          { type:"ordre", titre:"1. Put the events in the right order", consigne:"Utilise les flèches ▲▼ pour remettre les 8 événements dans l'ordre, puis vérifie.", items:[
             "Betty Parris and Abigail Williams began having violent fits.",
             "A local doctor suggested they were under an “evil hand.”",
             "Under pressure, the girls accused Tituba, Sarah Good and Sarah Osborne.",
