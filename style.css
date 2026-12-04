@@ -185,3 +185,20 @@ nav{display:flex;align-items:center;gap:.2rem}
   .fiche h2,.fiche h3{color:#000}
 }
 .cartes.docs{grid-template-columns:repeat(auto-fill,minmax(240px,320px))}
+/* ===== Menu Cours compact + rubriques différenciées (fil Thèmes, 2026-12-04) ===== */
+.panneau:not(.panneau-liste){grid-template-columns:repeat(3,minmax(230px,1fr));gap:.8rem;right:-60px}
+.panneau .theme-lien{display:block;font-weight:600;font-size:.93rem;padding:.45rem .6rem;white-space:normal}
+@media(max-width:860px){.panneau:not(.panneau-liste){right:0;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.panneau:not(.panneau-liste){grid-template-columns:1fr}}
+.r-voc{--r:#6f8f62;--rf:rgba(111,143,98,.14)}
+.r-gram{--r:#5f7fa0;--rf:rgba(95,127,160,.14)}
+.r-ex{--r:#b8704a;--rf:rgba(184,112,74,.14)}
+.r-quiz{--r:#8e6a96;--rf:rgba(142,106,150,.14)}
+.r-doc{--r:#a3843a;--rf:rgba(163,132,58,.15)}
+.rubriques{gap:.45rem;padding:0;background:none;border:0;width:auto}
+.rubriques a{background:var(--rf);color:var(--r);border:1px solid var(--rf);border-left:4px solid var(--r);font-weight:600;border-radius:12px;padding:.5rem 1rem}
+.rubriques a:hover{background:var(--rf);border-color:var(--r)}
+.rubriques a.actif{background:var(--r);border-color:var(--r);color:#fffaf3;box-shadow:0 4px 14px var(--rf)}
+.niv-carte .liens a[class^="r-"]{color:var(--r);background:var(--rf);border-color:transparent}
+.niv-carte .liens a[class^="r-"]:hover{background:var(--r);color:#fffaf3}
+body.page-voc main h1{color:#6f8f62}body.page-gram main h1{color:#5f7fa0}body.page-ex main h1{color:#b8704a}body.page-quiz main h1{color:#8e6a96}body.page-doc main h1{color:#a3843a}

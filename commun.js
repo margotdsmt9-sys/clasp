@@ -11,9 +11,9 @@ const _p = new URLSearchParams(location.search);
 const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get('niveau') : 'a1';
 const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
 const PAGE = location.pathname.split('/').pop() || 'index.html';
-const RUBRIQUES = [["vocabulaire.html","📚 Vocabulaire"],["grammaire.html","✏️ Grammaire"],["exercices.html","📝 Exercices"],["quiz.html","🎯 Quiz"],["documents.html","📄 Documents d'étude"]];
+const RUBRIQUES = [["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"],["documents.html","📄 Documents d'étude","doc"]];
 const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
-// Menu principal : Accueil, Cours (déroulant : niveau → thème → rubriques), Lecture VO
+// Menu principal : Accueil, Cours (déroulant compact : niveau → noms des thèmes), Lecture VO
 (function(){
   const nav=document.getElementById('menu'); if(!nav) return;
   const enCours = RUBRIQUES.some(r=>r[0]===PAGE);
@@ -22,8 +22,7 @@ const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
     cols+=`<div class="col"><div class="col-titre">${n.nom}<span>${n.titre}</span></div>`;
     for(const [t,th] of Object.entries(COURS[k])){
       const ici = enCours && NIV===k && TH===t;
-      cols+=`<div class="theme${ici?' ici':''}"><div class="theme-titre">${th.titre}</div><div class="theme-liens">`+
-        RUBRIQUES.map(([h,x])=>`<a href="${lien(h,k,t)}" class="${ici&&PAGE===h?'actif':''}">${x}</a>`).join('')+'</div></div>';
+      cols+=`<a href="${lien(ici?PAGE:'vocabulaire.html',k,t)}" class="theme-lien${ici?' actif':''}">${th.titre}</a>`;
     }
     cols+='</div>';
   }
@@ -47,7 +46,8 @@ const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
   z.outerHTML=`<div class="ariane">Cours › ${NIVEAUX[NIV].nom} › ${th.titre}</div>
    <div class="niveaux">${Object.entries(NIVEAUX).map(([k,n])=>`<a href="${lien(PAGE,k,'1')}" class="${k===NIV?'actif':''}">${n.nom} · ${n.titre}</a>`).join('')}</div>
    <div class="niveaux themes">${Object.entries(COURS[NIV]).map(([t,x])=>`<a href="${lien(PAGE,NIV,t)}" class="${t===TH?'actif':''}">${x.titre}</a>`).join('')}</div>
-   <div class="rubriques">${RUBRIQUES.map(([h,x])=>`<a href="${lien(h)}" class="${h===PAGE?'actif':''}">${x}</a>`).join('')}</div>`;
+   <div class="rubriques">${RUBRIQUES.map(([h,x,c])=>`<a href="${lien(h)}" class="r-${c}${h===PAGE?' actif':''}">${x}</a>`).join('')}</div>`;
+  const rc=RUBRIQUES.find(r=>r[0]===PAGE); if(rc) document.body.classList.add('page-'+rc[2]);
   document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=NIVEAUX[NIV].nom+' · '+th.titre);
   document.title=document.title.replace(' ·',' '+NIVEAUX[NIV].nom+' '+th.titre+' ·');
 })();
@@ -55,7 +55,7 @@ const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
 (function(){
   const z=document.getElementById('niv-cartes'); if(!z) return;
   z.innerHTML=Object.entries(NIVEAUX).map(([k,n])=>`<div class="carte niv-carte"><div class="niv-code">${n.nom}</div><h2>${n.titre}</h2><p>${n.desc}</p>`+
-    Object.entries(COURS[k]).map(([t,th])=>`<div class="mini-theme"><strong>${th.titre}</strong><div class="liens">${RUBRIQUES.map(([h,x])=>`<a href="${lien(h,k,t)}">${x}</a>`).join('')}</div></div>`).join('')+'</div>').join('');
+    Object.entries(COURS[k]).map(([t,th])=>`<div class="mini-theme"><strong>${th.titre}</strong><div class="liens">${RUBRIQUES.map(([h,x,c])=>`<a href="${lien(h,k,t)}" class="r-${c}">${x}</a>`).join('')}</div></div>`).join('')+'</div>').join('');
 })();
 // Fond animé (bulles floues) + halo qui suit la souris
 const fond=document.createElement('div'); fond.className='fond';
