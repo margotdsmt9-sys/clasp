@@ -448,6 +448,7 @@ const ETUDES = {
       icone: "🕰️",
       intro: "Comment tout a commencé, comment la peur s'est répandue et comment les procès ont pris fin.",
       vocab: "🕰️ Doc 3 · A chronology of events",
+      traceEcrite: { titre:"La frise chronologique des procès de Salem", texte:"Voici la trace écrite à garder : la frise complète, de janvier 1692 à 1711. Télécharge-la ou imprime-la pour la coller dans ton cahier.", pdf:"documents/salem/frise-salem-witch-trials.pdf", apercu:"documents/salem/frise-salem-apercu.jpg" },
       doc: { type:"cartes", consigne:"Voici les 8 événements de la chronologie, dans le désordre. Lis-les attentivement.",
         ordreAffiche:[4,0,6,2,7,1,5,3],
         cartes:[
