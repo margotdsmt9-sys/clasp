@@ -5,15 +5,37 @@
   // Un texte déplacé d'un niveau à l'autre reste trouvable (anciens liens, carnet)
   const nivTexte = Object.keys(LECTURES).find(k=>LECTURES[k].some(x=>x.id===P.get('texte')));
   const niv = nivTexte || (LECTURES[P.get('niveau')] ? P.get('niveau') : 'a1');
-  const liste = LECTURES[niv];
-  const L = liste.find(x=>x.id===P.get('texte')) || liste[0];
+  const liste = [...LECTURES[niv]].sort((a,b)=>(a.difficulte||99)-(b.difficulte||99));
+  const L = liste.find(x=>x.id===P.get('texte'));
   const echap = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const attr = s => echap(s).replace(/"/g,'&quot;');
+  // Temps de lecture estimé : champ duree s'il existe, sinon environ 120 mots par minute
+  const duree = x => x.duree || Math.max(1, Math.round(x.texte.replace(/\[([^|\]]+)\|[^\]]+\]/g,'$1').split(/\s+/).length / 120)) + ' min';
+  const maxDiff = Math.max(...liste.map(x=>x.difficulte||1));
+  const points = x => { const d = x.difficulte||1; return `<span class="diff" title="Difficulté ${d} sur ${maxDiff}">${'●'.repeat(d)}${'○'.repeat(Math.max(0,maxDiff-d))}</span>`; };
 
-  // Choix du niveau puis du texte
+  // Choix du niveau
   document.getElementById('niv-lecture').innerHTML = Object.entries(NIVEAUX).map(([k,n])=>`<a href="lecture.html?niveau=${k}" class="${k===niv?'actif':''}">${n.nom} · ${n.titre}</a>`).join('');
   const docs = document.getElementById('docs-lecture');
-  docs.innerHTML = liste.map(x=>`<a href="lecture.html?niveau=${niv}&texte=${x.id}" class="${x===L?'actif':''}">📄 ${x.titre} <span class="badge">${x.niveau||NIVEAUX[niv].nom}</span></a>`).join('');
+
+  // Sans texte choisi : la liste des lectures du niveau, de la plus facile à la plus difficile
+  if(!L){
+    docs.remove();
+    document.title = 'Lecture VO ' + NIVEAUX[niv].nom + ' · Clasp';
+    const activites = x => [COMPREHENSION && COMPREHENSION[x.id] ? '🎯 Quiz' : '', x.recherche ? '🔍 Chasse aux mots' : '', x.exercice ? '🧩 Texte à trous' : ''].filter(Boolean).join(' · ');
+    document.getElementById('lecture').innerHTML = `
+      <p class="intro-liste-vo">Les lectures ${NIVEAUX[niv].nom} sont rangées de la plus facile à la plus difficile. Choisis-en une pour la lire en ligne.</p>
+      <div class="themes-grille">${liste.map((x,i)=>`<a class="carte theme-carte lecture-choix" href="lecture.html?niveau=${niv}&texte=${x.id}">
+        <div class="theme-num">Lecture ${i+1} ${points(x)}</div>
+        <h2>${x.titre}</h2>
+        ${x.resume?`<p>${x.resume}</p>`:''}
+        <p class="meta-vo">⏱️ ${duree(x)} de lecture${x.type==='dialogue'?' · 💬 Dialogue':''}</p>
+        ${activites(x)?`<p class="meta-vo">${activites(x)}</p>`:''}
+        <span class="theme-go">Lire le texte →</span></a>`).join('')}</div>`;
+    return;
+  }
+  docs.innerHTML = `<a class="retour-liste" href="lecture.html?niveau=${niv}">← Toutes les lectures ${NIVEAUX[niv].nom}</a>` +
+    liste.map(x=>`<a href="lecture.html?niveau=${niv}&texte=${x.id}" class="${x===L?'actif':''}">📄 ${x.titre}</a>`).join('');
   document.title = L.titre + ' · Lecture VO · Clasp';
 
   // Mise en forme du texte : chaque phrase et chaque mot deviennent cliquables
@@ -32,7 +54,7 @@
     <div class="regle lecture-carte">
       ${L.image?`<img class="illus-vo" src="${L.image}" alt="">`:''}
       <h2>${L.titre} <span class="badge">${L.niveau||NIVEAUX[niv].nom}</span></h2>
-      ${L.auteur?`<p class="auteur-vo">${L.auteur}${L.duree?' · '+L.duree+' de lecture':''}</p>`:''}
+      <p class="auteur-vo">${L.auteur?L.auteur+' · ':''}⏱️ ${duree(L)} de lecture</p>
       <div class="outils-vo">
         <button class="btn" id="ecouter-vo">🔊 Écouter le texte</button>
         <label class="vitesse-vo">Vitesse <select id="vitesse-vo"><option value="0.7">🐢 Lente</option><option value="0.9" selected>Normale</option><option value="1.05">Rapide</option></select></label>

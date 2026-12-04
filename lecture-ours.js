@@ -2,6 +2,8 @@
 // Source : English Fairy Tales, recueillis par Joseph Jacobs (1890). Domaine public.
 LECTURES.b1.push({
   id: "three-bears",
+  difficulte: 3,
+  resume: "Le conte original de Boucles d'or : une vieille femme entre chez trois ours et goûte à tout. Un anglais d'autrefois, avec quelques mots anciens.",
   titre: "The Three Bears",
   auteur: "Conte traditionnel · English Fairy Tales, Joseph Jacobs",
   source: "Texte : English Fairy Tales, recueillis par Joseph Jacobs (1890), domaine public.",

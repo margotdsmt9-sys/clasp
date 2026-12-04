@@ -4,6 +4,8 @@
 const LECTURES = {
   a1: [{
     id: "market",
+    difficulte: 1,
+    resume: "Chaque samedi, Emma va au marché avec son grand-père : fruits, fromage et chocolat chaud.",
     titre: "A Day at the Market",
     texte: `Every Saturday, Emma goes to the [market|marché] with her grandfather. They walk there together because it is not far from their house.
 At the market, there are a lot of [stalls|stands]. Emma loves the fruit stall. She buys red apples, yellow bananas and some [strawberries|fraises].
@@ -18,6 +20,8 @@ At eleven o'clock, they sit at a small café and drink hot chocolate. Emma is ha
   }],
   b1: [{
     id: "abroad",
+    difficulte: 1,
+    resume: "À 19 ans, le narrateur part un an à Dublin : le mal du pays au début, puis les rencontres qui l'ont fait grandir.",
     titre: "The Year I Moved Abroad",
     texte: `When I was nineteen, I decided to spend a year in Dublin. I had never lived [abroad|à l'étranger] before, and I was both excited and terrified.
 The first weeks were hard. I couldn't understand the local [accent|accent], and I felt [homesick|qui a le mal du pays] almost every evening.
@@ -32,6 +36,8 @@ Looking back, I think that year has [shaped|façonner] the person I am today. If
   }],
   c1: [{
     id: "choice",
+    difficulte: 1,
+    resume: "Un court essai sur le paradoxe du choix : pourquoi trop d'options peut nous rendre moins heureux.",
     titre: "The Paradox of Choice",
     texte: `We tend to assume that more choice inevitably leads to greater [freedom|liberté] and, by extension, greater happiness. Yet a growing body of research suggests the opposite may be true.
 Faced with dozens of [nearly identical|presque identiques] options, consumers often experience a kind of paralysis. Rather than feeling [empowered|avoir plus de pouvoir], they [second-guess|remettre en question] their decisions and are left with a lingering sense of regret.

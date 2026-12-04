@@ -2,6 +2,8 @@
 // Source : VOA Learning English (Voice of America), d'après Washington Irving. Domaine public.
 LECTURES.b1.push({
   id: "sleepy-hollow",
+  difficulte: 2,
+  resume: "Un maître d'école amoureux, un rival jaloux et un mystérieux cavalier sans tête : un grand classique américain qui fait frissonner.",
   titre: "The Legend of Sleepy Hollow",
   auteur: "Washington Irving · adaptation VOA Learning English",
   duree: "9 min",

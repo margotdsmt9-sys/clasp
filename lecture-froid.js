@@ -3,6 +3,8 @@
 // Format dialogue : une réplique par ligne, les personnages parlent chacun leur tour (personnages[0], personnages[1], ...).
 LECTURES.a1.push({
   id: "bundle-up",
+  difficulte: 2,
+  resume: "Un dialogue drôle : Jo part à un rendez-vous par grand froid, et Sam imagine toutes les catastrophes possibles pour lui faire mettre un gros manteau.",
   titre: "Bundle Up!",
   type: "dialogue",
   personnages: ["Sam", "Jo"],

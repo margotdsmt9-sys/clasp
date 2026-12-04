@@ -124,3 +124,9 @@
 .comp-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
 .comp-bas .btn{margin-top:0}
 .pop-gram{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.1rem 0 .55rem}
+/* Liste des lectures d'un niveau */
+.intro-liste-vo{margin-top:0}
+.meta-vo{color:var(--texte-doux);font-size:.88rem!important;margin:.2rem 0!important}
+.lecture-choix h2{font-size:1.3rem}
+.docs-vo a.retour-liste{background:none;border-color:transparent;font-weight:700;padding-left:.2rem}
+.docs-vo a.retour-liste:hover{text-decoration:underline;background:none}
