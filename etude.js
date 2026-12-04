@@ -19,7 +19,7 @@
   // Images et source ajoutées à n'importe quel document (figures:[{src,alt,legende}], source:{texte,lien})
   function htmlDocument(){
     const d = D.doc;
-    const figs = (d.figures||[]).map(f=>`<figure class="et-figure et-fig-plus"><img src="${f.src}" alt="${echap(f.alt||'')}" loading="lazy">${f.legende?`<figcaption>${echap(f.legende)}</figcaption>`:''}</figure>`).join('');
+    const figs = (d.figures||[]).map(f=>`<figure class="et-figure et-fig-plus"><img src="${f.src}" alt="${echap(f.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir">${f.legende?`<figcaption>${echap(f.legende)} · 🔍 clique sur l'image pour l'agrandir</figcaption>`:''}</figure>`).join('');
     const src = d.source ? `<p class="et-source">📎 Source : ${echap(d.source.texte)}${d.source.lien?` · <a href="${d.source.lien}" target="_blank" rel="noopener">lire l'article en ligne ↗</a>`:''}</p>` : '';
     return htmlDocBase() + figs + src;
   }
@@ -270,3 +270,18 @@
   document.addEventListener('click', e=>{ if(bulle && !bulle.contains(e.target)) fermer(); });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') fermer(); });
 })();
+
+// ===== Agrandir une image du document (clic → plein écran ; un second clic zoome encore) =====
+document.addEventListener('click', e=>{
+  const img = e.target.closest('img.et-zoomable'); if(!img) return;
+  const fond = document.createElement('div'); fond.className = 'et-loupe';
+  fond.innerHTML = `<button type="button" class="et-loupe-fermer" aria-label="Fermer">✕</button><div class="et-loupe-zone"><img src="${img.src}" alt="${img.alt.replace(/"/g,'&quot;')}"></div><p class="et-loupe-aide">Clique sur l'image pour zoomer encore · Échap pour fermer</p>`;
+  document.body.appendChild(fond); document.body.style.overflow='hidden';
+  const touche = ev => { if(ev.key==='Escape') fermer(); };
+  const fermer = () => { fond.remove(); document.body.style.overflow=''; document.removeEventListener('keydown', touche); };
+  document.addEventListener('keydown', touche);
+  fond.querySelector('.et-loupe-fermer').onclick = fermer;
+  fond.addEventListener('click', ev=>{ if(ev.target===fond) fermer(); });
+  const grand = fond.querySelector('.et-loupe-zone img');
+  grand.onclick = () => grand.classList.toggle('et-loupe-x2');
+});
