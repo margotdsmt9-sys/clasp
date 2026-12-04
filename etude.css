@@ -1,0 +1,88 @@
+/* ===== Pages d'étude d'un document (etude.html) ===== */
+#etude .btn-clair{background:rgba(255,250,243,.75);color:var(--brun);border:1px solid rgba(138,95,69,.3);box-shadow:none}
+#etude .btn{padding:.55rem 1.2rem;font-size:.95rem;margin-top:.8rem}
+.et-intro{font-size:1.05rem}
+.et-sommaire{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.4rem}
+.et-sommaire a{text-decoration:none;color:var(--brun);background:rgba(163,132,58,.15);border:1px solid rgba(163,132,58,.3);padding:.4rem .9rem;border-radius:999px;font-weight:600;font-size:.92rem}
+.et-sommaire a:hover{background:#a3843a;color:#fffaf3}
+.et-etape{margin-top:2rem;scroll-margin-top:110px}
+.et-titre-etape{color:#a3843a;border-bottom:2px solid rgba(163,132,58,.3);padding-bottom:.3rem}
+.et-act{margin:1rem 0}
+.et-act h3{margin-top:0;color:var(--brun)}
+.et-consigne{font-weight:600;color:var(--texte)}
+.et-q{font-weight:600;color:var(--texte);margin:.2rem 0 .4rem}
+.et-aide{font-size:.88rem;font-style:italic;color:var(--texte-doux)}
+.et-score{display:inline-block;margin-top:.8rem;font-weight:700;color:var(--brun)}
+.et-expl{font-size:.9rem;margin:.3rem 0 0}
+.et-petit{border:1px solid rgba(138,95,69,.25);background:rgba(255,255,255,.6);border-radius:8px;padding:.15rem .45rem;cursor:pointer;font-size:.85rem}
+#etude input[type=text],#etude textarea,#etude select{font:inherit;font-size:.95rem;padding:.4rem .6rem;border-radius:10px;border:1px solid rgba(138,95,69,.3);background:rgba(255,255,255,.75);color:var(--texte);max-width:100%}
+#etude textarea{width:100%;box-sizing:border-box;resize:vertical}
+/* Le document */
+.et-texte p{color:var(--texte);line-height:1.75}
+.et-texte h3{margin:1rem 0 .2rem;color:var(--brun)}
+.et-w{border-radius:4px;transition:background .2s}
+.et-allume{background:#f3d27a;box-shadow:0 0 0 3px #f3d27a}
+.et-figure{margin:0}.et-figure img,.et-original img,.et-zone-img img{width:100%;border-radius:12px;display:block}
+.et-figure figcaption{font-size:.88rem;font-style:italic;color:var(--texte-doux);margin-top:.4rem}
+.et-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem}
+.et-carte{background:rgba(255,255,255,.55);border:1px solid rgba(138,95,69,.2);border-radius:14px;padding:.6rem .8rem;position:relative}
+.et-carte p{margin:.2rem 0 0;color:var(--texte);font-size:.95rem;line-height:1.55}
+.et-lettre{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#a3843a;color:#fffaf3;font-weight:800;font-size:.9rem}
+.et-original{margin-top:1rem}.et-original summary{cursor:pointer;font-weight:600;color:var(--brun)}
+.et-pdf{display:flex;flex-wrap:wrap;gap:.4rem}
+.et-voc table td:first-child{font-weight:600;color:var(--texte)}
+/* Mots cliquables */
+.et-copie .et-w{cursor:pointer}
+.et-copie .et-w:hover{background:rgba(176,125,91,.15)}
+.et-choisi{background:rgba(176,125,91,.3)}
+.et-surl{background:color-mix(in srgb,var(--c) 35%,transparent)}
+.et-bon{background:rgba(122,154,106,.45)!important}
+.et-faux{background:rgba(184,102,90,.35)!important;text-decoration:line-through}
+.et-manque{text-decoration:underline dotted var(--vert) 2px;text-underline-offset:3px}
+.et-stylos{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+.et-stylo{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:999px;padding:.35rem .8rem;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 15%,white);color:var(--texte)}
+.et-stylo.actif{background:var(--c);color:#fff}
+/* Lignes d'exercices */
+.et-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;padding:.45rem .6rem;border-radius:12px;margin:.25rem 0;background:rgba(255,255,255,.35)}
+.et-ligne.ok{background:rgba(160,185,140,.3)}.et-ligne.ko{background:rgba(214,150,135,.25)}
+.et-g{font-weight:600;color:var(--texte);flex:0 1 auto}
+.et-relie select{flex:1 1 220px}
+.et-cherche,.et-questions,.et-qcm{padding-left:1.3rem}
+.et-cherche li{margin:.35rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.et-cherche .et-fr{min-width:9rem;font-weight:600;color:var(--texte)}
+.et-cherche li.ok input{border-color:var(--vert);background:rgba(160,185,140,.35)}
+.et-cherche li.montre input{border-color:#a3843a;background:rgba(243,210,122,.3)}
+.et-questions li{margin:.7rem 0}
+.et-questions details summary{cursor:pointer;color:var(--brun);font-size:.9rem;margin-top:.3rem}
+.et-questions details p{background:rgba(160,185,140,.18);padding:.5rem .8rem;border-radius:10px;color:var(--texte)}
+.et-qcm li{margin:.8rem 0}
+.et-choix{display:flex;flex-wrap:wrap;gap:.4rem}
+.et-choix button,.et-cats button,.et-syll button,.et-etiquettes button,.et-sujets button,.et-amorce{font:inherit;font-size:.92rem;cursor:pointer;border-radius:10px;padding:.4rem .8rem;border:1px solid rgba(138,95,69,.3);background:rgba(255,255,255,.7);color:var(--texte)}
+.et-choix button.bon{background:rgba(160,185,140,.5);border-color:var(--vert)}
+.et-choix button.faux{background:rgba(214,150,135,.45);border-color:var(--rouge)}
+.et-cats{display:flex;flex-wrap:wrap;gap:.3rem;margin-left:auto}
+.et-cats button.actif,.et-syll button.actif,.et-etiquettes button.actif,.et-sujets button.actif{background:var(--brun);color:#fffaf3;border-color:var(--brun)}
+.et-etiquettes{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.et-etiquettes button.ok{background:rgba(160,185,140,.5);border-color:var(--vert);text-decoration:line-through;cursor:default}
+.et-zone-img{position:relative;cursor:crosshair}
+.et-repere{position:absolute;transform:translate(-50%,-50%);background:var(--vert);color:#fff;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.et-ordre{padding-left:1.6rem}
+.et-ordre li{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;margin:.35rem 0;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(138,95,69,.18)}
+.et-ordre li.ok{background:rgba(160,185,140,.35)}.et-ordre li.ko{background:rgba(214,150,135,.3)}
+.et-ordre .et-txt{flex:1;color:var(--texte);font-size:.93rem}
+.et-fleches{display:flex;flex-direction:column;gap:.15rem}
+.et-fleches button{border:1px solid rgba(138,95,69,.3);background:#fff;border-radius:6px;cursor:pointer;font-size:.7rem;padding:.1rem .45rem}
+.et-fleches button:disabled{opacity:.3;cursor:default}
+.et-trous input{width:9rem}
+.et-trous .et-expl{flex-basis:100%}
+.et-syll{display:flex;gap:2px}
+.et-syll button{border-radius:6px;padding:.3rem .55rem}
+.et-gram .regle{background:rgba(255,255,255,.35);box-shadow:none;margin:.6rem 0}
+.et-sujets{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}
+.et-amorce{font-size:.85rem;padding:.25rem .6rem;margin:.15rem 0}
+.et-compteur{font-size:.88rem;color:var(--texte-doux);margin:.3rem 0}
+.et-criteres{list-style:none;padding:0;margin:.4rem 0}
+.et-criteres li{padding:.2rem 0;color:var(--texte-doux)}.et-criteres li.ok{color:var(--vert);font-weight:600}
+@media(max-width:600px){.et-cats{margin-left:0}.et-cherche .et-fr{min-width:0;flex-basis:100%}.et-trous input{width:7rem}}
+@media print{.et-act:not(:has(.et-redac)),.et-etape:not(:has(.et-redac)) > h2,.et-doc,.et-voc,.et-sommaire,.et-intro,#etude h1,.ariane,.et-sujets,.et-amorces,.et-criteres,#etude .btn{display:none!important}.et-redac{border:none;font-size:12pt;height:auto}}
+#etude .ariane a,#etude p a{color:var(--brun)}

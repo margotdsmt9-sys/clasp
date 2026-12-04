@@ -4,6 +4,7 @@
 //   vocab : des groupes de mots  →  "Nom du groupe": [["mot anglais","traduction"], ...]
 //   exercices (texte à trous) :  {p:"phrase avec ___", a:"aide", r:["réponse acceptée", ...], e:"explication"}
 //   documents (documents d'étude) :  {titre:"Nom", desc:"description courte", lien:"documents/fichier.pdf" ou "https://..."}
+//     ou, pour un document avec sa propre page d'étude : {titre, desc, etude:"identifiant dans etudes-data.js", pdf:"documents/…pdf"}
 //   quiz (QCM) :  "Nom du quiz": [{q:"énoncé", c:[choix], r:index de la bonne réponse (0 = premier), e:"explication"}]
 // La grammaire de chaque thème se trouve dans grammaire.html (sections data-niveau / data-theme).
 const NIVEAUX = {
@@ -234,14 +235,19 @@ const COURS = {
     2: {
       titre: "🧹 The Salem Witch Trials",
       documents: [
-        {titre:"History and Haunting Walking Tour of Salem", desc:"Vidéo : Salem aujourd'hui, entre histoire et tourisme.", lien:"https://ladigitale.dev/digiview/#/v/0b858b7c1948955c"}
+        {titre:"Exploring the History of the Puritans in Salem", desc:"Texte · qui étaient les puritains, la fondation de Salem, la place des femmes.", etude:"puritains", pdf:"documents/salem/puritan-history-in-salem.pdf"},
+        {titre:"Justice in Salem", desc:"Image · une lithographie de Joseph E. Baker (vers 1892) représentant un procès de sorcière.", etude:"justice", pdf:"documents/salem/justice-in-salem.pdf"},
+        {titre:"A chronology of events", desc:"Frise chronologique · de janvier 1692 à 1711.", etude:"chronologie", pdf:"documents/salem/timeline-salem-trials.pdf"}
       ],
       vocab: {
         "⚖️ La justice": [["a trial","un procès"],["a court","un tribunal"],["a judge","un juge"],["the jury","le jury"],["a lawyer","un avocat"],["the defence","la défense"],["the prosecution","l'accusation"],["a witness","un témoin"],["evidence","des preuves"],["to accuse somebody of","accuser quelqu'un de"],["the accused","l'accusé(e)"],["guilty / innocent","coupable / innocent"],["to confess","avouer"],["to testify","témoigner"],["a sentence","une peine"],["to sentence to death","condamner à mort"],["to hang (hanged)","pendre"],["a court clerk","un greffier"],["Your Honour","Votre Honneur"]],
         "🧙 La sorcellerie": [["a witch","une sorcière"],["witchcraft","la sorcellerie"],["a witch hunt","une chasse aux sorcières"],["the Devil","le Diable"],["to cast a spell","jeter un sort"],["a curse","une malédiction"],["possessed","possédé(e)"],["a fit","une crise"],["spectral evidence","une « preuve » spectrale (vision, rêve)"],["evil","maléfique, le mal"],["hysteria","l'hystérie"]],
         "⛪ Puritanisme & société": [["the Puritans","les puritains"],["a colony","une colonie"],["a settler","un colon"],["strict","strict"],["a sin","un péché"],["to obey","obéir"],["to be forbidden to","être interdit de"],["to be expected to","être censé"],["to be supposed to","être censé"],["a reputation","une réputation"],["an outcast","un(e) exclu(e)"],["gossip","les ragots"],["misogyny","la misogynie"],["a scapegoat","un bouc émissaire"]],
         "🏛️ Salem aujourd'hui": [["a walking tour","une visite à pied"],["haunted","hanté"],["a museum","un musée"],["a memorial","un mémorial"],["entertainment","le divertissement"],["to make money out of","faire de l'argent avec"],["accurate","fidèle, exact"],["disrespectful","irrespectueux"]],
-        "🔗 Cause & conséquence": [["because + phrase","parce que"],["because of + nom","à cause de"],["as / since","comme, puisque"],["so","donc"],["therefore","par conséquent"],["as a result","en conséquence"],["consequently","par conséquent"],["that's why","c'est pourquoi"]]
+        "🔗 Cause & conséquence": [["because + phrase","parce que"],["because of + nom","à cause de"],["as / since","comme, puisque"],["so","donc"],["therefore","par conséquent"],["as a result","en conséquence"],["consequently","par conséquent"],["that's why","c'est pourquoi"]],
+        "📜 Doc 1 · The Puritans in Salem": [["a settler","un colon"],["the wilderness","l'étendue sauvage"],["pious","pieux"],["worship","le culte"],["faith","la foi"],["a household","un foyer"],["to purify","purifier"],["a Protestant","un protestant"],["religious convictions","des convictions religieuses"],["to escape persecution","fuir la persécution"],["a settlement","une colonie, un village de colons"],["harsh","rude, rigoureux"],["rocky soil","un sol rocailleux"],["unfamiliar","inconnu"],["survival","la survie"],["challenging","difficile, éprouvant"],["to rely on","compter sur, dépendre de"],["trade","le commerce"],["rigid gender roles","des rôles très stricts selon le sexe"],["obedient","obéissant"],["dedicated to","dévoué à"],["to be excluded from","être exclu de"],["a governor","un gouverneur"]],
+        "🖼️ Doc 2 · Justice in Salem": [["a lithograph","une lithographie"],["a courtroom","une salle d'audience"],["a crowd","une foule"],["fearful","effrayé"],["shouting","qui crie"],["collapsed","effondré"],["shackles","des chaînes, des fers"],["a light beam","un rayon de lumière"],["chaos","le chaos"],["a guard","un garde"],["a spear","une lance"],["to raise one's arms","lever les bras"],["to beg","supplier"],["a plea","une plaidoirie"],["fair / unfair","juste / injuste"],["in the foreground","au premier plan"],["in the background","à l'arrière-plan"]],
+        "🕰️ Doc 3 · A chronology of events": [["violent fits","de violentes crises"],["to convulse","avoir des convulsions"],["to claim","affirmer, prétendre"],["an evil hand","une main maléfique"],["under pressure","sous la pression"],["a slave","un(e) esclave"],["a beggar","un mendiant, une mendiante"],["elderly","âgé"],["to attend church","aller à l'église"],["to be convicted","être condamné"],["to spread (spread)","se répandre"],["to target","prendre pour cible"],["outspoken","qui a son franc-parler"],["socially marginal","marginal, exclu"],["executed","exécuté"],["to die in prison","mourir en prison"],["to dissolve a court","dissoudre un tribunal"],["to clear someone's name","blanchir quelqu'un"],["compensation","un dédommagement"],["mass hysteria","l'hystérie collective"],["injustice","l'injustice"],["fear-driven","guidé par la peur"]]
       },
       exercices: [
         {p:"In Puritan society, women ___ obey their husbands.", a:"obligation, au passé", r:["had to","were expected to","were supposed to"], e:"Obligation au passé → had to (must n'a pas de prétérit)."},
@@ -252,7 +258,23 @@ const COURS = {
         {p:"\"Confess!\" the judge told her. → The judge told her ___ confess.", a:"discours indirect (ordre)", r:["to"], e:"Ordre rapporté → tell somebody to + base verbale."},
         {p:"\"Do you see the Devil?\" he asked. → He asked her ___ she saw the Devil.", a:"discours indirect (question)", r:["if","whether"], e:"Question fermée rapportée → if / whether."},
         {p:"There was no real evidence. ___, many innocent people died.", a:"conséquence", r:["therefore","as a result","consequently"], e:"Conséquence → therefore, as a result, consequently."},
-        {p:"She was accused ___ she lived alone.", a:"cause", r:["because","as","since"], e:"Cause suivie d'une phrase → because (ou as, since)."}
+        {p:"She was accused ___ she lived alone.", a:"cause", r:["because","as","since"], e:"Cause suivie d'une phrase → because (ou as, since)."},
+        {p:"Puritans ___ to go to church every Sunday.", a:"require, passif", r:["were required"], e:"be required to = être tenu de (obligation officielle)."},
+        {p:"Women ___ to be pious, obedient and dedicated to their families.", a:"expect, passif", r:["were expected"], e:"be expected to = être censé (pression sociale)."},
+        {p:"Settlers ___ rely on trade and fishing to survive.", a:"obligation, au passé", r:["had to"], e:"Obligation au passé : had to."},
+        {p:"Dancing on Sundays ___ forbidden.", a:"be, au prétérit", r:["was"], e:"be forbidden : être interdit (sujet singulier → was)."},
+        {p:"Under pressure, the girls ___ three women of witchcraft.", a:"accuse", r:["accused"], e:"Prétérit régulier : -ed."},
+        {p:"Fear ___ quickly in Salem.", a:"spread", r:["spread"], e:"spread est irrégulier et ne change pas : spread → spread."},
+        {p:"Twenty people ___ in 1692.", a:"execute, passif", r:["were executed"], e:"Passif au prétérit : were + participe passé."},
+        {p:"Tituba ___ by the girls.", a:"accuse, passif", r:["was accused"], e:"Passif au prétérit : was + participe passé + by."},
+        {p:"The special court ___ in October 1692.", a:"dissolve, passif", r:["was dissolved"], e:"Passif au prétérit."},
+        {p:"\"I am a simple woman,\" she said. → She said she ___ a simple woman.", a:"discours indirect", r:["was"], e:"am → was."},
+        {p:"\"I saw her spirit,\" the girl said. → The girl said she ___ her spirit.", a:"discours indirect", r:["had seen"], e:"Prétérit → past perfect : had seen."},
+        {p:"\"Tell the truth!\" the judge said. → The judge told her ___ the truth.", a:"discours indirect (ordre)", r:["to tell"], e:"Ordre → tell somebody to + base verbale."},
+        {p:"\"Will you confess?\" he asked. → He asked her if she ___ confess.", a:"discours indirect (question)", r:["would"], e:"will → would."},
+        {p:"Many people were hanged ___ spectral evidence.", a:"cause + nom", r:["because of"], e:"because of + nom."},
+        {p:"The governor's wife was accused. ___, he dissolved the court.", a:"conséquence", r:["as a result","therefore","consequently"], e:"Conséquence en début de phrase, suivie d'une virgule."},
+        {p:"___ my opinion, the trials were unfair.", a:"à mon avis", r:["in"], e:"In my opinion = à mon avis."}
       ],
       quiz: {
         "Obligation & interdiction": [
@@ -278,6 +300,38 @@ const COURS = {
           {q:"Combien de personnes ont été exécutées ?", c:["2","20","200"], r:1, e:"19 personnes pendues et un homme écrasé sous des pierres ; plus de 200 personnes ont été accusées."},
           {q:"Qu'est-ce que la « spectral evidence » ?", c:["Une preuve scientifique","Un témoignage basé sur des visions ou des rêves","Un aveu écrit"], r:1, e:"Les témoins affirmaient voir l'esprit de l'accusé les attaquer : aucune preuve réelle."},
           {q:"Les puritains étaient…", c:["des protestants très stricts","des sorciers","des marins anglais"], r:0, e:"Des protestants venus d'Angleterre, qui vivaient selon des règles religieuses très strictes."}
+        ],
+        "Doc 1 · The Puritans": [
+          {q:"Les puritains voulaient…", c:["purifier l'Église d'Angleterre","devenir catholiques","quitter toute religion"], r:0, e:"« who wanted to “purify” the Church of England »."},
+          {q:"La colonie de la baie du Massachusetts a été fondée en…", c:["1492","1629","1692"], r:1, e:"En 1629 ; Salem est l'un des premiers villages."},
+          {q:"« Shalom », d'où vient le nom Salem, veut dire…", c:["paix","foi","terre"], r:0, e:"shalom = peace (la paix), en hébreu."},
+          {q:"« The wilderness », c'est…", c:["la nature sauvage","la sorcellerie","l'hiver"], r:0, e:"wilderness = étendue sauvage, nature non habitée."},
+          {q:"Women were expected to be…", c:["leaders and judges","pious, obedient and dedicated to their families","rich and powerful"], r:1, e:"« Women were expected to be pious, obedient, and dedicated to their families. »"},
+          {q:"« Pious » veut dire…", c:["pieux","paresseux","peureux"], r:0, e:"pious = pieux, très religieux."}
+        ],
+        "Doc 2 · Justice in Salem": [
+          {q:"Le document 2 est…", c:["une photographie","une lithographie","une peinture murale"], r:1, e:"Une lithographie de Joseph E. Baker, vers 1892."},
+          {q:"« A courtroom », c'est…", c:["une cour de récréation","une salle d'audience","une prison"], r:1, e:"courtroom = salle où se déroule le procès."},
+          {q:"« Shackles », ce sont…", c:["des chaînes, des fers","des chaussures","des bougies"], r:0, e:"Des entraves en métal."},
+          {q:"Comment dit-on « au premier plan » ?", c:["in the background","in the foreground","in the middle"], r:1, e:"foreground = premier plan, background = arrière-plan."},
+          {q:"Quelle phrase exprime une opinion ?", c:["The woman raises her arms.","I believe that the trial is unfair.","There is a crowd."], r:1, e:"I believe that… = je crois que…"},
+          {q:"Dans « accused », la syllabe prononcée /ə/ (schwa) est…", c:["ac-","-cused","aucune"], r:0, e:"/əˈkjuːzd/ : la première syllabe, non accentuée, est un schwa."}
+        ],
+        "Doc 3 · Chronologie": [
+          {q:"Qui sont Betty Parris et Abigail Williams ?", c:["Deux juges","Deux cousines qui ont eu des crises","Deux sorcières pendues"], r:1, e:"Leurs crises, en janvier 1692, déclenchent l'affaire."},
+          {q:"Qui a parlé d'une « evil hand » ?", c:["Le gouverneur","Un médecin du village","Tituba"], r:1, e:"« A local doctor suggested they were under an “evil hand.” »"},
+          {q:"Les trois premières accusées sont…", c:["Tituba, Sarah Good et Sarah Osborne","Betty, Abigail et Anne","Les femmes du gouverneur"], r:0, e:"Une esclave, une mendiante et une femme âgée : des femmes marginales."},
+          {q:"Pourquoi le gouverneur Phips a-t-il dissous le tribunal ?", c:["Sa femme a été accusée","Il n'avait plus d'argent","La guerre a commencé"], r:0, e:"« As the governor William Phips' wife was accused, he dissolved the special court »."},
+          {q:"Qu'a fait le gouvernement en 1711 ?", c:["Il a rouvert les procès","Il a réhabilité de nombreuses victimes et dédommagé les familles","Il a brûlé Salem"], r:1, e:"« officially cleared many names and offered compensation to families »."},
+          {q:"« Mass hysteria » veut dire…", c:["une grande messe","l'hystérie collective","une histoire de masse"], r:1, e:"mass hysteria = hystérie collective."}
+        ],
+        "Prétérit & passif": [
+          {q:"Fear ___ quickly.", c:["spreaded","spread","spreads"], r:1, e:"spread → spread → spread."},
+          {q:"Twenty people ___ executed.", c:["was","were","are"], r:1, e:"Sujet pluriel au prétérit → were."},
+          {q:"The girls ___ violent fits.", c:["haved","had","has"], r:1, e:"have → had."},
+          {q:"Sarah Good ___ of witchcraft.", c:["accused","was accused","is accuse"], r:1, e:"Passif au prétérit : was + participe passé."},
+          {q:"Spectral evidence ___ no longer accepted after October 1692.", c:["was","were","did"], r:0, e:"Sujet singulier → was."},
+          {q:"Many innocent people ___ in prison.", c:["died","dead","dyed"], r:0, e:"die → died (mourir)."}
         ]
       }
     }

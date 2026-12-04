@@ -202,3 +202,6 @@ nav{display:flex;align-items:center;gap:.2rem}
 .niv-carte .liens a[class^="r-"]{color:var(--r);background:var(--rf);border-color:transparent}
 .niv-carte .liens a[class^="r-"]:hover{background:var(--r);color:#fffaf3}
 body.page-voc main h1{color:#6f8f62}body.page-gram main h1{color:#5f7fa0}body.page-ex main h1{color:#b8704a}body.page-quiz main h1{color:#8e6a96}body.page-doc main h1{color:#a3843a}
+/* Cartes des documents qui ont une page d'étude (fil Thèmes, 2026-12-04) */
+.carte.doc-etude .btn{margin-top:auto;margin-bottom:.6rem}
+.carte.doc-etude .doc-ouvrir{margin-top:0;font-size:.9rem;text-decoration:none}

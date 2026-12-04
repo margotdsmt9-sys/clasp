@@ -1,0 +1,206 @@
+// ===== Page d'étude d'un document (etude.html?niveau=b1&theme=2&doc=puritains) =====
+// Le contenu de chaque document est dans etudes-data.js (ETUDES["niveau-theme"][doc]).
+// Le vocabulaire vient de data.js (groupe de vocabulaire du thème) et la grammaire de grammaire.html (sections par id).
+(function(){
+  const z = document.getElementById('etude');
+  const docId = new URLSearchParams(location.search).get('doc');
+  const lot = (typeof ETUDES!=='undefined' && ETUDES[NIV+'-'+TH]) || {};
+  const D = lot[docId];
+  if(!D){ z.innerHTML = `<p class="astuce">Ce document n'existe pas. <a href="${lien('documents.html')}">Retour aux documents d'étude</a></p>`; return; }
+  const T = COURS[NIV][TH];
+  const echap = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const norm = s => String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
+  const nmot = s => norm(s).replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'').replace(/'s$/,'');
+  const melanger = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const fete = () => { if(typeof confettis==='function') confettis(); };
+  // Découpe un texte en mots cliquables
+  const motsCliquables = t => echap(t).replace(/[A-Za-z][A-Za-z’'\-]*/g, m=>`<span class="et-w" data-w="${nmot(m)}">${m}</span>`);
+  // Le document lui-même
+  function htmlDocument(){
+    const d = D.doc;
+    if(d.type==='texte') return `<div class="et-texte">${d.parties.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
+    if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
+    if(d.type==='cartes') return `<p class="et-consigne">${echap(d.consigne||'')}</p><div class="et-cartes">${d.ordreAffiche.map((k,i)=>`<div class="et-carte"><span class="et-lettre">${String.fromCharCode(65+i)}</span><p>${motsCliquables(d.cartes[k])}</p></div>`).join('')}</div>`+
+      (d.original?`<details class="et-original"><summary>🖼️ Voir le document original (après l'activité de remise en ordre !)</summary><img src="${d.original}" alt="${echap(d.alt||'')}" loading="lazy"></details>`:'');
+    return '';
+  }
+  // ===== Les activités =====
+  const A = {};
+  // Relier (mots ↔ définitions, personnages ↔ descriptions…)
+  A.relie = (el,a) => {
+    const droites = melanger(a.paires.map((p,i)=>[p[1],i]));
+    el.innerHTML += `<div class="et-relie">${a.paires.map((p,i)=>`<div class="et-ligne" data-i="${i}"><span class="et-g">${echap(p[0])}</span>
+      <select aria-label="${echap(p[0])}"><option value="">— choisis —</option>${droites.map(([t,j])=>`<option value="${j}">${echap(t)}</option>`).join('')}</select><span class="et-res"></span></div>`).join('')}</div>
+      <button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span>`;
+    el.querySelector('[data-act=verifier]').onclick = () => {
+      let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const b = l.querySelector('select').value===l.dataset.i; l.classList.toggle('ok',b); l.classList.toggle('ko',!b); l.querySelector('.et-res').textContent=b?'✅':'❌'; if(b) ok++; });
+      el.querySelector('.et-score').textContent = `${ok} / ${a.paires.length}`; if(ok===a.paires.length) fete();
+    };
+  };
+  // Questions ouvertes avec proposition de réponse
+  A.questions = (el,a) => {
+    el.innerHTML += `<ol class="et-questions">${a.items.map((q,i)=>`<li><p class="et-q">${echap(q.q)}</p>
+      <textarea rows="2" placeholder="Ta réponse en anglais…" data-k="${docId}-q-${a.id}-${i}"></textarea>
+      ${q.r?`<details><summary>💡 Voir une proposition de réponse</summary><p>${echap(q.r)}</p></details>`:''}</li>`).join('')}</ol>`;
+    memoriser(el);
+  };
+  // Chercher dans le texte la traduction de mots français
+  A.cherche = (el,a) => {
+    el.innerHTML += `<ol class="et-cherche">${a.mots.map(([fr],i)=>`<li data-i="${i}"><span class="et-fr">${echap(fr)}</span>
+      <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mot anglais…" aria-label="${echap(fr)}">
+      <button class="et-petit" data-act="voir" hidden>👀 Dans le texte</button></li>`).join('')}</ol>
+      <button class="btn btn-clair" data-act="solutions">Voir les réponses</button> <span class="et-score"></span>`;
+    const lis=[...el.querySelectorAll('li')];
+    const maj = () => { const ok=lis.filter(l=>l.classList.contains('ok')).length; el.querySelector('.et-score').textContent = ok?`${ok} / ${lis.length} trouvés`:''; if(ok===lis.length && !el.dataset.fini){el.dataset.fini=1; fete();} };
+    lis.forEach(li=>{ const rep=a.mots[li.dataset.i][1], inp=li.querySelector('input');
+      inp.addEventListener('input',()=>{ const b=rep.some(r=>norm(r)===norm(inp.value)); li.classList.toggle('ok',b); li.querySelector('[data-act=voir]').hidden=!b; maj(); });
+      li.querySelector('[data-act=voir]').onclick=()=>allumer(rep[0]);
+    });
+    el.querySelector('[data-act=solutions]').onclick=()=>{ lis.forEach(li=>{ const inp=li.querySelector('input'); if(!li.classList.contains('ok')){ inp.value=a.mots[li.dataset.i][1][0]; li.classList.add('montre'); li.querySelector('[data-act=voir]').hidden=false; } }); };
+  };
+  function allumer(rep){
+    const parts=rep.split(/\s+/).map(nmot), w=[...document.querySelectorAll('#et-doc .et-w')], res=[];
+    w.forEach((e,i)=>{ if(parts.every((p,k)=>w[i+k] && w[i+k].dataset.w===p)) for(let k=0;k<parts.length;k++) res.push(w[i+k]); });
+    document.querySelectorAll('#et-doc .et-allume').forEach(e=>e.classList.remove('et-allume'));
+    if(!res.length) return; res.forEach(e=>e.classList.add('et-allume'));
+    res[0].scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>res.forEach(e=>e.classList.remove('et-allume')),4000);
+  }
+  // Une copie du texte où l'on clique / surligne des mots
+  const copieTexte = () => `<div class="et-texte et-copie">${(D.doc.parties||D.doc.ordreAffiche.map(k=>({p:D.doc.cartes[k]}))).filter(p=>p.p).map(p=>`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
+  // Cliquer sur les mots qui correspondent à une consigne
+  A.clic = (el,a) => {
+    el.innerHTML += copieTexte() + `<button class="btn" data-act="verifier">Vérifier</button> <button class="btn btn-clair" data-act="effacer">Effacer</button> <span class="et-score"></span>`;
+    const cibles=new Set(a.cibles.map(nmot)), bonus=new Set((a.bonus||[]).map(nmot)), ws=[...el.querySelectorAll('.et-w')];
+    ws.forEach(w=>w.onclick=()=>{ w.classList.toggle('et-choisi'); w.classList.remove('et-bon','et-faux'); });
+    el.querySelector('[data-act=verifier]').onclick=()=>{
+      const trouves=new Set();
+      ws.forEach(w=>{ w.classList.remove('et-bon','et-faux','et-manque'); if(w.classList.contains('et-choisi')){ if(cibles.has(w.dataset.w)){w.classList.add('et-bon'); trouves.add(w.dataset.w);} else if(!bonus.has(w.dataset.w)) w.classList.add('et-faux'); } });
+      ws.forEach(w=>{ if(cibles.has(w.dataset.w) && !trouves.has(w.dataset.w)) w.classList.add('et-manque'); });
+      el.querySelector('.et-score').innerHTML = `${trouves.size} / ${cibles.size} trouvés`+(trouves.size<cibles.size?' · les mots oubliés sont soulignés en pointillés':'')+(a.e?`<br><em>${echap(a.e)}</em>`:'');
+      if(trouves.size===cibles.size) fete();
+    };
+    el.querySelector('[data-act=effacer]').onclick=()=>{ ws.forEach(w=>w.classList.remove('et-choisi','et-bon','et-faux','et-manque')); el.querySelector('.et-score').textContent=''; };
+  };
+  // Surligner avec plusieurs couleurs
+  A.surligne = (el,a) => {
+    el.innerHTML += `<div class="et-stylos">${a.categories.map((c,i)=>`<button class="et-stylo${i?'':' actif'}" data-c="${i}" style="--c:${c.couleur}">🖍️ ${echap(c.nom)}</button>`).join('')}<button class="et-stylo" data-c="-1" style="--c:#bbb">🧽 Gomme</button></div>`+
+      copieTexte() + `<button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span>`;
+    let stylo=0; const ws=[...el.querySelectorAll('.et-w')];
+    el.querySelectorAll('.et-stylo').forEach(b=>b.onclick=()=>{ stylo=+b.dataset.c; el.querySelectorAll('.et-stylo').forEach(x=>x.classList.toggle('actif',x===b)); });
+    ws.forEach(w=>w.onclick=()=>{ w.classList.remove('et-faux'); if(stylo<0||w.dataset.c==String(stylo)){ delete w.dataset.c; w.style.removeProperty('--c'); w.classList.remove('et-surl'); } else { w.dataset.c=stylo; w.style.setProperty('--c',a.categories[stylo].couleur); w.classList.add('et-surl'); } });
+    el.querySelector('[data-act=verifier]').onclick=()=>{
+      const bilan=a.categories.map((c,i)=>{ const set=new Set(c.mots.map(nmot)), tr=new Set();
+        ws.forEach(w=>{ if(w.dataset.c==String(i)){ if(set.has(w.dataset.w)){ tr.add(w.dataset.w); w.classList.remove('et-faux'); } else w.classList.add('et-faux'); } });
+        return `<span style="color:${c.couleur}">●</span> ${echap(c.nom)} : ${tr.size} / ${set.size}`; });
+      el.querySelector('.et-score').innerHTML = bilan.join(' · ') + `<details><summary>Voir les mots attendus</summary>${a.categories.map(c=>`<p><strong>${echap(c.nom)}</strong> : ${c.mots.map(echap).join(', ')}</p>`).join('')}</details>`;
+    };
+  };
+  // QCM / vrai-faux, corrigés à chaque clic
+  A.qcm = (el,a) => {
+    el.innerHTML += `<ol class="et-qcm">${a.items.map((q,i)=>`<li data-i="${i}"><p class="et-q">${echap(q.q)}</p><div class="et-choix">${q.c.map((c,k)=>`<button data-k="${k}">${echap(c)}</button>`).join('')}</div><p class="et-expl"></p></li>`).join('')}</ol><span class="et-score"></span>`;
+    let ok=0, faits=0;
+    el.querySelectorAll('.et-qcm li').forEach(li=>{ const q=a.items[li.dataset.i];
+      li.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(li.dataset.fait) return; li.dataset.fait=1; faits++;
+        const k=+b.dataset.k; li.querySelectorAll('button')[q.r].classList.add('bon'); if(k===q.r) ok++; else b.classList.add('faux');
+        li.querySelector('.et-expl').innerHTML=(k===q.r?'✅ ':'❌ ')+echap(q.e||'');
+        if(faits===a.items.length){ el.querySelector('.et-score').textContent=`Score : ${ok} / ${a.items.length}`; if(ok/a.items.length>=.6) fete(); } });
+    });
+  };
+  // Remettre dans l'ordre
+  A.ordre = (el,a) => {
+    let ordre=melanger(a.items.map((_,i)=>i)); if(ordre.every((v,i)=>v===i)) ordre.reverse();
+    el.innerHTML += `<ol class="et-ordre"></ol><button class="btn" data-act="verifier">Vérifier</button> <button class="btn btn-clair" data-act="solution">Voir la solution</button> <span class="et-score"></span>`;
+    const ol=el.querySelector('.et-ordre');
+    const dessiner=()=>{ ol.innerHTML=ordre.map((k,p)=>`<li data-k="${k}"><span class="et-txt">${echap(a.items[k])}</span><span class="et-fleches"><button data-m="-1" ${p?'':'disabled'} aria-label="Monter">▲</button><button data-m="1" ${p<ordre.length-1?'':'disabled'} aria-label="Descendre">▼</button></span></li>`).join('');
+      ol.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const p=[...ol.children].indexOf(b.closest('li')), q=p+ +b.dataset.m; [ordre[p],ordre[q]]=[ordre[q],ordre[p]]; dessiner(); }); };
+    dessiner();
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; [...ol.children].forEach((li,p)=>{ const b=+li.dataset.k===p; li.classList.toggle('ok',b); li.classList.toggle('ko',!b); if(b) ok++; });
+      el.querySelector('.et-score').textContent=`${ok} / ${a.items.length} bien placés`; if(ok===a.items.length) fete(); };
+    el.querySelector('[data-act=solution]').onclick=()=>{ ordre=a.items.map((_,i)=>i); dessiner(); [...ol.children].forEach(li=>li.classList.add('ok')); };
+  };
+  // Retrouver des éléments sur une image
+  A.image = (el,a) => {
+    el.innerHTML += `<div class="et-etiquettes">${a.cibles.map((c,i)=>`<button data-i="${i}">${echap(c.nom)}</button>`).join('')}</div>
+      <div class="et-zone-img"><img src="${a.src}" alt="${echap(a.alt||'')}"></div><p class="et-score">Choisis un mot, puis clique sur l'image à l'endroit qui correspond.</p>`;
+    let choix=-1, trouves=0; const zone=el.querySelector('.et-zone-img'), btns=[...el.querySelectorAll('.et-etiquettes button')];
+    btns.forEach(b=>b.onclick=()=>{ if(b.classList.contains('ok')) return; choix=+b.dataset.i; btns.forEach(x=>x.classList.toggle('actif',x===b)); });
+    zone.onclick=e=>{ if(choix<0) return; const r=zone.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, c=a.cibles[choix], [x1,y1,x2,y2]=c.zone;
+      if(x>=x1&&x<=x2&&y>=y1&&y<=y2){ const p=document.createElement('span'); p.className='et-repere'; p.style.left=x+'%'; p.style.top=y+'%'; p.textContent=c.nom; zone.appendChild(p);
+        btns[choix].classList.add('ok'); btns[choix].classList.remove('actif'); choix=-1; trouves++;
+        el.querySelector('.et-score').textContent = trouves===a.cibles.length ? 'Bravo, tout est trouvé ! 🎉' : `✅ Bien vu ! ${trouves} / ${a.cibles.length}`; if(trouves===a.cibles.length) fete(); }
+      else el.querySelector('.et-score').textContent='❌ Pas ici, regarde encore…'; };
+  };
+  // Classer des expressions dans des catégories
+  A.classe = (el,a) => {
+    el.innerHTML += `<div class="et-classe">${melanger(a.items.map((it,i)=>[it,i])).map(([it,i])=>`<div class="et-ligne" data-i="${i}"><span class="et-g">${echap(it[0])}</span><span class="et-cats">${a.categories.map((c,k)=>`<button data-k="${k}">${echap(c)}</button>`).join('')}</span></div>`).join('')}</div>
+      <button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span>`;
+    el.querySelectorAll('.et-ligne').forEach(l=>l.querySelectorAll('button').forEach(b=>b.onclick=()=>{ l.querySelectorAll('button').forEach(x=>x.classList.toggle('actif',x===b)); l.dataset.choix=b.dataset.k; l.classList.remove('ok','ko'); }));
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const b=l.dataset.choix==a.items[l.dataset.i][1]; l.classList.toggle('ok',b); l.classList.toggle('ko',!b); if(b) ok++; });
+      el.querySelector('.et-score').textContent=`${ok} / ${a.items.length}`; if(ok===a.items.length) fete(); };
+  };
+  // Phrases à trous
+  A.trous = (el,a) => {
+    el.innerHTML += `<div class="et-trous">${a.items.map((x,i)=>{ const [av,ap]=x.p.split('___'); return `<div class="et-ligne" data-i="${i}"><span>${i+1}. ${echap(av)}</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${i+1}"><span>${echap(ap)}</span> <span class="et-aide">(${echap(x.a)})</span><div class="et-expl"></div></div>`; }).join('')}</div>
+      <button class="btn" data-act="verifier">Corriger</button> <span class="et-score"></span>`;
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const x=a.items[l.dataset.i], b=x.r.some(r=>norm(r)===norm(l.querySelector('input').value));
+      l.classList.toggle('ok',b); l.classList.toggle('ko',!b); l.querySelector('.et-expl').textContent=(b?'✅ ':`❌ Réponse : ${x.r[0]}. `)+(x.e||''); if(b) ok++; });
+      el.querySelector('.et-score').textContent=`${ok} / ${a.items.length}`; if(ok/a.items.length>=.6) fete(); };
+  };
+  // Phonologie : écouter un mot et cliquer sur la ou les syllabes prononcées /ə/
+  A.phono = (el,a) => {
+    el.innerHTML += `<div class="et-phono">${a.mots.map((m,i)=>`<div class="et-ligne" data-i="${i}"><button class="et-petit" data-act="ecouter" aria-label="Écouter ${echap(m.mot)}">🔊</button>
+      <span class="et-syll">${m.syll.map((s,k)=>`<button data-k="${k}">${echap(s)}</button>`).join('')}</span><span class="et-res"></span></div>`).join('')}</div>
+      <button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span>`;
+    el.querySelectorAll('.et-ligne').forEach(l=>{ const m=a.mots[l.dataset.i];
+      l.querySelector('[data-act=ecouter]').onclick=()=>parler(m.mot);
+      l.querySelectorAll('.et-syll button').forEach(b=>b.onclick=()=>{ b.classList.toggle('actif'); l.classList.remove('ok','ko'); }); });
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const m=a.mots[l.dataset.i], sel=[...l.querySelectorAll('.et-syll button')].map((b,k)=>b.classList.contains('actif')?k:-1).filter(k=>k>=0);
+      const b=sel.length===m.schwa.length && m.schwa.every(k=>sel.includes(k)); l.classList.toggle('ok',b); l.classList.toggle('ko',!b);
+      l.querySelector('.et-res').textContent = b?'✅':'❌ '+m.syll.map((s,k)=>m.schwa.includes(k)?s.toUpperCase():s).join('·'); if(b) ok++; });
+      el.querySelector('.et-score').textContent=`${ok} / ${a.mots.length}`; if(ok===a.mots.length) fete(); };
+  };
+  // La leçon de grammaire, reprise de l'onglet Grammaire
+  A.grammaire = (el,a) => {
+    const box=document.createElement('div'); box.className='et-gram'; box.textContent='Chargement de la leçon…'; el.appendChild(box);
+    fetch('grammaire.html').then(r=>r.text()).then(h=>{ const g=new DOMParser().parseFromString(h,'text/html');
+      box.innerHTML=a.ids.map(id=>{ const s=g.getElementById(id); return s?s.outerHTML:''; }).join('') + `<p><a href="${lien('grammaire.html')}">→ Toute la grammaire du thème</a></p>`; })
+      .catch(()=>{ box.innerHTML=`<a href="${lien('grammaire.html')}">Voir la leçon dans l'onglet Grammaire</a>`; });
+  };
+  // Rédaction guidée
+  A.redaction = (el,a) => {
+    const cle=`clasp-redac-${NIV}-${TH}-${docId}`;
+    el.innerHTML += (a.choix?`<div class="et-sujets">${a.choix.map((c,i)=>`<button data-i="${i}" class="${i?'':'actif'}">${echap(c.titre)}</button>`).join('')}</div>`:'')+
+      `<div class="et-amorces"></div><textarea class="et-redac" rows="9" placeholder="Écris ton texte en anglais ici…"></textarea>
+      <div class="et-compteur"></div><ul class="et-criteres">${a.criteres.map((c,i)=>`<li data-i="${i}">⬜ ${echap(c.label)}</li>`).join('')}</ul>
+      <button class="btn btn-clair" data-act="copier">📋 Copier mon texte</button> <button class="btn btn-clair" data-act="imprimer">🖨️ Imprimer</button>`;
+    const ta=el.querySelector('textarea'), amorces=el.querySelector('.et-amorces');
+    const montrer=i=>{ const c=a.choix?a.choix[i]:a; amorces.innerHTML = (c.sujet?`<p class="et-q">${echap(c.sujet)}</p>`:'')+(c.amorces?`<p class="et-aide">Pour t'aider : ${c.amorces.map(x=>`<button class="et-amorce">${echap(x)}</button>`).join(' ')}</p>`:'');
+      amorces.querySelectorAll('.et-amorce').forEach(b=>b.onclick=()=>{ ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+b.textContent.replace(/…$/,'')+' '; ta.focus(); maj(); }); };
+    el.querySelectorAll('.et-sujets button').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.et-sujets button').forEach(x=>x.classList.toggle('actif',x===b)); montrer(+b.dataset.i); });
+    montrer(0);
+    const maj=()=>{ localStorage.setItem(cle,ta.value); const t=' '+norm(ta.value).replace(/[^a-z0-9' ]/g,' ')+' ', n=(ta.value.match(/[A-Za-z’']+/g)||[]).length;
+      el.querySelector('.et-compteur').textContent=`${n} mots`+(a.mots?` · objectif : ${a.mots}`:'');
+      el.querySelectorAll('.et-criteres li').forEach(li=>{ const c=a.criteres[li.dataset.i]; let ok;
+        if(c.mots){ const vus=c.mots.filter(m=>t.includes(' '+norm(m)+' ')||t.includes(' '+norm(m)+'s ')||t.includes(' '+norm(m)+'ed ')); ok=vus.length>=(c.min||1); li.textContent=(ok?'✅ ':'⬜ ')+c.label+(vus.length?` (${vus.join(', ')})`:''); }
+        else { ok=false; li.textContent='⬜ '+c.label; }
+        li.classList.toggle('ok',ok); }); };
+    ta.value=localStorage.getItem(cle)||''; ta.oninput=maj; maj();
+    el.querySelector('[data-act=copier]').onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(ta.value); };
+    el.querySelector('[data-act=imprimer]').onclick=()=>window.print();
+  };
+  // Les réponses aux questions ouvertes sont gardées dans le navigateur
+  function memoriser(el){ el.querySelectorAll('textarea[data-k]').forEach(t=>{ t.value=localStorage.getItem('clasp-'+t.dataset.k)||''; t.oninput=()=>localStorage.setItem('clasp-'+t.dataset.k,t.value); }); }
+  // ===== Assemblage de la page =====
+  document.title = D.titre+' · Clasp'; document.body.classList.add('page-doc');
+  const voc = T.vocab[D.vocab]||[];
+  z.innerHTML = `<p class="ariane"><a href="${lien('documents.html')}">← Documents d'étude</a></p>
+    <h1>${D.icone||'📄'} ${echap(D.titre)}</h1><p class="et-intro">${echap(D.intro||'')}</p>
+    <nav class="et-sommaire">${D.etapes.map((e,i)=>`<a href="#etape-${i}">${e.icone||''} ${echap(e.titre)}</a>`).join('')}</nav>
+    <section class="regle et-doc" id="et-doc"><h2>📄 Le document</h2>${htmlDocument()}
+      ${D.pdf?`<p class="et-pdf">${D.pdf.map(p=>`<a class="btn btn-clair" href="${p.lien}" target="_blank" rel="noopener">⬇️ ${echap(p.titre)}</a>`).join(' ')}</p>`:''}</section>
+    <section class="regle et-voc"><h2>📚 Vocabulaire du document</h2><p>Ces mots sont aussi dans l'onglet <a href="${lien('vocabulaire.html')}">Vocabulaire</a> du thème. Clique sur 🔊 pour les écouter.</p>
+      <table>${voc.map(([en,fr])=>`<tr><td><button class="et-petit" aria-label="Écouter">🔊</button> ${echap(en)}</td><td>${echap(fr)}</td></tr>`).join('')}</table></section>`+
+    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}</div>`).join('')}</section>`).join('');
+  z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
+  z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });
+})();
