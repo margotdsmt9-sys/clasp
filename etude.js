@@ -14,7 +14,7 @@
   const melanger = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const fete = () => { if(typeof confettis==='function') confettis(); };
   // Découpe un texte en mots cliquables
-  const motsCliquables = t => echap(t).replace(/[A-Za-z][A-Za-z’'\-]*/g, m=>`<span class="et-w" data-w="${nmot(m)}">${m}</span>`);
+  const motsCliquables = t => echap(t).replace(/&[a-z]+;|&#\d+;|[A-Za-z][A-Za-z’'\-]*/g, m=>m[0]==='&'?m:`<span class="et-w" data-w="${nmot(m)}">${m}</span>`);
   // Le document lui-même
   // Images et source ajoutées à n'importe quel document (figures:[{src,alt,legende}], source:{texte,lien})
   function htmlDocument(){
