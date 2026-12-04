@@ -39,15 +39,15 @@ const COURS = {
         "🔥 Les origines": [["the Celts","les Celtes"],["Samhain","Samhain, la fête celte de fin d'été"],["the harvest","la récolte"],["a bonfire","un feu de joie"],["the spirits","les esprits"],["the dead","les morts"],["a mask","un masque"],["to celebrate","fêter, célébrer"],["to carve a pumpkin","creuser une citrouille"]]
       },
       exercices: [
-        {p:"A vampire ___ fly.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale, à toutes les personnes."},
-        {p:"A zombie ___ run fast.", a:"ne pas pouvoir", r:["can't","cannot"], e:"Négation de can → can't (ou cannot, en un seul mot)."},
-        {p:"There ___ three ghosts in the haunted house.", a:"there is / there are", r:["are"], e:"Pluriel (three ghosts) → there are."},
-        {p:"There ___ a black cat on the wall.", a:"there is / there are", r:["is","'s"], e:"Singulier (a black cat) → there is."},
-        {p:"The spider is ___ the bed.", a:"sous", r:["under"], e:"sous = under, sur = on, dans = in."},
-        {p:"The witch's nose is ___ than the vampire's nose.", a:"long", r:["longer"], e:"Adjectif court → adjectif + -er + than."},
-        {p:"It's a ___ monster.", a:"big / green (dans le bon ordre)", r:["big green"], e:"La taille se place avant la couleur : a big green monster."},
-        {p:"A long time ago, the Celts ___ Samhain.", a:"celebrate", r:["celebrated"], e:"Verbe régulier au prétérit → -ed (celebrate → celebrated)."},
-        {p:"Last Halloween, we ___ pumpkins.", a:"carve", r:["carved"], e:"Prétérit régulier : carve → carved."}
+        {c:"Can / can't", p:"A vampire ___ fly.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale, à toutes les personnes."},
+        {c:"Can / can't", p:"A zombie ___ run fast.", a:"ne pas pouvoir", r:["can't","cannot"], e:"Négation de can → can't (ou cannot, en un seul mot)."},
+        {c:"There is / prépositions", p:"There ___ three ghosts in the haunted house.", a:"there is / there are", r:["are"], e:"Pluriel (three ghosts) → there are."},
+        {c:"There is / prépositions", p:"There ___ a black cat on the wall.", a:"there is / there are", r:["is","'s"], e:"Singulier (a black cat) → there is."},
+        {c:"There is / prépositions", p:"The spider is ___ the bed.", a:"sous", r:["under"], e:"sous = under, sur = on, dans = in."},
+        {c:"Comparatif & adjectifs", p:"The witch's nose is ___ than the vampire's nose.", a:"long", r:["longer"], e:"Adjectif court → adjectif + -er + than."},
+        {c:"Comparatif & adjectifs", p:"It's a ___ monster.", a:"big / green (dans le bon ordre)", r:["big green"], e:"La taille se place avant la couleur : a big green monster."},
+        {c:"Prétérit", p:"A long time ago, the Celts ___ Samhain.", a:"celebrate", r:["celebrated"], e:"Verbe régulier au prétérit → -ed (celebrate → celebrated)."},
+        {c:"Prétérit", p:"Last Halloween, we ___ pumpkins.", a:"carve", r:["carved"], e:"Prétérit régulier : carve → carved."}
       ],
       quiz: {
         "Can / can't": [
@@ -93,15 +93,15 @@ const COURS = {
         "🏙️ Villes & tourisme": [["a trip","un voyage"],["a tour","une visite guidée"],["a tourist","un touriste"],["a travel agent","un agent de voyages"],["to visit","visiter"],["to wander","flâner"],["wildlife","la faune sauvage"],["to surf","surfer"],["to go snorkelling","faire de la plongée avec masque et tuba"],["a barbecue / a barbie","un barbecue"],["the Sydney Opera House","l'opéra de Sydney"],["sun cream","la crème solaire"]]
       },
       exercices: [
-        {p:"Emma ___ on the beach right now.", a:"surf", r:["is surfing","'s surfing"], e:"« right now » → be + V-ing : is surfing."},
-        {p:"Look! The kangaroos ___!", a:"jump", r:["are jumping","'re jumping"], e:"« Look! » → action en cours : are jumping."},
-        {p:"Ben ___ a koala at the moment.", a:"not / watch", r:["isn't watching","is not watching"], e:"Négation : be + not + V-ing."},
-        {p:"The box jellyfish is the ___ animal in Australia.", a:"dangerous", r:["most dangerous"], e:"Adjectif long → the most + adjectif."},
-        {p:"The quokka is the ___ animal in the world.", a:"cute", r:["cutest"], e:"Adjectif court → the + adjectif + -est (cute → cutest)."},
-        {p:"Uluru is one of the ___ rocks in the world.", a:"big", r:["biggest"], e:"big → biggest : on double la consonne finale."},
-        {p:"___ in the sea when there are jellyfish!", a:"ne pas nager (impératif)", r:["Don't swim","Do not swim"], e:"Impératif négatif → Don't + base verbale."},
-        {p:"___ sun cream every day!", a:"wear (impératif)", r:["Wear"], e:"Impératif affirmatif → base verbale, sans sujet."},
-        {p:"A crocodile ___ kill you.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale."}
+        {c:"Be + V-ing", p:"Emma ___ on the beach right now.", a:"surf", r:["is surfing","'s surfing"], e:"« right now » → be + V-ing : is surfing."},
+        {c:"Be + V-ing", p:"Look! The kangaroos ___!", a:"jump", r:["are jumping","'re jumping"], e:"« Look! » → action en cours : are jumping."},
+        {c:"Be + V-ing", p:"Ben ___ a koala at the moment.", a:"not / watch", r:["isn't watching","is not watching"], e:"Négation : be + not + V-ing."},
+        {c:"Superlatif", p:"The box jellyfish is the ___ animal in Australia.", a:"dangerous", r:["most dangerous"], e:"Adjectif long → the most + adjectif."},
+        {c:"Superlatif", p:"The quokka is the ___ animal in the world.", a:"cute", r:["cutest"], e:"Adjectif court → the + adjectif + -est (cute → cutest)."},
+        {c:"Superlatif", p:"Uluru is one of the ___ rocks in the world.", a:"big", r:["biggest"], e:"big → biggest : on double la consonne finale."},
+        {c:"Impératif", p:"___ in the sea when there are jellyfish!", a:"ne pas nager (impératif)", r:["Don't swim","Do not swim"], e:"Impératif négatif → Don't + base verbale."},
+        {c:"Impératif", p:"___ sun cream every day!", a:"wear (impératif)", r:["Wear"], e:"Impératif affirmatif → base verbale, sans sujet."},
+        {c:"Can", p:"A crocodile ___ kill you.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale."}
       ],
       quiz: {
         "Be + V-ing": [
@@ -143,15 +143,15 @@ const COURS = {
         "💬 Donner son avis": [["I think that…","Je pense que…"],["I believe that…","Je crois que…"],["I suppose that…","Je suppose que…"],["In my opinion,…","À mon avis,…"],["There is… / There are…","Il y a…"]]
       },
       exercices: [
-        {p:"There are ___ Indigenous communities in Canada.", a:"beaucoup (dénombrable)", r:["many","a lot of","lots of","plenty of"], e:"communities est dénombrable → many (ou a lot of)."},
-        {p:"They don't have ___ time.", a:"beaucoup (indénombrable)", r:["much","a lot of","lots of"], e:"time est indénombrable → much (surtout à la forme négative)."},
-        {p:"There are ___ wolves in the forest.", a:"quelques", r:["a few","some"], e:"Dénombrable → a few (quelques-uns)."},
-        {p:"You ___ respect the elders.", a:"obligation", r:["must","have to","need to"], e:"Obligation → must, have to ou need to + base verbale."},
-        {p:"She ___ to learn her language.", a:"have, 3e personne", r:["has","needs"], e:"have to se conjugue : she has to."},
-        {p:"You ___ touch the totem pole! It's forbidden.", a:"interdiction", r:["mustn't","must not"], e:"Interdiction → mustn't (et non don't have to, qui veut dire « pas besoin »)."},
-        {p:"In 2020, the artist ___ a huge mural.", a:"paint", r:["painted"], e:"Verbe régulier au prétérit → -ed."},
-        {p:"They ___ a story with their dance.", a:"tell, au prétérit", r:["told"], e:"tell est irrégulier : told."},
-        {p:"___ my opinion, art is very important.", a:"à mon avis", r:["In"], e:"In my opinion = à mon avis."}
+        {c:"Quantifieurs", p:"There are ___ Indigenous communities in Canada.", a:"beaucoup (dénombrable)", r:["many","a lot of","lots of","plenty of"], e:"communities est dénombrable → many (ou a lot of)."},
+        {c:"Quantifieurs", p:"They don't have ___ time.", a:"beaucoup (indénombrable)", r:["much","a lot of","lots of"], e:"time est indénombrable → much (surtout à la forme négative)."},
+        {c:"Quantifieurs", p:"There are ___ wolves in the forest.", a:"quelques", r:["a few","some"], e:"Dénombrable → a few (quelques-uns)."},
+        {c:"Obligation", p:"You ___ respect the elders.", a:"obligation", r:["must","have to","need to"], e:"Obligation → must, have to ou need to + base verbale."},
+        {c:"Obligation", p:"She ___ to learn her language.", a:"have, 3e personne", r:["has","needs"], e:"have to se conjugue : she has to."},
+        {c:"Obligation", p:"You ___ touch the totem pole! It's forbidden.", a:"interdiction", r:["mustn't","must not"], e:"Interdiction → mustn't (et non don't have to, qui veut dire « pas besoin »)."},
+        {c:"Prétérit & avis", p:"In 2020, the artist ___ a huge mural.", a:"paint", r:["painted"], e:"Verbe régulier au prétérit → -ed."},
+        {c:"Prétérit & avis", p:"They ___ a story with their dance.", a:"tell, au prétérit", r:["told"], e:"tell est irrégulier : told."},
+        {c:"Prétérit & avis", p:"___ my opinion, art is very important.", a:"à mon avis", r:["In"], e:"In my opinion = à mon avis."}
       ],
       quiz: {
         "Quantifieurs": [
@@ -186,24 +186,44 @@ const COURS = {
     1: {
       titre: "🧭 Voyages & expeditions",
       documents: [
-        {titre:"Shackleton's motivations", desc:"Vidéo : écoute les raisons qui ont poussé Shackleton à partir.", lien:"https://youtu.be/TP6R1uMkvEo"}
+        {titre:"Men wanted: the Endurance ad", desc:"Annonce · la petite annonce attribuée à Shackleton.", etude:"annonce"},
+        {titre:"Excerpt from Lee's journal", desc:"Journal de bord + carte du voyage, puis activité « mix & match » sur les risques.", etude:"journal"},
+        {titre:"The Orde-Lees diary: hopes and advantages", desc:"Citations · ce qui donne de l'espoir à l'équipage.", etude:"espoirs"},
+        {titre:"Shackleton's ship in 3D & exploring with technology", desc:"Article du Guardian (2024) + la technologie au service de l'exploration.", etude:"technologie"}
       ],
+      introDocs: "Pour bien comprendre le sujet, étudie les documents dans cet ordre : 1. <strong>l'annonce</strong> (le départ) → 2. <strong>le journal de Lee et la carte</strong> (les risques) → 3. <strong>les espoirs de l'équipage</strong> (ce qui les fait tenir) → 4. <strong>l'article du Guardian et la technologie</strong> (l'exploration aujourd'hui).",
       vocab: {
         "🧭 Voyage & découverte": [["a journey","un voyage, un trajet"],["a voyage","une traversée (en mer)"],["an expedition","une expédition"],["an explorer","un explorateur"],["the crew","l'équipage"],["a ship","un navire"],["to set sail","prendre la mer"],["to discover","découvrir"],["a discovery","une découverte"],["the unknown","l'inconnu"],["to volunteer","se porter volontaire"],["hazardous / perilous","périlleux"],["a hardship","une épreuve"],["to survive","survivre"],["glory","la gloire"],["endurance","l'endurance"]],
         "❄️ L'Antarctique": [["Antarctica","l'Antarctique"],["the South Pole","le pôle Sud"],["ice","la glace"],["pack ice","la banquise"],["an iceberg","un iceberg"],["frozen","gelé"],["freezing","glacial"],["a blizzard","un blizzard"],["an emperor penguin","un manchot empereur"],["a seal","un phoque"],["to be stuck","être coincé"],["to sink (sank, sunk)","couler"],["to crush","écraser, broyer"],["a lifeboat","un canot de sauvetage"],["a wreck","une épave"],["frostbite","les engelures"]],
-        "📰 L'annonce de Shackleton": [["Men wanted","On recherche des hommes"],["small wages","un maigre salaire"],["bitter cold","un froid mordant"],["complete darkness","l'obscurité totale"],["constant danger","un danger permanent"],["safe return doubtful","retour sain et sauf incertain"],["honour and recognition","l'honneur et la reconnaissance"],["in case of success","en cas de succès"],["By endurance we conquer","C'est par l'endurance que nous vainquons (devise de Shackleton)"]],
-        "🔬 Explorer aujourd'hui": [["a 3D scan","un scan en 3D"],["an underwater drone","un drone sous-marin"],["to locate","localiser"],["to reveal","révéler"],["remarkably preserved","remarquablement conservé"],["a legacy","un héritage"],["space exploration","l'exploration spatiale"],["a spacecraft","un vaisseau spatial"],["to recruit","recruter"],["a team member","un membre de l'équipe"]]
+        "📰 Doc 1 · The Endurance ad": [["Men wanted","On recherche des hommes"],["a hazardous journey","un voyage périlleux"],["low wages","un faible salaire"],["bitter cold","un froid mordant"],["long hours of complete darkness","de longues heures d'obscurité totale"],["safe return doubtful","retour sain et sauf incertain"],["honour","l'honneur"],["recognition","la reconnaissance"],["in event of success","en cas de succès"],["an advert / an ad","une annonce, une publicité"],["to recruit","recruter"],["pros and cons","les avantages et les inconvénients"],["By endurance we conquer","C'est par l'endurance que nous vainquons (devise de Shackleton)"]],
+        "🔬 Explorer aujourd'hui": [["a 3D scan","un scan en 3D"],["an underwater drone","un drone sous-marin"],["to locate","localiser"],["to reveal","révéler"],["remarkably preserved","remarquablement conservé"],["a legacy","un héritage"],["space exploration","l'exploration spatiale"],["a spacecraft","un vaisseau spatial"],["to recruit","recruter"],["a team member","un membre de l'équipe"]],
+        "📔 Doc 2 · Lee's journal": [["a journal / a diary","un journal intime, de bord"],["seasick","qui a le mal de mer"],["homesick","qui a le mal du pays"],["misery","la souffrance"],["a battleship","un cuirassé"],["to rescue","secourir, sauver"],["a jaunt","une excursion"],["all hands","tout l'équipage"],["the wheel","la barre (du navire)"],["a pick axe","une pioche"],["an ice saw","une scie à glace"],["confined on board","enfermé à bord"],["a floe","une plaque de banquise"],["to secure","capturer, attraper"],["inquisitiveness","la curiosité"],["to abandon the ship","abandonner le navire"],["to lower","descendre, mettre à l'eau"],["a sledge","un traîneau"],["stores","les provisions"],["a blizzard","une tempête de neige"],["blubber","la graisse de phoque, de baleine"],["rationing","le rationnement"],["a shortage","une pénurie"]],
+        "🌅 Doc 3 · Hopes and advantages": [["hope / hopeful","l'espoir / plein d'espoir"],["confident","confiant"],["confidence","la confiance"],["privileged","privilégié"],["natural wonders","les merveilles de la nature"],["to split up","se fendre, se séparer"],["a lead","un chenal (dans la glace)"],["buoyant spirits","un moral à toute épreuve"],["anxiety","l'anxiété"],["advantageous","avantageux"],["skill","le talent, la compétence"],["cheery optimism","un optimisme joyeux"],["despondent","découragé"],["irritable","irritable"],["to boast","se vanter"],["to keep hope","garder espoir"]],
+        "🛰️ Doc 4 · Exploring with technology": [["a state of preservation","un état de conservation"],["a digital scan","une numérisation"],["an underwater robot","un robot sous-marin"],["to map","cartographier"],["to sink (sank, sunk)","couler"],["icy","glacé"],["to embark on","se lancer dans"],["a survival quest","une quête de survie"],["celebrated","célèbre"],["satellite navigation (GPS)","la navigation par satellite"],["an emergency beacon","une balise de détresse"],["a weather satellite","un satellite météo"],["ice-penetrating radar","un radar qui voit sous la glace"],["a drone","un drone"],["a space telescope","un télescope spatial"],["DNA sequencing","le séquençage de l'ADN"],["stranded","bloqué, échoué"],["a crevasse","une crevasse"]]
       },
       exercices: [
-        {p:"The crew was ___ after months on the ice.", a:"exhaust (-ed ou -ing ?)", r:["exhausted"], e:"-ed décrit ce que l'on ressent : they were exhausted."},
-        {p:"The journey across the ice was ___.", a:"terrify (-ed ou -ing ?)", r:["terrifying"], e:"-ing décrit ce qui provoque l'émotion : the journey was terrifying."},
-        {p:"The Endurance ___ by the ice in 1915.", a:"crush, voix passive au prétérit", r:["was crushed"], e:"Passif au prétérit : was / were + participe passé."},
-        {p:"A penguin ___ for dinner yesterday.", a:"catch, voix passive au prétérit", r:["was caught"], e:"catch → caught (irrégulier)."},
-        {p:"The wreck of the ship ___ in 2022.", a:"find, voix passive au prétérit", r:["was found","was discovered"], e:"find → found : the wreck was found in 2022."},
-        {p:"Today, expeditions ___ by satellites.", a:"follow, voix passive au présent", r:["are followed"], e:"Passif au présent : am / is / are + participe passé."},
-        {p:"Shackleton is the explorer ___ led the expedition.", a:"pronom relatif", r:["who","that"], e:"Pour une personne → who (ou that)."},
-        {p:"Endurance was the ship ___ sank in the Weddell Sea.", a:"pronom relatif", r:["which","that"], e:"Pour une chose → which (ou that)."},
-        {p:"___ the ship, the men camped on the ice.", a:"leave, participe présent", r:["Leaving"], e:"Participe présent en début de phrase : Leaving the ship, … (« En quittant le navire »)."}
+        {c:"Adjectifs -ed / -ing", p:"The crew was ___ after months on the ice.", a:"exhaust", r:["exhausted"], e:"-ed décrit ce que l'on ressent : they were exhausted."},
+        {c:"Adjectifs -ed / -ing", p:"The journey across the ice was ___.", a:"terrify", r:["terrifying"], e:"-ing décrit ce qui provoque l'émotion."},
+        {c:"Adjectifs -ed / -ing", p:"Lee was ___ of the cold and the darkness.", a:"tire", r:["tired"], e:"be tired of = en avoir assez de."},
+        {c:"Adjectifs -ed / -ing", p:"Seeing natural wonders is ___.", a:"amaze", r:["amazing"], e:"Ce qui provoque l'émerveillement → -ing."},
+        {c:"Adjectifs -ed / -ing", p:"The men were ___ when the ship was crushed.", a:"frighten", r:["frightened","terrified"], e:"Ce qu'ils ressentent → -ed."},
+        {c:"Adjectifs -ed / -ing", p:"Months confined on board were ___.", a:"bore", r:["boring"], e:"Ce qui provoque l'ennui → -ing."},
+        {c:"Voix passive", p:"The Endurance ___ by the ice in 1915.", a:"crush, passif prétérit", r:["was crushed"], e:"Passif au prétérit : was / were + participe passé."},
+        {c:"Voix passive", p:"A penguin ___ for dinner yesterday.", a:"catch, passif prétérit", r:["was caught"], e:"catch → caught (irrégulier)."},
+        {c:"Voix passive", p:"The wreck of the ship ___ in 2022.", a:"find, passif prétérit", r:["was found","was discovered"], e:"find → found."},
+        {c:"Voix passive", p:"Today, expeditions ___ by satellites.", a:"follow, passif présent", r:["are followed"], e:"Passif au présent : am / is / are + participe passé."},
+        {c:"Voix passive", p:"Three boats ___ onto the floe.", a:"lower, passif prétérit", r:["were lowered"], e:"Sujet pluriel → were + participe passé."},
+        {c:"Voix passive", p:"The men ___ by the Yelcho in August 1916.", a:"rescue, passif prétérit", r:["were rescued"], e:"were + participe passé."},
+        {c:"Voix passive", p:"The ocean floor ___ by underwater robots today.", a:"map, passif présent", r:["is mapped"], e:"is + participe passé."},
+        {c:"Who / which", p:"Shackleton is the explorer ___ led the expedition.", a:"pronom relatif", r:["who","that"], e:"Pour une personne → who (ou that)."},
+        {c:"Who / which", p:"Endurance was the ship ___ sank in the Weddell Sea.", a:"pronom relatif", r:["which","that"], e:"Pour une chose → which (ou that)."},
+        {c:"Who / which", p:"Orde-Lees was the man ___ wrote a diary.", a:"pronom relatif", r:["who","that"], e:"Une personne → who."},
+        {c:"Who / which", p:"The dogs ___ pulled the sledges were very strong.", a:"pronom relatif", r:["which","that"], e:"Des animaux → which."},
+        {c:"Who / which", p:"A drone is a machine ___ can fly without a pilot.", a:"pronom relatif", r:["which","that"], e:"Une chose → which."},
+        {c:"Participe présent", p:"___ the ship, the men camped on the ice.", a:"leave", r:["Leaving"], e:"Leaving the ship, … (« En quittant le navire »)."},
+        {c:"Participe présent", p:"___ to be rescued, they waited for months.", a:"hope", r:["Hoping"], e:"hope → hoping."},
+        {c:"Participe présent", p:"___ five men, Shackleton sailed to South Georgia.", a:"choose", r:["Choosing"], e:"choose → choosing."},
+        {c:"Participe présent", p:"___ the penguins, Lee wrote in his diary.", a:"watch", r:["Watching"], e:"watch → watching."}
       ],
       quiz: {
         "Adjectifs en -ed / -ing": [
@@ -229,6 +249,31 @@ const COURS = {
           {q:"Que s'est-il passé en 1915 ?", c:["Le navire a atteint le pôle Sud.","Le navire a été pris dans la glace puis broyé.","L'équipage s'est révolté."], r:1, e:"Bloqué dans la banquise de la mer de Weddell, l'Endurance a été broyé et a coulé en novembre 1915."},
           {q:"Combien d'hommes de l'équipage sont morts ?", c:["Aucun","La moitié","Tous sauf Shackleton"], r:0, e:"Les 28 hommes ont tous survécu : c'est ce qui rend cette histoire célèbre."},
           {q:"Quand l'épave a-t-elle été retrouvée ?", c:["En 1916","En 1998","En 2022"], r:2, e:"En 2022, à plus de 3 000 m de profondeur, remarquablement conservée."}
+        ],
+        "Doc 1 · The ad": [
+          {q:"« Low wages » veut dire…", c:["un faible salaire","de longues vagues","un travail facile"], r:0, e:"wages = le salaire ; low = faible."},
+          {q:"« Safe return doubtful » signifie…", c:["Retour garanti","Retour sain et sauf incertain","Retour rapide"], r:1, e:"doubtful = douteux, incertain."},
+          {q:"Que promet l'annonce en cas de succès ?", c:["De l'argent","L'honneur et la reconnaissance","Des vacances"], r:1, e:"« Honour and recognition in event of success »."},
+          {q:"Pourquoi dit-on « said to have been placed » ?", c:["Car on n'est pas sûr qu'elle ait été publiée","Car elle a été publiée deux fois","Car c'est un poème"], r:0, e:"On n'a jamais retrouvé cette annonce dans un journal : c'est peut-être une légende."}
+        ],
+        "Doc 2 · Lee's journal": [
+          {q:"« Seasick » veut dire…", c:["avoir le mal de mer","aimer la mer","être malade de froid"], r:0, e:"seasick = qui a le mal de mer ; homesick = qui a le mal du pays."},
+          {q:"« A floe », c'est…", c:["un drapeau","une plaque de banquise","un phoque"], r:1, e:"floe = une plaque de glace flottante."},
+          {q:"« Another emperor penguin was secured today » est…", c:["à la voix active","à la voix passive","au futur"], r:1, e:"was + participe passé = passif au prétérit."},
+          {q:"Quand l'Endurance a-t-il été pris dans la glace ?", c:["Janvier 1915","Août 1914","Août 1916"], r:0, e:"Le 18 janvier 1915, dans la mer de Weddell."},
+          {q:"Qui a secouru les hommes restés sur Elephant Island ?", c:["Le navire Yelcho","Un avion","Les Norvégiens d'Amundsen"], r:0, e:"Le Yelcho les a secourus le 30 août 1916."}
+        ],
+        "Doc 3 · Hopes": [
+          {q:"Comment est Shackleton selon Orde-Lees ?", c:["Toujours optimiste","Souvent en colère","Découragé"], r:0, e:"« He is so wonderfully hopeful all the time »."},
+          {q:"Le contraire de « hopeful » est…", c:["helpful","desperate","happy"], r:1, e:"hopeful ≠ desperate (désespéré)."},
+          {q:"« Buoyant spirits » veut dire…", c:["un moral à toute épreuve","des esprits flottants","une boisson forte"], r:0, e:"buoyant = qui flotte, qui ne coule pas → un moral qui ne flanche pas."},
+          {q:"« Hoping to be rescued, they waited. » : « Hoping » est…", c:["un participe présent","un prétérit","un passif"], r:0, e:"V-ing en début de phrase = participe présent (« En espérant… »)."}
+        ],
+        "Doc 4 · Technology": [
+          {q:"Combien de scans ont servi à reconstituer l'épave ?", c:["25","25 000","2 500 000"], r:1, e:"« 25,000 digital scans mapped by underwater robots »."},
+          {q:"Quelle technologie permet d'appeler à l'aide depuis n'importe où ?", c:["Un drone","Un téléphone satellite ou une balise de détresse","Un télescope spatial"], r:1, e:"Satellite phones / emergency beacons."},
+          {q:"Quelle technologie voit sous la glace ?", c:["Le GPS","Le radar à pénétration de glace","Le séquençage ADN"], r:1, e:"Ice-penetrating radar."},
+          {q:"« The wreck was mapped by robots » : le sujet de l'action est…", c:["the wreck","robots","mapped"], r:1, e:"Au passif, celui qui fait l'action est introduit par by : les robots."}
         ]
       }
     },
@@ -253,31 +298,31 @@ const COURS = {
         "🎥 Doc 4 · Salem today": [["a walking tour","une visite à pied"],["a tour guide","un guide"],["to book a tour","réserver une visite"],["a ticket","un billet"],["haunted","hanté"],["a ghost story","une histoire de fantômes"],["a legend","une légende"],["spooky","qui fait frissonner"],["a cemetery / a graveyard","un cimetière"],["a memorial","un mémorial"],["a souvenir shop","une boutique de souvenirs"],["a tourist attraction","une attraction touristique"],["entertainment","le divertissement"],["to make money out of","faire de l'argent avec"],["accurate","fidèle, exact"],["disrespectful","irrespectueux"],["to raise awareness","sensibiliser"],["on the one hand… on the other hand","d'un côté… de l'autre"]]
       },
       exercices: [
-        {p:"In Puritan society, women ___ obey their husbands.", a:"obligation, au passé", r:["had to","were expected to","were supposed to"], e:"Obligation au passé → had to (must n'a pas de prétérit)."},
-        {p:"Children ___ allowed to play on Sundays.", a:"be, négatif, au prétérit", r:["were not","weren't"], e:"Interdiction → be not allowed to."},
-        {p:"In 1692, two young girls ___ strange fits.", a:"have", r:["had"], e:"have → had (prétérit irrégulier)."},
-        {p:"Bridget Bishop ___ in June 1692.", a:"hang, voix passive", r:["was hanged"], e:"Pour une exécution, hang est régulier : hanged."},
-        {p:"\"I am innocent,\" she said. → She said that she ___ innocent.", a:"discours indirect", r:["was"], e:"Au discours indirect, on recule d'un temps : am → was."},
-        {p:"\"Confess!\" the judge told her. → The judge told her ___ confess.", a:"discours indirect (ordre)", r:["to"], e:"Ordre rapporté → tell somebody to + base verbale."},
-        {p:"\"Do you see the Devil?\" he asked. → He asked her ___ she saw the Devil.", a:"discours indirect (question)", r:["if","whether"], e:"Question fermée rapportée → if / whether."},
-        {p:"There was no real evidence. ___, many innocent people died.", a:"conséquence", r:["therefore","as a result","consequently"], e:"Conséquence → therefore, as a result, consequently."},
-        {p:"She was accused ___ she lived alone.", a:"cause", r:["because","as","since"], e:"Cause suivie d'une phrase → because (ou as, since)."},
-        {p:"Puritans ___ to go to church every Sunday.", a:"require, passif", r:["were required"], e:"be required to = être tenu de (obligation officielle)."},
-        {p:"Women ___ to be pious, obedient and dedicated to their families.", a:"expect, passif", r:["were expected"], e:"be expected to = être censé (pression sociale)."},
-        {p:"Settlers ___ rely on trade and fishing to survive.", a:"obligation, au passé", r:["had to"], e:"Obligation au passé : had to."},
-        {p:"Dancing on Sundays ___ forbidden.", a:"be, au prétérit", r:["was"], e:"be forbidden : être interdit (sujet singulier → was)."},
-        {p:"Under pressure, the girls ___ three women of witchcraft.", a:"accuse", r:["accused"], e:"Prétérit régulier : -ed."},
-        {p:"Fear ___ quickly in Salem.", a:"spread", r:["spread"], e:"spread est irrégulier et ne change pas : spread → spread."},
-        {p:"Twenty people ___ in 1692.", a:"execute, passif", r:["were executed"], e:"Passif au prétérit : were + participe passé."},
-        {p:"Tituba ___ by the girls.", a:"accuse, passif", r:["was accused"], e:"Passif au prétérit : was + participe passé + by."},
-        {p:"The special court ___ in October 1692.", a:"dissolve, passif", r:["was dissolved"], e:"Passif au prétérit."},
-        {p:"\"I am a simple woman,\" she said. → She said she ___ a simple woman.", a:"discours indirect", r:["was"], e:"am → was."},
-        {p:"\"I saw her spirit,\" the girl said. → The girl said she ___ her spirit.", a:"discours indirect", r:["had seen"], e:"Prétérit → past perfect : had seen."},
-        {p:"\"Tell the truth!\" the judge said. → The judge told her ___ the truth.", a:"discours indirect (ordre)", r:["to tell"], e:"Ordre → tell somebody to + base verbale."},
-        {p:"\"Will you confess?\" he asked. → He asked her if she ___ confess.", a:"discours indirect (question)", r:["would"], e:"will → would."},
-        {p:"Many people were hanged ___ spectral evidence.", a:"cause + nom", r:["because of"], e:"because of + nom."},
-        {p:"The governor's wife was accused. ___, he dissolved the court.", a:"conséquence", r:["as a result","therefore","consequently"], e:"Conséquence en début de phrase, suivie d'une virgule."},
-        {p:"___ my opinion, the trials were unfair.", a:"à mon avis", r:["in"], e:"In my opinion = à mon avis."}
+        {c:"Obligation & pression sociale", p:"In Puritan society, women ___ obey their husbands.", a:"obligation, au passé", r:["had to","were expected to","were supposed to"], e:"Obligation au passé → had to (must n'a pas de prétérit)."},
+        {c:"Obligation & pression sociale", p:"Children ___ allowed to play on Sundays.", a:"be, négatif, au prétérit", r:["were not","weren't"], e:"Interdiction → be not allowed to."},
+        {c:"Prétérit & passif", p:"In 1692, two young girls ___ strange fits.", a:"have", r:["had"], e:"have → had (prétérit irrégulier)."},
+        {c:"Prétérit & passif", p:"Bridget Bishop ___ in June 1692.", a:"hang, voix passive", r:["was hanged"], e:"Pour une exécution, hang est régulier : hanged."},
+        {c:"Discours indirect", p:"\"I am innocent,\" she said. → She said that she ___ innocent.", a:"discours indirect", r:["was"], e:"Au discours indirect, on recule d'un temps : am → was."},
+        {c:"Discours indirect", p:"\"Confess!\" the judge told her. → The judge told her ___ confess.", a:"discours indirect (ordre)", r:["to"], e:"Ordre rapporté → tell somebody to + base verbale."},
+        {c:"Discours indirect", p:"\"Do you see the Devil?\" he asked. → He asked her ___ she saw the Devil.", a:"discours indirect (question)", r:["if","whether"], e:"Question fermée rapportée → if / whether."},
+        {c:"Argumenter (cause, conséquence, avis)", p:"There was no real evidence. ___, many innocent people died.", a:"conséquence", r:["therefore","as a result","consequently"], e:"Conséquence → therefore, as a result, consequently."},
+        {c:"Argumenter (cause, conséquence, avis)", p:"She was accused ___ she lived alone.", a:"cause", r:["because","as","since"], e:"Cause suivie d'une phrase → because (ou as, since)."},
+        {c:"Obligation & pression sociale", p:"Puritans ___ to go to church every Sunday.", a:"require, passif", r:["were required"], e:"be required to = être tenu de (obligation officielle)."},
+        {c:"Obligation & pression sociale", p:"Women ___ to be pious, obedient and dedicated to their families.", a:"expect, passif", r:["were expected"], e:"be expected to = être censé (pression sociale)."},
+        {c:"Obligation & pression sociale", p:"Settlers ___ rely on trade and fishing to survive.", a:"obligation, au passé", r:["had to"], e:"Obligation au passé : had to."},
+        {c:"Obligation & pression sociale", p:"Dancing on Sundays ___ forbidden.", a:"be, au prétérit", r:["was"], e:"be forbidden : être interdit (sujet singulier → was)."},
+        {c:"Prétérit & passif", p:"Under pressure, the girls ___ three women of witchcraft.", a:"accuse", r:["accused"], e:"Prétérit régulier : -ed."},
+        {c:"Prétérit & passif", p:"Fear ___ quickly in Salem.", a:"spread", r:["spread"], e:"spread est irrégulier et ne change pas : spread → spread."},
+        {c:"Prétérit & passif", p:"Twenty people ___ in 1692.", a:"execute, passif", r:["were executed"], e:"Passif au prétérit : were + participe passé."},
+        {c:"Prétérit & passif", p:"Tituba ___ by the girls.", a:"accuse, passif", r:["was accused"], e:"Passif au prétérit : was + participe passé + by."},
+        {c:"Prétérit & passif", p:"The special court ___ in October 1692.", a:"dissolve, passif", r:["was dissolved"], e:"Passif au prétérit."},
+        {c:"Discours indirect", p:"\"I am a simple woman,\" she said. → She said she ___ a simple woman.", a:"discours indirect", r:["was"], e:"am → was."},
+        {c:"Discours indirect", p:"\"I saw her spirit,\" the girl said. → The girl said she ___ her spirit.", a:"discours indirect", r:["had seen"], e:"Prétérit → past perfect : had seen."},
+        {c:"Discours indirect", p:"\"Tell the truth!\" the judge said. → The judge told her ___ the truth.", a:"discours indirect (ordre)", r:["to tell"], e:"Ordre → tell somebody to + base verbale."},
+        {c:"Discours indirect", p:"\"Will you confess?\" he asked. → He asked her if she ___ confess.", a:"discours indirect (question)", r:["would"], e:"will → would."},
+        {c:"Argumenter (cause, conséquence, avis)", p:"Many people were hanged ___ spectral evidence.", a:"cause + nom", r:["because of"], e:"because of + nom."},
+        {c:"Argumenter (cause, conséquence, avis)", p:"The governor's wife was accused. ___, he dissolved the court.", a:"conséquence", r:["as a result","therefore","consequently"], e:"Conséquence en début de phrase, suivie d'une virgule."},
+        {c:"Argumenter (cause, conséquence, avis)", p:"___ my opinion, the trials were unfair.", a:"à mon avis", r:["in"], e:"In my opinion = à mon avis."}
       ],
       quiz: {
         "Obligation & interdiction": [
@@ -349,11 +394,11 @@ const COURS = {
         "⚖️ Société & débat": [["to tackle an issue","s'attaquer à un problème"],["a breakthrough","une avancée majeure"],["a loophole","une faille juridique"],["to undermine","saper, affaiblir"],["a stakeholder","une partie prenante"],["to outweigh","l'emporter sur"],["bias","parti pris, biais"],["to foster","favoriser"],["a trade-off","un compromis"],["unprecedented","sans précédent"]]
       },
       exercices: [
-        {p:"If I had studied harder, I ___ the exam.", a:"pass", r:["would have passed","'d have passed"], e:"3e conditionnel : if + past perfect, would have + participe passé."},
-        {p:"I wish I ___ more time to finish this project.", a:"have", r:["had"], e:"wish + prétérit pour un regret sur le présent."},
-        {p:"She suggested that he ___ a doctor.", a:"see", r:["see","should see"], e:"Subjonctif après suggest that : base verbale (ou should + base)."},
-        {p:"By next year, they ___ the new hospital.", a:"build", r:["will have built","'ll have built"], e:"Futur antérieur : will have + participe passé."},
-        {p:"It's high time we ___ action on climate change.", a:"take", r:["took"], e:"It's (high) time + prétérit."}
+        {c:"Conditionnels", p:"If I had studied harder, I ___ the exam.", a:"pass", r:["would have passed","'d have passed"], e:"3e conditionnel : if + past perfect, would have + participe passé."},
+        {c:"Regret & souhait", p:"I wish I ___ more time to finish this project.", a:"have", r:["had"], e:"wish + prétérit pour un regret sur le présent."},
+        {c:"Subjonctif", p:"She suggested that he ___ a doctor.", a:"see", r:["see","should see"], e:"Subjonctif après suggest that : base verbale (ou should + base)."},
+        {c:"Futur antérieur", p:"By next year, they ___ the new hospital.", a:"build", r:["will have built","'ll have built"], e:"Futur antérieur : will have + participe passé."},
+        {c:"Subjonctif", p:"It's high time we ___ action on climate change.", a:"take", r:["took"], e:"It's (high) time + prétérit."}
       ],
       quiz: {
         "Conditionnels avancés": [
@@ -378,9 +423,9 @@ const COURS = {
         "🎭 Faux amis": [["actually","en fait (≠ actuellement)"],["eventually","finalement (≠ éventuellement)"],["sensible","raisonnable (≠ sensible)"],["to pretend","faire semblant (≠ prétendre)"],["a library","une bibliothèque (≠ librairie)"],["to attend","assister à (≠ attendre)"],["deception","tromperie (≠ déception)"],["a lecture","un cours magistral (≠ lecture)"],["to resume","reprendre (≠ résumer)"],["genial","cordial, aimable (≠ génial)"]]
       },
       exercices: [
-        {p:"Never ___ I seen such a beautiful sunset.", a:"have", r:["have"], e:"Inversion après une négation en tête de phrase : Never have I…"},
-        {p:"Hardly ___ we arrived when it started to rain.", a:"have", r:["had"], e:"Hardly had + sujet + participe passé… when…"},
-        {p:"Had I known, I ___ you.", a:"tell", r:["would have told","'d have told"], e:"Inversion = 3e conditionnel sans if : Had I known…"}
+        {c:"Inversion", p:"Never ___ I seen such a beautiful sunset.", a:"have", r:["have"], e:"Inversion après une négation en tête de phrase : Never have I…"},
+        {c:"Inversion", p:"Hardly ___ we arrived when it started to rain.", a:"have", r:["had"], e:"Hardly had + sujet + participe passé… when…"},
+        {c:"Inversion", p:"Had I known, I ___ you.", a:"tell", r:["would have told","'d have told"], e:"Inversion = 3e conditionnel sans if : Had I known…"}
       ],
       quiz: {
         "Inversions": [

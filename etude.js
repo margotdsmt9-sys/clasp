@@ -22,6 +22,7 @@
     if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
     if(d.type==='cartes') return `<p class="et-consigne">${echap(d.consigne||'')}</p><div class="et-cartes">${d.ordreAffiche.map((k,i)=>`<div class="et-carte"><span class="et-lettre">${String.fromCharCode(65+i)}</span><p>${motsCliquables(d.cartes[k])}</p></div>`).join('')}</div>`+
       (d.original?`<details class="et-original"><summary>🖼️ Voir le document original (après l'activité de remise en ordre !)</summary><img src="${d.original}" alt="${echap(d.alt||'')}" loading="lazy"></details>`:'');
+    if(d.type==='annonce') return `<div class="et-annonce"><p class="et-annonce-titre">${echap(d.titre)}</p>${d.lignes.map(l=>`<p>${motsCliquables(l)}</p>`).join('')}<p class="et-annonce-sign">${echap(d.signature||'')}</p></div>${d.legende?`<p class="et-aide">${echap(d.legende)}</p>`:''}`;
     if(d.type==='video') return `<div class="et-video"><iframe src="${d.src}" title="${echap(d.alt||'Vidéo')}" loading="lazy" allowfullscreen></iframe></div><p class="et-figure"><a class="btn btn-clair" href="${d.src}" target="_blank" rel="noopener">▶️ Ouvrir la vidéo dans un nouvel onglet</a></p>${d.legende?`<p class="et-aide">${echap(d.legende)}</p>`:''}`;
     return '';
   }
@@ -67,7 +68,7 @@
     res[0].scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>res.forEach(e=>e.classList.remove('et-allume')),4000);
   }
   // Une copie du texte où l'on clique / surligne des mots
-  const copieTexte = () => `<div class="et-texte et-copie">${(D.doc.parties||D.doc.ordreAffiche.map(k=>({p:D.doc.cartes[k]}))).filter(p=>p.p).map(p=>`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
+  const copieTexte = () => `<div class="et-texte et-copie">${(D.doc.parties||(D.doc.lignes||[]).map(p=>({p}))||[]).concat(D.doc.ordreAffiche?D.doc.ordreAffiche.map(k=>({p:D.doc.cartes[k]})):[]).filter(p=>p.p).map(p=>`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
   // Cliquer sur les mots qui correspondent à une consigne
   A.clic = (el,a) => {
     el.innerHTML += copieTexte() + `<button class="btn" data-act="verifier">Vérifier</button> <button class="btn btn-clair" data-act="effacer">Effacer</button> <span class="et-score"></span>`;
@@ -133,10 +134,12 @@
   };
   // Classer des expressions dans des catégories
   A.classe = (el,a) => {
-    el.innerHTML += `<div class="et-classe">${melanger(a.items.map((it,i)=>[it,i])).map(([it,i])=>`<div class="et-ligne" data-i="${i}"><span class="et-g">${echap(it[0])}</span><span class="et-cats">${a.categories.map((c,k)=>`<button data-k="${k}">${echap(c)}</button>`).join('')}</span></div>`).join('')}</div>
+    el.innerHTML += `<div class="et-classe">${melanger(a.items.map((it,i)=>[it,i])).map(([it,i])=>`<div class="et-ligne" data-i="${i}"><span class="et-g">${echap(it[0])}</span>${a.categories.length>4?`<select class="et-cats-sel" aria-label="Catégorie"><option value="">— choisis la catégorie —</option>${a.categories.map((c,k)=>`<option value="${k}">${echap(c)}</option>`).join('')}</select>`:`<span class="et-cats">${a.categories.map((c,k)=>`<button data-k="${k}">${echap(c)}</button>`).join('')}</span>`}</div>`).join('')}</div>
       <button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span>`;
     el.querySelectorAll('.et-ligne').forEach(l=>l.querySelectorAll('button').forEach(b=>b.onclick=()=>{ l.querySelectorAll('button').forEach(x=>x.classList.toggle('actif',x===b)); l.dataset.choix=b.dataset.k; l.classList.remove('ok','ko'); }));
-    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const b=l.dataset.choix==a.items[l.dataset.i][1]; l.classList.toggle('ok',b); l.classList.toggle('ko',!b); if(b) ok++; });
+    el.querySelectorAll('.et-cats-sel').forEach(s=>s.onchange=()=>{ const l=s.closest('.et-ligne'); l.dataset.choix=s.value; l.classList.remove('ok','ko'); });
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-ligne').forEach(l=>{ const b=l.dataset.choix==a.items[l.dataset.i][1]; l.classList.toggle('ok',b); l.classList.toggle('ko',!b); if(b) ok++;
+        let r=l.querySelector('.et-res'); if(!r){ r=document.createElement('span'); r.className='et-res et-aide'; l.appendChild(r); } r.textContent = b?'':'→ '+a.categories[a.items[l.dataset.i][1]]; });
       el.querySelector('.et-score').textContent=`${ok} / ${a.items.length}`; if(ok===a.items.length) fete(); };
   };
   // Phrases à trous

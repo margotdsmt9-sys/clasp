@@ -1,5 +1,13 @@
 // Exercices à trous du niveau choisi : les phrases sont dans data.js
-const EX = COURS[NIV][TH].exercices, exo = document.getElementById('exo');
+// Chaque exercice peut avoir une catégorie (champ c) : les exercices sont alors rangés par onglets.
+const TOUS = COURS[NIV][TH].exercices, exo = document.getElementById('exo');
+const CATS = [...new Set(TOUS.map(x=>x.c||'Exercices'))];
+let EX = [];
+const ongletsEx = document.createElement('div'); ongletsEx.className='onglets';
+exo.before(ongletsEx);
+function choisir(cat){ EX = TOUS.filter(x=>(x.c||'Exercices')===cat); ongletsEx.querySelectorAll('button').forEach(b=>b.classList.toggle('actif',b.dataset.c===cat)); afficher(); }
+CATS.forEach(c=>{ const b=document.createElement('button'); b.dataset.c=c; b.textContent=c+' ('+TOUS.filter(x=>(x.c||'Exercices')===c).length+')'; b.onclick=()=>choisir(c); ongletsEx.appendChild(b); });
+if(CATS.length<2) ongletsEx.hidden=true;
 const norm = t => t.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
 function afficher(){
   exo.innerHTML = EX.map((x,i)=>{
@@ -25,4 +33,4 @@ function corriger(){
   document.getElementById('refaire').style.display='inline-block';
   if(score/EX.length>=.6) confettis();
 }
-afficher();
+choisir(CATS[0]);

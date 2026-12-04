@@ -2,6 +2,295 @@
 // ETUDES["niveau-thème"][identifiant du document] = { titre, intro, vocab (nom du groupe dans data.js), doc, pdf, etapes:[{titre, activites:[…]}] }
 // Types d'activités : relie, questions, cherche, clic, surligne, qcm, ordre, image, classe, trous, phono, grammaire, redaction (voir etude.js)
 const ETUDES = {
+  // ================= B1-B2 · Thème 1 : Voyages & expeditions (Shackleton) =================
+  "b1-1": {
+    // ===== Document 1 : l'annonce « Men wanted » =====
+    annonce: {
+      titre: "Men wanted: the Endurance ad",
+      icone: "📰",
+      intro: "Une petite annonce célèbre, que Shackleton aurait publiée dans un journal londonien pour recruter son équipage.",
+      vocab: "📰 Doc 1 · The Endurance ad",
+      doc: { type:"annonce", titre:"Men wanted",
+        lignes:["for hazardous journey. Low wages, bitter cold, long hours of complete darkness. Safe return doubtful. Honour and recognition in event of success."],
+        signature:"Ernest Shackleton · 4 Burlington st.",
+        legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition." },
+      etapes: [
+        { titre:"Guess who?", icone:"🔮", activites: [
+          { type:"qcm", titre:"1. Great explorers", consigne:"Warm-up : qui a fait quoi ?", items:[
+            {q:"Who reached the South Pole first, in 1911?", c:["Roald Amundsen","Christopher Columbus","Neil Armstrong"], r:0, e:"The Norwegian Roald Amundsen reached the South Pole on 14 December 1911."},
+            {q:"Who sailed across the Atlantic to the Americas in 1492?", c:["James Cook","Christopher Columbus","Ernest Shackleton"], r:1, e:"Christopher Columbus, in 1492."},
+            {q:"Who was the first man to walk on the Moon, in 1969?", c:["Yuri Gagarin","Neil Armstrong","Edmund Hillary"], r:1, e:"Neil Armstrong, on 21 July 1969."},
+            {q:"Who first reached the top of Mount Everest, in 1953?", c:["Edmund Hillary and Tenzing Norgay","Amundsen and Scott","Lewis and Clark"], r:0, e:"Edmund Hillary and Tenzing Norgay, on 29 May 1953."},
+            {q:"Who led the Endurance expedition to Antarctica in 1914?", c:["Robert Scott","Ernest Shackleton","Roald Amundsen"], r:1, e:"Sir Ernest Shackleton, a British-Irish explorer."} ]},
+          { type:"questions", titre:"2. “Hazardous journey…?”", consigne:"Avant de lire : à quoi te fait penser ce titre ?", items:[
+            {q:"What is a hazardous journey? What could happen during this journey?", r:"A hazardous journey is a dangerous trip. The explorers could get lost, be very cold, get injured or even die."} ]}
+        ]},
+        { titre:"Reading", icone:"🔍", activites: [
+          { type:"cherche", titre:"1. Find these words in the ad", mots:[
+            ["périlleux",["hazardous"]],["un voyage",["journey"]],["un salaire (des salaires)",["wages"]],["faible, bas",["low"]],["un froid mordant",["bitter cold"]],
+            ["l'obscurité",["darkness"]],["le retour",["return"]],["douteux, incertain",["doubtful"]],["l'honneur",["honour"]],["la reconnaissance",["recognition"]],["en cas de",["in event of"]] ]},
+          { type:"qcm", titre:"2. Understand the document", items:[
+            {q:"What kind of document is it?", c:["A letter","An advert in a newspaper","A diary"], r:1, e:"It's an advert (an ad) said to have been placed in a London newspaper."},
+            {q:"What does Shackleton want?", c:["To sell a ship","To recruit men for his expedition","To find a job"], r:1, e:"“Men wanted”: he is looking for men to join his expedition."},
+            {q:"What does “said to have been placed” mean?", c:["We are sure it was published","People say it was published, but we are not sure","It was never written"], r:1, e:"Historians have never found this ad in a newspaper: it may be a legend!"},
+            {q:"What is the mood of the ad?", c:["Funny and relaxed","Serious and dangerous","Sad and romantic"], r:1, e:"Everything announces danger: cold, darkness, doubtful return."} ]},
+          { type:"classe", titre:"3. Pros and cons of this journey", consigne:"Range chaque élément : est-ce un risque (con) ou une récompense (pro) ?", categories:["Cons 😟","Pros 😃"], items:[
+            ["hazardous journey",0],["low wages",0],["bitter cold",0],["long hours of complete darkness",0],["safe return doubtful",0],["honour",1],["recognition",1],["success",1] ]},
+          { type:"questions", titre:"4. What do you think?", items:[
+            {q:"Why would people answer this ad?", r:"I think they would answer because they want adventure, honour and recognition. They want to be part of history."},
+            {q:"Do you think all journeys are perilous? Would you answer this ad?", r:"In my opinion, not all journeys are perilous, but exploring unknown places is always risky. I would not answer this ad because I hate the cold! / I would answer it because I love adventure."} ]}
+        ]},
+        { titre:"Grammar & pronunciation", icone:"✏️", activites: [
+          { type:"grammaire", titre:"La leçon : les adjectifs en -ED et en -ING", ids:["g-edin"] },
+          { type:"trous", titre:"1. -ED or -ING?", consigne:"Transforme le verbe en adjectif en -ed ou en -ing.", items:[
+            {p:"The journey was really ___.", a:"exhaust", r:["exhausting"], e:"Le voyage provoque la fatigue → -ing."},
+            {p:"The men were ___ after months on the ice.", a:"exhaust", r:["exhausted"], e:"Ce que les hommes ressentent → -ed."},
+            {p:"Complete darkness is ___.", a:"frighten", r:["frightening"], e:"Ce qui fait peur → -ing."},
+            {p:"Shackleton's story is very ___.", a:"inspire", r:["inspiring"], e:"Ce qui inspire → -ing."},
+            {p:"I'm ___ in polar expeditions.", a:"interest", r:["interested"], e:"Ce que je ressens → -ed."},
+            {p:"The crew was ___ when they saw land.", a:"amaze", r:["amazed"], e:"Ce que l'équipage ressent → -ed."},
+            {p:"Low wages are ___ for the sailors.", a:"disappoint", r:["disappointing"], e:"Ce qui déçoit → -ing."},
+            {p:"Were you ___ by the ad?", a:"tempt", r:["tempted"], e:"Ce que tu ressens → -ed."} ]},
+          { type:"phono", titre:"2. Stress the -ING adjectives", consigne:"Écoute chaque mot (🔊) et clique sur la syllabe accentuée (celle qu'on prononce le plus fort).", mots:[
+            {mot:"exciting", syll:["ex","ci","ting"], schwa:[1]}, {mot:"terrifying", syll:["ter","ri","fy","ing"], schwa:[0]},
+            {mot:"amazing", syll:["a","ma","zing"], schwa:[1]}, {mot:"frightening", syll:["fright","en","ing"], schwa:[0]},
+            {mot:"exhausting", syll:["ex","haus","ting"], schwa:[1]}, {mot:"interesting", syll:["in","te","res","ting"], schwa:[0]},
+            {mot:"disappointing", syll:["dis","ap","poin","ting"], schwa:[2]}, {mot:"challenging", syll:["chal","len","ging"], schwa:[0]} ]}
+        ]},
+        { titre:"Writing", icone:"🖊️", activites: [
+          { type:"redaction", titre:"Your own ad", sujet:"Imagine you are an explorer in 2026. Write an ad to recruit people for a new expedition, like Shackleton did.", mots:"40 à 70 mots",
+            amorces:["Men and women wanted…","for an exciting / a terrifying journey to…","You will face…","You must be…","Rewards:…","Contact:…"],
+            criteres:[
+              {label:"J'utilise au moins 3 adjectifs en -ed ou -ing", mots:["exciting","terrifying","amazing","frightening","exhausting","interesting","challenging","inspiring","tiring","thrilling","excited","terrified","frightened","exhausted","interested","amazed"], min:3},
+              {label:"Je présente les risques et les récompenses", mots:["danger","dangerous","hazardous","cold","risk","doubtful","honour","recognition","success","glory","money"], min:3},
+              {label:"Je dis où l'on va", mots:["mars","moon","ocean","space","antarctica","arctic","pole","planet","jungle","desert","volcano","island"], min:1} ]}
+        ]}
+      ]
+    },
+    // ===== Document 2 : extrait du journal + carte, puis activité « mix & match » =====
+    journal: {
+      titre: "Excerpt from Lee's journal",
+      icone: "📔",
+      intro: "Thomas Orde-Lees, membre de l'équipage de l'Endurance, a tenu un journal pendant toute l'expédition. Voici quatre extraits, puis la carte du voyage.",
+      vocab: "📔 Doc 2 · Lee's journal",
+      doc: { type:"texte", parties:[
+        {h:"Monday, 10 August, 1914"},
+        {p:"Very seasick and homesick. Ship does everything but sink which is the only thing I pray for, to put me out of my misery, unless a large German battleship comes along and rescues us. It was suicidal of me to come along on the mad jaunt."},
+        {h:"Sunday, 14 February, 1915"},
+        {p:"All hands except myself (I was on the wheel) went out onto the ice and commenced to work at it with pick axes, ice saws, etc. By slow degrees we got as much as ten yards run. This broke up most of the young ice in front of us, which was only about nine inches thick and as many yards wide."},
+        {h:"Saturday, 7 August, 1915"},
+        {p:"All hands are beginning to feel the restriction of being confined on board. It is a good thing that permission has now been given for members to go out on the floe again for exercise."},
+        {p:"Another emperor penguin was secured today. Poor things they have to pay dearly for their inquisitiveness. They come walking towards us in a dignified manner probably believing the ship to be a rock & us penguins."},
+        {h:"Tuesday, 26 October 1915"},
+        {p:"In view of having to abandon the ship we lowered three boats onto the floe, sledges & stores, but slept quietly enough on board for the night of the 26th to 27th."} ]},
+      etapes: [
+        { titre:"Before reading", icone:"🔮", activites: [
+          { type:"relie", titre:"Match the words and their definitions", paires:[
+            ["seasick","Feeling ill because of the movement of a boat"],["homesick","Sad because you are far from home"],["a jaunt","A short trip for pleasure"],
+            ["all hands","All the members of the crew"],["a pick axe","A tool used to break hard ground or ice"],["a floe","A large flat piece of floating ice"],
+            ["confined","Kept in a small space"],["inquisitiveness","Curiosity"],["a sledge","A vehicle used to travel on snow"],["stores","Food and supplies"] ]}
+        ]},
+        { titre:"Reading", icone:"🔍", activites: [
+          { type:"qcm", titre:"1. What's the nature of the document?", items:[
+            {q:"This document is…", c:["a newspaper article","a diary (a journal)","a novel"], r:1, e:"Dates, “I”, personal feelings: it's a diary."},
+            {q:"Who wrote it?", c:["Shackleton","A member of the crew","A journalist"], r:1, e:"Thomas Orde-Lees, a member of the Endurance crew."},
+            {q:"How does Lee feel in August 1914?", c:["Happy and excited","Seasick, homesick and desperate","Proud"], r:1, e:"“Very seasick and homesick… It was suicidal of me to come along.”"},
+            {q:"What do the men do in February 1915?", c:["They break the ice with tools","They go fishing","They sleep"], r:0, e:"They work “with pick axes, ice saws” to free the ship."},
+            {q:"Why do the penguins come towards the men?", c:["They are hungry","They are curious and think the ship is a rock","They want to attack them"], r:1, e:"“probably believing the ship to be a rock & us penguins”."},
+            {q:"What happens in October 1915?", c:["The ship reaches land","The men prepare to abandon the ship","The men go home"], r:1, e:"“In view of having to abandon the ship we lowered three boats onto the floe”."} ]},
+          { type:"questions", titre:"2. Give a title to each entry", consigne:"In pairs, give a title to each paragraph of the journal.", items:[
+            {q:"10 August 1914", r:"Seasick and regretting the trip"},
+            {q:"14 February 1915", r:"Fighting against the ice"},
+            {q:"7 August 1915", r:"Life on board and curious penguins"},
+            {q:"26 October 1915", r:"Getting ready to abandon the ship"} ]},
+          { type:"clic", titre:"3. Feelings and difficulties", consigne:"Clique sur les mots qui montrent que le voyage est difficile et que Lee souffre.", cibles:["seasick","homesick","misery","suicidal","mad","restriction","confined","abandon"], bonus:["sink","dearly","slow"] },
+          { type:"ordre", titre:"4. The map: put the journey in order", consigne:"Sur la carte du voyage, on trouve ces étapes. Remets-les dans l'ordre chronologique.", items:[
+            "18 January 1915: the Endurance is trapped in the ice.",
+            "27 October 1915: the Endurance is crushed by the ice.",
+            "21 November 1915: the Endurance sinks.",
+            "9 April 1916: the men launch the boats towards Elephant Island.",
+            "15 April 1916: landfall on Elephant Island.",
+            "24 April 1916: Shackleton leaves on the James Caird lifeboat.",
+            "10 May 1916: Shackleton arrives in South Georgia.",
+            "30 August 1916: the ship Yelcho reaches Elephant Island and rescues the rest of the crew." ]}
+        ]},
+        { titre:"Mix & match: the risks", icone:"🧩", activites: [
+          { type:"classe", titre:"The Orde-Lees diary: what kind of risk?", consigne:"Lis chaque citation et choisis la catégorie de risque qui lui correspond le mieux.", categories:["Ice pressure on the ship","Extreme temperatures and blizzards","The wreck of the Endurance","Despair and doubting the voyage","Suicidal thoughts at sea","Anxiety about the war and being far from home","Rationing and food shortages","Eating dog food","Blubber used as food","Camping on unstable ice floes","Lack of drinking water"], items:[
+            ["“Severe blizzard. Temperature -33. Dogs buried.”",1],
+            ["“War between Germany and France had barely been declared… events developed with such alarming rapidity…”",5],
+            ["“Seal's blubber is a wonderful fuel…”",8],
+            ["“Oct. 27th - Ship abandoned. Total wreck.”",2],
+            ["“Rum barrel buried in the coal.”",6],
+            ["“Woe betide the ship that happens to find herself in one of the pressure cracks… a nip & destruction by crushing are the inevitable consequence.”",0],
+            ["“The difficulty was enhanced by the danger… of the ice at the bottom of and around the pool giving way and immersing us all.”",9],
+            ["“I am beginning to funk it as usual & wish I had not come. I don't see the use of Polar exploration at all.”",3],
+            ["“Meals even have been rather scrappy, the constant shifting of stores makes various items inaccessible in turn...”",6],
+            ["“Snow freezes on the deck and is very difficult to cut off.”",1],
+            ["“It is blowing a howling blizzard. Almost impossible to remain out in the open for more than a few minutes.”",1],
+            ["“Very seasick and homesick… Ship does everything but sink which is the only thing I pray for… It was suicidal of me to come along on the mad jaunt.”",4],
+            ["“Later I gave the cook my seal's head to boil… the wardroom soon reeked of the rank smell of the blubber…”",8],
+            ["“…such a tremendous nip that her stern was raised nine feet out of the water and the propellor was actually above the surface.”",0],
+            ["“We were all hard at work preparing to abandon the ship as she had had her sternpost almost wrenched out and water was pouring in through the crack.”",2],
+            ["“Gallons of boiling water were then poured down and at last all was clear…”",10],
+            ["“I write my eyes full of tears and my heart full of fears, and dolefully proceed to the galley…”",3],
+            ["“We were only too thankful that we had this dog pemmican with us as it was quite wholesome as human food…”",7],
+            ["“There are signs of war all round… battleships keep steaming in & out and searchlights at night.”",5],
+            ["“Oct. 28th - Camp on ice-floe which cracks at 2:30 a.m. Main mast falls 11:00 a.m.”",9] ]}
+        ]},
+        { titre:"Grammar: the passive", icone:"✏️", activites: [
+          { type:"grammaire", titre:"La leçon : la voix passive", ids:["g-passif"] },
+          { type:"questions", titre:"1. Translate", items:[
+            {q:"“Another emperor penguin was secured today.”", r:"Un autre manchot empereur a été capturé aujourd'hui. (On ne dit pas qui l'a capturé : le passif met l'accent sur le manchot, la « victime ».)"} ]},
+          { type:"trous", titre:"2. Turn these sentences into the passive", consigne:"Complète la phrase au passif (même temps que la phrase active).", items:[
+            {p:"The ice crushed the ship. → The ship ___ by the ice.", a:"passif prétérit", r:["was crushed"], e:"crushed (prétérit) → was crushed."},
+            {p:"The men lowered three boats. → Three boats ___ by the men.", a:"passif prétérit", r:["were lowered"], e:"Sujet pluriel → were + participe passé."},
+            {p:"The crew abandoned the ship. → The ship ___ .", a:"passif prétérit", r:["was abandoned"], e:"Le complément d'agent (by the crew) peut disparaître."},
+            {p:"They secured a penguin. → A penguin ___ .", a:"passif prétérit", r:["was secured"], e:"secure → secured."},
+            {p:"Shackleton gives the orders. → The orders ___ by Shackleton.", a:"passif présent", r:["are given"], e:"Présent : are + participe passé (give → given)."},
+            {p:"The Yelcho rescued the men. → The men ___ by the Yelcho.", a:"passif prétérit", r:["were rescued"], e:"were + participe passé."} ]}
+        ]},
+        { titre:"Writing", icone:"🖊️", activites: [
+          { type:"redaction", titre:"A perilous journey", sujet:"You went on a 2-week journey in Antarctica. Write to your family (or in your diary) to tell them how perilous your journey was.", mots:"80 à 120 mots",
+            amorces:["Dear family,","Monday, …","The journey was…","We were…","Our ship was…","I was so frightened when…","I hope…"],
+            criteres:[
+              {label:"J'utilise au moins 2 verbes au passif", mots:["was crushed","was trapped","were trapped","was abandoned","were rescued","was rescued","was caught","were caught","was secured","was lost","were lost","was destroyed","was broken"], min:2},
+              {label:"J'utilise au moins 2 adjectifs en -ed ou -ing", mots:["exhausted","exhausting","frightened","frightening","terrified","terrifying","amazed","amazing","tired","tiring","bored","boring","worried","worrying"], min:2},
+              {label:"J'utilise au moins 4 mots du vocabulaire de l'Antarctique", mots:["ice","floe","blizzard","cold","freezing","penguin","seal","sledge","crew","ship","seasick","homesick","darkness","iceberg"], min:4} ]}
+        ]}
+      ]
+    },
+    // ===== Document 3 : les espoirs dans le journal d'Orde-Lees =====
+    espoirs: {
+      titre: "The Orde-Lees diary: hopes and advantages",
+      icone: "🌅",
+      intro: "Malgré les dangers, l'équipage garde espoir. Qu'est-ce qui les fait tenir ? Neuf citations du journal de Thomas Orde-Lees.",
+      vocab: "🌅 Doc 3 · Hopes and advantages",
+      doc: { type:"cartes", consigne:"Lis les neuf citations du journal.", ordreAffiche:[0,1,2,3,4,5,6,7,8], cartes:[
+        "“Truly we are privileged in seeing these natural wonders.”",
+        "“We are all confident, however, that one day soon the ice will suddenly split up in all directions and we shall find ourselves in one of the great mile-wide fifty mile long leads…”",
+        "“Sir Ernest maintains his wonderfully buoyant spirits and betrays no trace of anxiety. He is so wonderfully hopeful all the time.”",
+        "“We are in a far more advantageous position to do so than we were six months ago.”",
+        "“A most beautiful warm dry sunny Sunday. Most of us took the opportunity to air our sleeping bags…”",
+        "“We all have such implicit confidence in his skill and experience that no one ever doubts for a moment that he will put up a better fight than anyone else possibly could.”",
+        "“It has been a great treat though to get a little normal exercise again.”",
+        "“Sir Ernest is deserving of all praise… but for his cheery optimism we should all be despondently irritable.”",
+        "“Even as it is one is sometimes a little inclined to wonder whether she will stand each successive and often progressive bump… That he means to win was obvious from his tone though he did not boast that he would do so.”" ] },
+      etapes: [
+        { titre:"By endurance we conquer", icone:"🔮", activites: [
+          { type:"questions", titre:"What is the mood?", consigne:"« By endurance we conquer » est la devise de la famille Shackleton. Qu'est-ce qu'elle veut dire ? Quelle ambiance annonce-t-elle ?", items:[
+            {q:"What does “By endurance we conquer” mean?", r:"It means that we win thanks to our patience and our resistance: if we never give up, we will succeed."},
+            {q:"What is the mood of this motto?", r:"It is positive, determined and hopeful, even in difficult situations."} ]},
+          { type:"relie", titre:"Match the words and their opposites", paires:[
+            ["hopeful","desperate"],["confident","anxious"],["optimism","pessimism"],["privileged","unlucky"],["advantageous","disadvantageous"],["cheery","gloomy"],["warm","freezing"],["buoyant spirits","low spirits"] ]}
+        ]},
+        { titre:"Reading", icone:"🔍", activites: [
+          { type:"classe", titre:"1. Hopes and advantages", consigne:"Lis chaque citation et choisis la catégorie qui lui correspond le mieux.", categories:["Leadership and collective hope","The beauty and privilege of exploring","Hope of success despite obstacles","Concrete and logistical advantages"], items:[
+            ["“Truly we are privileged in seeing these natural wonders.”",1],
+            ["“We are all confident, however, that one day soon the ice will suddenly split up in all directions…”",2],
+            ["“Sir Ernest maintains his wonderfully buoyant spirits and betrays no trace of anxiety.”",0],
+            ["“We are in a far more advantageous position to do so than we were six months ago.”",3],
+            ["“A most beautiful warm dry sunny Sunday. Most of us took the opportunity to air our sleeping bags…”",3],
+            ["“We all have such implicit confidence in his skill and experience…”",0],
+            ["“It has been a great treat though to get a little normal exercise again.”",3],
+            ["“Sir Ernest is deserving of all praise… but for his cheery optimism we should all be despondently irritable.”",0],
+            ["“…one is sometimes a little inclined to wonder whether she will stand each successive bump… That he means to win was obvious…”",2] ]},
+          { type:"clic", titre:"2. Portrait of a leader", consigne:"Clique sur les mots qui décrivent le caractère de Shackleton.", cibles:["buoyant","hopeful","cheery","optimism","skill","experience"], bonus:["wonderfully","confidence","praise"] },
+          { type:"qcm", titre:"3. Check your understanding", items:[
+            {q:"How does Shackleton behave?", c:["He is anxious and angry","He stays hopeful and optimistic","He wants to go home"], r:1, e:"“He is so wonderfully hopeful all the time.”"},
+            {q:"What do the men think of him?", c:["They don't trust him","They have complete confidence in him","They want a new leader"], r:1, e:"“We all have such implicit confidence in his skill and experience”."},
+            {q:"What are the men waiting for?", c:["The ice to split up and open a way","Summer holidays","A plane"], r:0, e:"They hope the ice will “split up” and open “leads” (passages in the ice)."},
+            {q:"What would happen without Shackleton's optimism?", c:["The men would be irritable and discouraged","Nothing","The men would be happier"], r:0, e:"“but for his cheery optimism we should all be despondently irritable”."} ]},
+          { type:"questions", titre:"4. Shackleton's aspirations", consigne:"Résume en quelques lignes ce qui motive Shackleton et son équipage.", items:[
+            {q:"Why do they keep going?", r:"They keep going because they trust their leader, who is always optimistic. They feel privileged to see natural wonders and they hope the ice will open. Shackleton wants to win and bring everybody home safely."} ]}
+        ]},
+        { titre:"Grammar: the present participle", icone:"✏️", activites: [
+          { type:"grammaire", titre:"La leçon : le participe présent", ids:["g-ing"] },
+          { type:"trous", titre:"Build sentences with V-ing", consigne:"Complète avec le participe présent du verbe.", items:[
+            {p:"___ to be rescued, the men waited for months.", a:"hope", r:["Hoping"], e:"hope → hoping (le e disparaît)."},
+            {p:"___ the ice, they sailed towards the open sea.", a:"leave", r:["Leaving"], e:"leave → leaving."},
+            {p:"___ the penguins, Lee wrote in his diary.", a:"watch", r:["Watching"], e:"watch → watching."},
+            {p:"___ five men, Shackleton sailed to South Georgia.", a:"choose", r:["Choosing"], e:"choose → choosing."},
+            {p:"___ his men, Shackleton never showed his anxiety.", a:"encourage", r:["Encouraging"], e:"encourage → encouraging."},
+            {p:"___ on the floe, the crew played football.", a:"camp", r:["Camping"], e:"camp → camping."} ]}
+        ]},
+        { titre:"Writing", icone:"🖊️", activites: [
+          { type:"redaction", titre:"Speech to your crew", sujet:"You are leaving for an expedition. Tell your crew why you are doing this and why they should keep hope.", mots:"80 à 120 mots",
+            amorces:["Men and women of my crew,","We are leaving for…","Hoping to…","I am confident that…","Together, we will…","By endurance we conquer!"],
+            criteres:[
+              {label:"J'utilise au moins 2 participes présents en début de phrase", mots:["hoping","leaving","knowing","believing","facing","working","sailing","trusting"], min:2},
+              {label:"J'exprime l'espoir et la confiance", mots:["hope","confident","optimistic","believe","trust","success","win","together","proud"], min:3},
+              {label:"Je donne au moins une raison de partir", mots:["because","to discover","to explore","glory","honour","adventure","science"], min:1} ]}
+        ]}
+      ]
+    },
+    // ===== Document 4 : l'article du Guardian (scans 3D) + « Exploring with technology » =====
+    technologie: {
+      titre: "Shackleton's ship in 3D & exploring with technology",
+      icone: "🛰️",
+      intro: "Plus d'un siècle après le naufrage, des robots sous-marins ont scanné l'épave de l'Endurance. Comment la technologie change-t-elle l'exploration ?",
+      vocab: "🛰️ Doc 4 · Exploring with technology",
+      doc: { type:"texte", parties:[
+        {h:"The Guardian · Esther Addley · Thursday 10 October 2024"},
+        {h:"New images show remarkable state of preservation of Ernest Shackleton's ship"},
+        {p:"Composite images of Endurance compiled from 25,000 digital scans mapped by underwater robots."},
+        {p:"(Video) 3D scan reveals Sir Ernest Shackleton's ship Endurance in extraordinary detail."},
+        {p:"More than a century after it sank below the icy Weddell Sea in Antarctica, forcing its crew to embark on one of the most celebrated survival quests in history, new images have revealed the remarkable state of preservation of Ernest Shackleton's ship Endurance."} ]},
+      etapes: [
+        { titre:"Anticipation", icone:"🔮", activites: [
+          { type:"questions", titre:"“3D scans reconstitution”", consigne:"Avant de lire : à quoi peuvent servir des scans en 3D ?", items:[
+            {q:"What is a 3D scan? What can we do with it?", r:"A 3D scan is a digital copy of an object in three dimensions. We can use it to study an object without touching it, for example a wreck at the bottom of the sea."} ]}
+        ]},
+        { titre:"Reading the article", icone:"🔍", activites: [
+          { type:"qcm", titre:"1. Look and read: type? topic?", items:[
+            {q:"What kind of document is it?", c:["A diary","An online newspaper article with a video","An advert"], r:1, e:"An article from The Guardian, a British newspaper, with a 3D video."},
+            {q:"When was it published?", c:["In 1915","In 2022","In October 2024"], r:2, e:"Thursday 10 October 2024."},
+            {q:"How many digital scans were used?", c:["250","25,000","2.5 million"], r:1, e:"“compiled from 25,000 digital scans”."},
+            {q:"Who (or what) made the scans?", c:["Divers","Underwater robots","Satellites"], r:1, e:"“mapped by underwater robots”."},
+            {q:"What do the images show?", c:["That the ship is in very good condition","That the ship has disappeared","That the ship is still floating"], r:0, e:"“the remarkable state of preservation” of the ship."} ]},
+          { type:"cherche", titre:"2. Find these words in the article", mots:[
+            ["a coulé",["sank"]],["glacé, glacial",["icy"]],["forçant",["forcing"]],["l'équipage",["crew"]],["se lancer dans",["embark"]],["célèbre",["celebrated"]],
+            ["la survie",["survival"]],["ont révélé",["revealed"]],["l'état de conservation",["state of preservation"]],["des robots sous-marins",["underwater robots"]] ]},
+          { type:"questions", titre:"3. In your opinion, WHY and HOW do we “discover”?", items:[
+            {q:"Why do we still explore today?", r:"We explore to understand the past and the world, to protect the environment and because human beings are curious. We don't want to leave any mystery."},
+            {q:"How do we discover today?", r:"We use technology: underwater robots, drones, satellites, 3D scans… They can go where humans can't go."} ]}
+        ]},
+        { titre:"Exploring with technology", icone:"🛰️", activites: [
+          { type:"relie", titre:"1. Match the challenge to the technology", consigne:"Quelle technologie résout aujourd'hui chaque problème des explorateurs d'autrefois ?", paires:[
+            ["Explorers navigated only by the stars, a compass and dead reckoning, often getting lost.","Satellite navigation (GPS)"],
+            ["A stranded crew had no way to call for help; rescue could take months or never come.","Satellite phones / emergency beacons"],
+            ["Ships sailed into storms and pack ice with no warning at all.","Weather satellites"],
+            ["Nobody could see what lay beneath thick polar ice sheets or detect hidden crevasses.","Ice-penetrating radar"],
+            ["Mapping the ocean floor meant sending divers down at great risk, only to shallow depths.","Autonomous underwater vehicles (AUVs)"],
+            ["Aerial views of unexplored land were impossible without a manned, expensive flight.","Drones"],
+            ["Astronomers could only study space through what a telescope on Earth could see.","Space telescopes"],
+            ["Identifying a new plant or animal species took years of physical comparison.","DNA sequencing"] ]},
+          { type:"questions", titre:"2. Discussion", consigne:"Réponds avec des phrases complètes.", items:[
+            {q:"Choose ONE technology. Explain in 2-3 sentences how it would have changed the outcome of Shackleton's expedition.", r:"With satellite phones, Shackleton could have called for help when the ship was trapped. A rescue ship could have been sent quickly, so the men wouldn't have waited months on Elephant Island."},
+            {q:"Does modern technology make exploration less adventurous or less dangerous? Give one argument for and one against.", r:"On the one hand, it is less dangerous because we can call for help and predict storms. On the other hand, it is still adventurous because nature remains unpredictable and technology can fail."},
+            {q:"Name one place that still has not been fully explored. Why?", r:"The deep ocean has not been fully explored because it is very deep, dark and the pressure is enormous, so it is difficult and expensive to send machines there."} ]}
+        ]},
+        { titre:"Grammar: passive & relatives", icone:"✏️", activites: [
+          { type:"grammaire", titre:"La leçon", ids:["g-passif","g-relatifs"] },
+          { type:"trous", titre:"Talk about technology", consigne:"Complète avec le passif ou le bon pronom relatif.", items:[
+            {p:"The wreck ___ by underwater robots in 2022.", a:"find, passif", r:["was found"], e:"Passif prétérit : was + participe passé."},
+            {p:"Today, the ocean floor ___ by autonomous vehicles.", a:"map, passif présent", r:["is mapped"], e:"Passif présent : is + participe passé."},
+            {p:"25,000 scans ___ to create the images.", a:"use, passif prétérit", r:["were used"], e:"Sujet pluriel → were."},
+            {p:"A drone is a machine ___ can fly without a pilot.", a:"relatif", r:["which","that"], e:"Pour une chose → which / that."},
+            {p:"Esther Addley is the journalist ___ wrote the article.", a:"relatif", r:["who","that"], e:"Pour une personne → who / that."},
+            {p:"Storms ___ predicted by weather satellites.", a:"be, passif présent", r:["are"], e:"Passif présent pluriel : are + participe passé."} ]}
+        ]},
+        { titre:"Writing", icone:"🖊️", activites: [
+          { type:"redaction", titre:"The expedition of the future", sujet:"In groups of 2 or 3, imagine the expedition of the future. Where are you going? What new technology do you need (you can invent it!)? Post an ad to recruit team members, as Shackleton did.", mots:"60 à 100 mots",
+            amorces:["Explorers wanted…","for an amazing journey to…","Our ship / spacecraft is equipped with…","which can…","You will be…","Honour and recognition…"],
+            criteres:[
+              {label:"Je dis où va l'expédition", mots:["mars","moon","ocean","space","antarctica","planet","deep sea","volcano","jungle","arctic"], min:1},
+              {label:"J'utilise au moins 3 mots de la technologie", mots:["robot","robots","drone","drones","satellite","satellites","gps","radar","scan","scans","technology","spacecraft","telescope","beacon"], min:3},
+              {label:"J'utilise who / which ou un passif", mots:["which","who","is equipped","are equipped","is controlled","will be","is guided"], min:1},
+              {label:"J'utilise des adjectifs en -ed / -ing", mots:["amazing","exciting","challenging","terrifying","interested","excited","thrilling"], min:1} ]}
+        ]}
+      ]
+    }
+  },
   "b1-2": {
     // ===== Document 1 : texte sur les puritains + fiche « CE puritanism » =====
     puritains: {
