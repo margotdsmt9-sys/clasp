@@ -1,10 +1,9 @@
-// ===== Lecture VO : dialogue ajouté au niveau B1-B2 =====
+// ===== Lecture VO : dialogue ajouté au niveau A1-A2 =====
 // Source : Anna Matteo, VOA Learning English (Voice of America). Domaine public.
 // Format dialogue : une réplique par ligne, les personnages parlent chacun leur tour (personnages[0], personnages[1], ...).
-LECTURES.b1.push({
+LECTURES.a1.push({
   id: "bundle-up",
   titre: "Bundle Up!",
-  niveau: "B1",
   type: "dialogue",
   personnages: ["Sam", "Jo"],
   auteur: "Anna Matteo · VOA Learning English",

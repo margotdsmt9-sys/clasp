@@ -96,3 +96,30 @@
 .petit-btn:hover{background:rgba(176,125,91,.28)}
 .texte-vo p.para-indice{background:rgba(160,185,140,.3);box-shadow:0 0 0 2px rgba(122,154,106,.4)}
 .texte-vo .mot-trouve{background:#a0b98c!important;color:#fff;border-radius:4px;animation:pulse-carnet .6s ease 2}
+/* Compréhension interactive */
+.comp-liste{padding-left:1.4rem}
+.comp-item{margin:.8rem 0;padding:.7rem .9rem;border-radius:16px;background:rgba(255,250,243,.45);border:1px solid var(--bord);transition:background .25s}
+.comp-item.juste{background:rgba(160,185,140,.25)}
+.comp-item.faux{background:rgba(214,150,135,.18)}
+.comp-tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--brun);background:rgba(176,125,91,.14);padding:.1rem .55rem;border-radius:999px}
+.comp-q{margin:.35rem 0 .55rem;font-weight:600}
+.comp-choix{display:flex;flex-wrap:wrap;gap:.5rem}
+.comp-choix.colonne{flex-direction:column;align-items:stretch}
+.comp-choix button{font:inherit;text-align:left;cursor:pointer;padding:.5rem .9rem;border-radius:12px;border:1.5px solid rgba(138,95,69,.25);background:rgba(255,255,255,.7);color:var(--texte);transition:background .2s,border-color .2s,transform .15s}
+.comp-choix button:hover:not(:disabled){background:#fff;border-color:var(--accent);transform:translateY(-1px)}
+.comp-choix button:disabled{cursor:default;opacity:.75}
+.comp-choix button.bonne{background:rgba(160,185,140,.55);border-color:var(--vert);opacity:1;font-weight:700}
+.comp-choix button.mauvaise{background:rgba(214,150,135,.45);border-color:var(--rouge);opacity:1;animation:secoue .4s ease}
+.comp-retour{margin:.5rem 0 0;font-size:.95rem}
+.comp-retour:empty{display:none}
+.comp-ordre{list-style:none;padding:0;margin:0 0 .6rem;display:flex;flex-direction:column;gap:.4rem}
+.comp-ordre li{display:flex;align-items:center;gap:.6rem;padding:.45rem .5rem .45rem .8rem;border-radius:12px;background:rgba(255,255,255,.7);border:1.5px solid rgba(138,95,69,.2)}
+.comp-ordre li.bouge{animation:apparait .25s ease}
+.comp-ordre li.ok{border-color:var(--vert);background:rgba(160,185,140,.35)}
+.comp-ordre li.ko{border-color:var(--rouge);background:rgba(214,150,135,.25)}
+.ordre-txt{flex:1}
+.ordre-fl{display:flex;gap:.25rem;flex-shrink:0}
+.ordre-fl button{font:inherit;font-size:.8rem;width:2.1rem;height:2.1rem;cursor:pointer;border:none;border-radius:50%;background:rgba(176,125,91,.15);color:var(--brun)}
+.ordre-fl button:hover:not(:disabled){background:rgba(176,125,91,.3)}
+.comp-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.comp-bas .btn{margin-top:0}

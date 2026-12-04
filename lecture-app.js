@@ -1,7 +1,10 @@
 // ===== Page Lecture VO : choix du texte, lecture en ligne, traducteur de mots, lecture à voix haute =====
 (function(){
+  if(typeof COMPREHENSION==='undefined') window.COMPREHENSION = {};
   const P = new URLSearchParams(location.search);
-  const niv = LECTURES[P.get('niveau')] ? P.get('niveau') : 'a1';
+  // Un texte déplacé d'un niveau à l'autre reste trouvable (anciens liens, carnet)
+  const nivTexte = Object.keys(LECTURES).find(k=>LECTURES[k].some(x=>x.id===P.get('texte')));
+  const niv = nivTexte || (LECTURES[P.get('niveau')] ? P.get('niveau') : 'a1');
   const liste = LECTURES[niv];
   const L = liste.find(x=>x.id===P.get('texte')) || liste[0];
   const echap = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -39,10 +42,12 @@
       <div class="texte-vo">${html}</div>
       ${L.source?`<p class="source-vo">${L.source}</p>`:''}
     </div>
-    <div class="regle lecture-carte"><h2>Questions de compréhension</h2>
+    ${COMPREHENSION[L.id]?'<div class="regle lecture-carte" id="comprehension-vo"></div>':''}
+    <div class="regle lecture-carte"><h2>${COMPREHENSION[L.id]?'✍️ Pour aller plus loin : réponds avec tes mots':'Questions de compréhension'}</h2>
       <ol class="questions-vo">${L.questions.map(([q,r])=>`<li>${q} <details><summary>Voir la réponse</summary> ${r}</details></li>`).join('')}</ol></div>
     ${L.recherche?'<div class="regle lecture-carte" id="recherche-vo"></div>':''}
     ${L.exercice?'<div class="regle lecture-carte" id="exercice-vo"></div>':''}`;
+  if(COMPREHENSION[L.id] && typeof exerciceComprehension==='function') exerciceComprehension(document.getElementById('comprehension-vo'), COMPREHENSION[L.id]);
   if(L.recherche && typeof exerciceRecherche==='function') exerciceRecherche(document.getElementById('recherche-vo'), L.recherche, document.querySelector('.texte-vo'));
   if(L.exercice && typeof exerciceTrous==='function') exerciceTrous(document.getElementById('exercice-vo'), L.exercice);
 

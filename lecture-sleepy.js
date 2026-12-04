@@ -1,10 +1,9 @@
-// ===== Lecture VO : texte libre de droits ajouté au niveau A1-A2 =====
+// ===== Lecture VO : texte libre de droits ajouté au niveau B1-B2 =====
 // Source : VOA Learning English (Voice of America), d'après Washington Irving. Domaine public.
-LECTURES.a1.push({
+LECTURES.b1.push({
   id: "sleepy-hollow",
   titre: "The Legend of Sleepy Hollow",
   auteur: "Washington Irving · adaptation VOA Learning English",
-  niveau: "A2",
   duree: "9 min",
   image: "images/sleepy-hollow.jpg",
   source: "Texte : VOA Learning English (voanews.com), domaine public.",
