@@ -9,7 +9,6 @@ const ETUDES = {
       icone: "📜",
       intro: "Un texte pour comprendre qui étaient les puritains, pourquoi ils ont fondé Salem et quelle place les femmes avaient dans leur société.",
       vocab: "📜 Doc 1 · The Puritans in Salem",
-      pdf: [{titre:"Le texte (PDF)", lien:"documents/salem/puritan-history-in-salem.pdf"},{titre:"La fiche d'exercices (PDF)", lien:"documents/salem/ce-puritanism.pdf"}],
       doc: { type:"texte", parties: [
         {h:"Exploring the History of the Puritans in Salem, Massachusetts"},
         {p:"Salem was home to the Puritans, a group of English settlers with strong religious convictions who played a significant role in shaping the early history of New England. The Puritans were a group of Protestants in England who wanted to “purify” the Church of England. They believed the church had retained too many practices from Roman Catholicism and wanted a simpler, more Bible-centered form of worship."},
@@ -91,7 +90,6 @@ const ETUDES = {
       icone: "🖼️",
       intro: "Une lithographie de Joseph E. Baker (vers 1892) qui représente une femme accusée de sorcellerie lors d'un procès à Salem.",
       vocab: "🖼️ Doc 2 · Justice in Salem",
-      pdf: [{titre:"La fiche d'exercices (PDF)", lien:"documents/salem/justice-in-salem.pdf"}],
       doc: { type:"image", src:"documents/salem/witch-trial-baker-1892.jpg", alt:"Lithographie : une jeune femme accusée de sorcellerie se tient debout dans un tribunal, face aux juges et à une foule effrayée.", legende:"Figure 1 · Lithograph representing a witch on trial in Salem, by Joseph E. Baker, c. 1892." },
       etapes: [
         { titre:"Before looking", icone:"🔮", activites: [
@@ -159,7 +157,6 @@ const ETUDES = {
       icone: "🕰️",
       intro: "Comment tout a commencé, comment la peur s'est répandue et comment les procès ont pris fin.",
       vocab: "🕰️ Doc 3 · A chronology of events",
-      pdf: [{titre:"La chronologie (PDF)", lien:"documents/salem/timeline-salem-trials.pdf"}],
       doc: { type:"cartes", consigne:"Voici les 8 événements de la chronologie, dans le désordre. Lis-les attentivement.",
         original:"documents/salem/timeline-salem-trials.jpg", alt:"La frise chronologique des procès de Salem, de janvier 1692 à 1711.",
         ordreAffiche:[4,0,6,2,7,1,5,3],

@@ -235,9 +235,9 @@ const COURS = {
     2: {
       titre: "🧹 The Salem Witch Trials",
       documents: [
-        {titre:"Exploring the History of the Puritans in Salem", desc:"Texte · qui étaient les puritains, la fondation de Salem, la place des femmes.", etude:"puritains", pdf:"documents/salem/puritan-history-in-salem.pdf"},
-        {titre:"Justice in Salem", desc:"Image · une lithographie de Joseph E. Baker (vers 1892) représentant un procès de sorcière.", etude:"justice", pdf:"documents/salem/justice-in-salem.pdf"},
-        {titre:"A chronology of events", desc:"Frise chronologique · de janvier 1692 à 1711.", etude:"chronologie", pdf:"documents/salem/timeline-salem-trials.pdf"},
+        {titre:"Exploring the History of the Puritans in Salem", desc:"Texte · qui étaient les puritains, la fondation de Salem, la place des femmes.", etude:"puritains"},
+        {titre:"Justice in Salem", desc:"Image · une lithographie de Joseph E. Baker (vers 1892) représentant un procès de sorcière.", etude:"justice"},
+        {titre:"A chronology of events", desc:"Frise chronologique · de janvier 1692 à 1711.", etude:"chronologie"},
         {titre:"History and Haunting Walking Tour of Salem", desc:"Vidéo · Salem aujourd'hui, entre histoire et divertissement.", etude:"video"}
       ],
       introDocs: "Pour bien comprendre le sujet, étudie les documents dans cet ordre : 1. <strong>Puritanism in Salem</strong> (qui étaient les puritains) → 2. <strong>Justice in Salem</strong> (un procès de sorcière) → 3. <strong>la chronologie</strong> (comment tout s'est passé) → 4. <strong>la vidéo</strong> (Salem aujourd'hui).",
