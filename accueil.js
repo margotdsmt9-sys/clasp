@@ -119,7 +119,8 @@ const MOTS_DU_JOUR = [
     <div class="jours">${semaine}</div>
     <p class="serie">🔥 <strong>${serie}</strong> jour${serie>1?'s':''} d'affilée${serie>=3?' · continue comme ça !':''}</p>
     <div class="stats"><div><strong>${docs}</strong><span>document${docs>1?'s':''} étudié${docs>1?'s':''}</span></div><div><strong>${quiz}</strong><span>quiz réussi${quiz>1?'s':''}</span></div></div>
-    <p class="semaine-note">Ta progression reste sur cet appareil.</p>`;
+    <p class="semaine-note">Ta progression reste sur cet appareil.</p>
+    <p class="semaine-btns"><a class="btn btn-clair" href="bilan.html">📋 Mon bilan pour le prof</a></p>`;
 })();
 
 // --- À découvrir : le thème à la une et la dernière lecture ajoutée ---

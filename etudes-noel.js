@@ -231,28 +231,74 @@ ETUDES["b1-3"] = {
           {q:"Find an alliteration (the same sound repeated).", r:"« packed high on his sleigh » / « the tall and the small » / « puzzling and puzzling… his puzzler »."},
           {q:"Why do you think the poet uses so many exclamation marks?", r:"To show the Grinch's surprise and emotions, and to make the poem lively when we read it aloud."} ]}
       ]},
-      { titre:"Grammar: probability", icone:"✏️", activites: [
-        { type:"grammaire", titre:"La leçon", ids:["g-proba","g-maybe"] },
-        { type:"trous", titre:"Might, may, must or maybe?", consigne:"Complète avec might, may, must ou maybe.", items:[
-          {p:"___ Christmas doesn't come from a store.", a:"peut-être (adverbe)", r:["maybe"], e:"Maybe, en un seul mot, en début de phrase."},
-          {p:"The Whos are singing: they ___ be very happy! (presque sûr)", a:"forte probabilité", r:["must"], e:"must = je suis presque sûr."},
-          {p:"The Grinch ___ give the presents back. (c'est possible)", a:"possible", r:["may","might"], e:"may / might = il est possible que."},
-          {p:"He ___ become friends with the Whos, but I'm not sure. (peu probable)", a:"faible probabilité", r:["might"], e:"might = c'est possible mais pas sûr."},
-          {p:"His heart has grown: he ___ feel much better now. (presque sûr)", a:"forte probabilité", r:["must"], e:"must = déduction logique."} ]}
-      ]},
       { titre:"Final task: write a poem", icone:"🖊️", activites: [
         { type:"questions", titre:"1. What's the message?", consigne:"« 'Maybe Christmas,' he thought, 'doesn't come from a store.' / 'Maybe Christmas ... perhaps ... means a little bit more!' »", items:[
           {q:"Explain the message behind this passage.", r:"The Grinch understands that Christmas is not about buying presents in stores. It's about being together, sharing and loving each other."},
           {q:"What are the values at the heart of Christmas?", r:"Family, friendship, generosity, kindness, sharing, solidarity and happiness."} ]},
         { type:"redaction", titre:"2. Tâche finale : a poem against consumerism", consigne:"You are participating in a school contest to write the best poem denouncing consumerism during the Christmas holidays.", sujet:"Write a poem of 3 or 4 stanzas denouncing overconsumption at Christmas. Use rhymes, repetitions, and the grammar of the unit.", mots:"80 à 120 mots",
-          amorces:["Every year at Christmas time,…","Shops have…","We buy, we buy, we buy…","Maybe Christmas…","It might be…","Happiness doesn't come from…","Kindness…"],
+          amorces:["Every year at Christmas time,…","Shops have…","We buy, we buy, we buy…","Maybe Christmas…","Happiness doesn't come from…","Kindness…"],
           criteres:[
             {label:"J'utilise des répétitions (anaphore) et des rimes", mots:["we buy","maybe","without","every","more","store"], min:2},
             {label:"J'utilise au moins 1 verbe au present perfect", mots:["has become","have bought","has lost","have forgotten","has turned","have spent","has changed"], min:1},
             {label:"J'utilise au moins 1 nom en -ness", mots:["happiness","kindness","greediness","sadness","loneliness","selfishness","madness","goodness"], min:1},
-            {label:"J'utilise might, may, must ou maybe", mots:["might","may","must","maybe"], min:1},
             {label:"J'utilise au moins 4 mots du vocabulaire de Noël et de la consommation", mots:["presents","gifts","shopping","shops","store","consumers","buy","spend","money","greedy","sales","family","love","share","christmas","tree","ribbons","wrapping"], min:4} ]}
       ]}
     ]
   }
 };
+
+// ===== Coups de pouce et activités orales (ajoutés au thème Christmas) =====
+(function(){
+  const E = ETUDES["b1-3"];
+  // Mots difficiles de l'article : soulignés dans le texte, explication au clic
+  E.boxingday.doc.glossaire = {
+    "hailing": "hailing from = qui vient de, originaire de",
+    "nomenclature": "le nom (ici : le nom « Boxing Day »)",
+    "affluent": "riche, aisé",
+    "surplus": "en trop, en surplus",
+    "fortunate": "less fortunate = les plus pauvres, les moins chanceux",
+    "lauded": "félicité, remercié (= praised)",
+    "toil": "le dur travail",
+    "concurrently": "en même temps, à la même époque",
+    "maritime": "de la mer, de la marine",
+    "destined": "destiné à",
+    "needy": "the needy = les pauvres, les gens dans le besoin",
+    "essence": "l'esprit, le sens profond",
+    "morphed": "s'est transformé (= changed)",
+    "spectacle": "un grand spectacle, un événement",
+    "retailers": "les commerçants, les magasins",
+    "entice": "attirer, appâter",
+    "commencing": "en commençant (= starting)",
+    "stirred": "a provoqué, a lancé (des débats)",
+    "overshadowing": "qui fait de l'ombre à, qui cache",
+    "benevolence": "la bonté, la générosité",
+    "noteworthy": "remarquable, important",
+    "ethos": "les valeurs, l'esprit",
+    "altruistic": "généreux, tourné vers les autres",
+    "eminence": "la célébrité, l'importance",
+    "makeover": "la transformation, le relooking",
+    "anchored": "ancré, enraciné",
+    "infused": "rempli de, imprégné de",
+    "fervor": "la passion, l'enthousiasme",
+    "burgeoning": "en plein essor, qui grandit vite"
+  };
+  // Version simplifiée de l'article (même contenu, mots plus simples)
+  E.boxingday.doc.simple = [
+    {h:"What is Boxing Day?"},
+    {h:"1. Where does Boxing Day come from?"},
+    {p:"Boxing Day started in England in the 19th century. It has nothing to do with the sport of boxing! Its name comes from the boxes that rich people filled with things they didn't need, and gave to poor people. Servants worked hard all year, so on 26th December they received special boxes with presents and food. At the same time, ships carried closed boxes of money for poor people."},
+    {h:"2. How has Boxing Day changed?"},
+    {p:"Over time, Boxing Day has become a big commercial event. Today it is one of the most important shopping days of the year. Shops offer big discounts, in stores and online, and sometimes the sales start on Christmas Eve."},
+    {p:"Many people are not happy about this change. They think that shopping has become more important than the history of the day. People used to think about being generous and helping others; now they think about spending money."},
+    {p:"So Boxing Day has changed a lot: it started as a day of generosity, and it has become a famous day of shopping. Today it mixes charity, family traditions, sport and a lot of shopping."}
+  ];
+  const oral = (doc, act) => E[doc].etapes.push({ titre:"Speak!", icone:"🎙️", activites:[act] });
+  oral('grinch', { type:"oral", titre:"Present the Grinch", consigne:"Enregistre-toi : présente le personnage du Grinch et dis pourquoi il déteste Noël (30 secondes à 1 minute).",
+    aide:["The Grinch is a green creature who…","He lives on Mount Crumpit…","He hates Christmas because…","I think he is…"] });
+  oral('boxingday', { type:"oral", titre:"Read aloud", consigne:"Écoute le modèle, puis lis ce passage à voix haute. Attention à la règle du lion : l'accent tonique ne tombe pas sur la fin des mots en -ion, -ic, -ical.",
+    modele:"The historical essence of Boxing Day has morphed with time into a commercial spectacle. Beyond traditional festivities, it has become a significant shopping day." });
+  oral('cartoon', { type:"oral", titre:"Describe the cartoon", consigne:"Enregistre-toi : décris le dessin et explique son message (1 minute environ).",
+    aide:["This is a cartoon by…","On the left, we can see…","On the right, the banner says…","The cartoonist criticizes…","I think the cartoonist wants to show that…"] });
+  oral('poeme', { type:"oral", titre:"Recite the poem", consigne:"Écoute le modèle, puis récite cette strophe en mettant le ton. Respecte bien le rythme et les rimes.", poeme:true,
+    modele:"And the Grinch, with his Grinch-feet ice-cold in the snow,\nStood puzzling and puzzling: 'How could it be so?'\n'It came without ribbons! It came without tags!'\n'It came without packages, boxes or bags!'" });
+})();

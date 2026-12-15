@@ -112,3 +112,25 @@
 .et-trace img{width:100%;border-radius:12px;display:block;margin:.6rem 0;box-shadow:0 6px 20px rgba(60,40,25,.15)}.et-trace-btn{text-align:center;margin-top:.8rem}
 .et-trace a.btn{color:#fffaf3;text-decoration:none}
 .et-poeme p{line-height:1.6;margin:0 0 1.1rem;font-style:italic}
+/* Propositions verrouillées tant que l'élève n'a pas écrit */
+.et-prop.verrou summary{opacity:.55;cursor:not-allowed}
+.et-prop.verrou summary::after{content:" 🔒"}
+.et-verrou-msg{font-size:.85rem;color:var(--texte-doux);margin:.3rem 0 0}
+.et-verrou-msg.secoue{animation:et-secoue .4s;color:#9a3b2b;font-weight:600}
+@keyframes et-secoue{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* Activité orale */
+.et-modele{background:rgba(255,255,255,.7);border-left:4px solid var(--accent,#a0715a);border-radius:10px;padding:.8rem 1rem;margin:.6rem 0;font-size:1.05rem;line-height:1.6}
+.et-oral{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.6rem 0}
+.et-rec.en-cours{background:#b3382b;border-color:#b3382b;animation:et-pulse 1.2s infinite}
+@keyframes et-pulse{50%{box-shadow:0 0 0 8px rgba(179,56,43,.15)}}
+.et-chrono{font-weight:700}
+.et-oral-res audio{width:100%;max-width:460px;margin:.4rem 0}
+.et-dit{color:#2f6b3a;font-weight:600}
+.et-pasdit{color:#b3382b;text-decoration:underline wavy;font-weight:600}
+.et-amorce{display:inline-block}
+/* Version simplifiée et mots difficiles */
+.et-bascule{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
+.et-bascule button{border:1px solid var(--bord);background:rgba(255,255,255,.6);border-radius:999px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+.et-bascule button.actif{background:var(--brun,#6b4a3a);color:#fff;border-color:transparent}
+.et-w.et-gloss,.et-gloss-ex{text-decoration:underline dotted 2px;text-decoration-color:var(--accent,#a0715a);text-underline-offset:3px}
+@media print{.et-oral,.et-oral-res,.et-bascule,.et-verrou-msg{display:none!important}}

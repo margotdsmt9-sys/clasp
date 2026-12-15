@@ -453,3 +453,26 @@ h1{font-weight:650}h2{font-weight:600}
 .wotd-ecoute[hidden]{display:none}
 .wotd-ecoute .btn{padding:.35rem .8rem;font-size:.85rem}
 .wotd-ecoute span{flex-basis:100%}.wotd-ecoute .btn{margin:0!important}
+/* Bilan élève */
+.bl-ident{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
+.bl-ident label{display:flex;flex-direction:column;font-weight:600;gap:.2rem}
+.bl-ident input{font:inherit;padding:.45rem .7rem;border-radius:10px;border:1px solid var(--bord);background:rgba(255,255,255,.8)}
+.bl-ident .bl-legende{flex-basis:100%}
+.bl-legende,.bl-meta{font-size:.88rem;color:var(--texte-doux)}
+.bl-table{overflow-x:auto}
+.bl-fiche table{width:100%;border-collapse:collapse;font-size:.92rem}
+.bl-fiche th,.bl-fiche td{text-align:left;padding:.5rem;border-bottom:1px solid var(--bord);vertical-align:top}
+.bl-doc,.bl-quiz{display:inline-block;padding:.1rem .45rem;margin:.1rem 0;border-radius:8px;background:rgba(0,0,0,.05);white-space:nowrap}
+.bl-doc.ok,.bl-quiz.ok{background:#dcefd9;color:#2f5e2a}
+.bl-vide{color:var(--texte-doux);font-style:italic}
+#bl-code,.bl-prof textarea{width:100%;font-family:monospace;font-size:.8rem;border-radius:10px;border:1px solid var(--bord);padding:.5rem;background:rgba(255,255,255,.8);box-sizing:border-box}
+@media print{.bl-envoi,.bl-prof,.bl-ident input{display:none!important}.bl-ident{display:none}}
+/* Révisions espacées du vocabulaire */
+.rev-carte{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 1.1rem;margin:.6rem 0 1rem;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(232,214,196,.7));border:1px solid var(--bord)}
+.rev-carte strong{display:block;font-size:1.1rem}
+.rev-carte span{font-size:.9rem;color:var(--texte-doux)}
+.rev{text-align:center}
+.rev-compte{font-size:.85rem;color:var(--texte-doux)}
+.rev-fr{font-size:1.6rem;font-weight:700;margin:.3rem 0}
+#rev-in{font:inherit;font-size:1.1rem;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--bord);min-width:220px}
+.rev-ok{color:#2f6b3a;font-size:1.1rem}.rev-ko{color:#b3382b;font-size:1.1rem}

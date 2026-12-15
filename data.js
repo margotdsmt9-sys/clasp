@@ -396,7 +396,7 @@ const COURS = {
     3: {
       titre: "🎄 Christmas: lost in consumerism?",
       difficulte: 1,
-      resume: { voc: "Noël, le Grinch, le Boxing Day et la surconsommation pendant les fêtes.", gram: "le present perfect (et le prétérit), les noms en -ness, la probabilité avec might, may et must, la règle du lion et écrire un poème engagé." },
+      resume: { voc: "Noël, le Grinch, le Boxing Day et la surconsommation pendant les fêtes.", gram: "le present perfect (et le prétérit), les noms en -ness, la règle du lion et écrire un poème engagé." },
       documents: [
         {titre:"The Grinch: the opening of the film", desc:"Vidéo · le début du film : qui est le Grinch, et pourquoi déteste-t-il Noël ?", etude:"grinch"},
         {titre:"What is Boxing Day?", desc:"Article de presse · les origines du 26 décembre et sa transformation en journée de soldes.", etude:"boxingday"},
@@ -441,11 +441,6 @@ const COURS = {
         {c:"Les noms en -ness", p:"lonely → ___", a:"nom en -ness", r:["loneliness"], e:"y → i : loneliness = la solitude (comme le Grinch)."},
         {c:"Les noms en -ness", p:"selfish → ___", a:"nom en -ness", r:["selfishness"], e:"selfishness = l'égoïsme."},
         {c:"Les noms en -ness", p:"The Grinch's ___ disappeared when his heart grew.", a:"mean → nom", r:["meanness"], e:"mean (méchant) → meanness (la méchanceté) : on garde les deux n !"},
-        {c:"Probabilité : might, may, must", p:"The Grinch is smiling. He ___ be happy now! (je suis presque sûr)", a:"forte probabilité", r:["must"], e:"must = je suis presque certain (≈ 90 %)."},
-        {c:"Probabilité : might, may, must", p:"Take an umbrella, it ___ snow tomorrow. (c'est possible)", a:"probabilité moyenne", r:["may","might"], e:"may / might = il est possible que (might est un peu moins sûr)."},
-        {c:"Probabilité : might, may, must", p:"Santa ___ come tonight, but I'm not sure at all.", a:"faible probabilité", r:["might"], e:"might = c'est possible mais peu probable."},
-        {c:"Probabilité : might, may, must", p:"___ Christmas means a little bit more! (peut-être, en un seul mot)", a:"adverbe", r:["maybe"], e:"maybe (en un mot) = peut-être. Ne pas confondre avec may be (verbe : pourrait être)."},
-        {c:"Probabilité : might, may, must", p:"Christmas ___ be a commercial holiday, but it is also about sharing. (pourrait être, en deux mots)", a:"modal + be", r:["may"], e:"may be (en deux mots) = peut être, pourrait être."}
       ],
       quiz: {
         "Present perfect": [
@@ -462,11 +457,6 @@ const COURS = {
           {q:"greedy → ?", c:["greedness","greediness","greedyness"], r:1, e:"y → i : greediness."},
           {q:"What does the suffix -ness do?", c:["It turns an adjective into a noun","It turns a noun into a verb","It makes a plural"], r:0, e:"adjectif + ness = nom : sad → sadness."},
           {q:"“Political ___” (le politiquement correct)", c:["correction","correctness","correctity"], r:1, e:"correct → correctness."}
-        ],
-        "Probabilité": [
-          {q:"He's smiling: he ___ be happy. (presque sûr)", c:["must","might","can't"], r:0, e:"must = forte probabilité."},
-          {q:"It ___ snow tomorrow, who knows?", c:["must","might","mustn't"], r:1, e:"might = possible mais pas sûr."},
-          {q:"“Maybe” means…", c:["peut-être","pourrait être","doit être"], r:0, e:"maybe (un mot) = peut-être ; may be (deux mots) = pourrait être."}
         ],
         "Doc 2 · Boxing Day": [
           {q:"Where does Boxing Day come from?", c:["Victorian England","the USA","Australia"], r:0, e:"« Boxing Day, hailing from Victorian England »."},

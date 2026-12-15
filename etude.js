@@ -25,7 +25,11 @@
   }
   function htmlDocBase(){
     const d = D.doc;
-    if(d.type==='texte') return `<div class="et-texte${d.poeme?' et-poeme':''}">${d.parties.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;
+    const parties = L => L.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p).replace(/\n/g,'<br>')}</p>`).join('');
+    if(d.type==='texte') return (d.simple?`<div class="et-bascule"><button class="actif" data-v="orig">📰 Texte original</button><button data-v="simple">🪜 Version simplifiée</button></div>`:'')+
+      `<div class="et-texte${d.poeme?' et-poeme':''}" data-v="orig">${parties(d.parties)}</div>`+
+      (d.simple?`<div class="et-texte et-simple" data-v="simple" hidden><p class="et-aide">🪜 Même texte, avec des mots plus simples. Quand tu l'as compris, reviens au texte original !</p>${parties(d.simple)}</div>`:'')+
+      (d.glossaire?`<p class="et-aide">📘 Les mots <span class="et-gloss-ex">soulignés en pointillés</span> sont difficiles : clique dessus pour voir leur explication.</p>`:'');
     if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
     if(d.type==='cartes') return `<p class="et-consigne">${echap(d.consigne||'')}</p><div class="et-cartes">${d.ordreAffiche.map((k,i)=>`<div class="et-carte"><span class="et-lettre">${String.fromCharCode(65+i)}</span><p>${motsCliquables(d.cartes[k])}</p></div>`).join('')}</div>`+
       (d.original?`<details class="et-original"><summary>🖼️ Voir le document original (après l'activité de remise en ordre !)</summary><img src="${d.original}" alt="${echap(d.alt||'')}" loading="lazy"></details>`:'');
@@ -50,8 +54,14 @@
   A.questions = (el,a) => {
     el.innerHTML += `<ol class="et-questions">${a.items.map((q,i)=>`<li><p class="et-q">${echap(q.q)}</p>
       <textarea rows="2" placeholder="Ta réponse en anglais…" data-k="${docId}-q-${a.id}-${i}"></textarea>
-      ${q.r?`<details><summary>💡 Voir une proposition de réponse</summary><p>${echap(q.r)}</p></details>`:''}</li>`).join('')}</ol>`;
+      ${q.r?`<details class="et-prop verrou"><summary>💡 Voir une proposition de réponse</summary><p>${echap(q.r)}</p></details><p class="et-verrou-msg">✍️ Écris d'abord ta réponse (au moins 3 mots) pour débloquer la proposition.</p>`:''}</li>`).join('')}</ol>`;
     memoriser(el);
+    el.querySelectorAll('.et-questions li').forEach(li=>{
+      const t=li.querySelector('textarea'), d=li.querySelector('details'); if(!d) return;
+      const maj=()=>{ const ok=(t.value.match(/[A-Za-z’']+/g)||[]).length>=3; d.classList.toggle('verrou',!ok); if(!ok) d.open=false; li.querySelector('.et-verrou-msg').hidden=ok; };
+      d.querySelector('summary').addEventListener('click',e=>{ if(d.classList.contains('verrou')){ e.preventDefault(); const m=li.querySelector('.et-verrou-msg'); m.classList.remove('secoue'); void m.offsetWidth; m.classList.add('secoue'); t.focus(); } });
+      t.addEventListener('input',maj); maj();
+    });
   };
   // Chercher dans le texte la traduction de mots français
   A.cherche = (el,a) => {
@@ -199,6 +209,52 @@
     el.querySelector('[data-act=copier]').onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(ta.value); };
     el.querySelector('[data-act=imprimer]').onclick=()=>window.print();
   };
+  // S'enregistrer à l'oral : modèle à écouter, enregistrement, réécoute, transcription automatique pour se corriger
+  A.oral = (el,a) => {
+    const modele = a.modele || '';
+    const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+    el.innerHTML += (modele?`<blockquote class="et-modele${a.poeme?' et-poeme':''}">${echap(modele).replace(/\n/g,'<br>')}</blockquote>
+      <p><button class="btn btn-clair" data-act="ecoute">🔊 Écouter le modèle</button> <button class="btn btn-clair" data-act="lent">🐢 Plus lentement</button></p>`:'')+
+      (a.aide?`<p class="et-aide">Pour t'aider : ${a.aide.map(x=>`<span class="et-amorce">${echap(x)}</span>`).join(' ')}</p>`:'')+
+      `<div class="et-oral"><button class="btn et-rec" data-act="rec">🎙️ M'enregistrer</button><span class="et-chrono"></span></div>
+      <div class="et-oral-res" hidden><audio controls></audio>
+        <p><a class="btn btn-clair" data-act="dl" download>⬇️ Télécharger mon enregistrement</a></p>
+        <div class="et-transcrit"></div></div>
+      <p class="et-aide">🔒 Ton enregistrement reste sur ton appareil. Tu peux le télécharger pour le rendre à ton professeur.${Reco?'':' (La transcription automatique marche sur Chrome et Edge.)'}</p>`;
+    const vit = (v) => modele && parler(modele.replace(/\n/g,' '), v);
+    if(modele){ el.querySelector('[data-act=ecoute]').onclick=()=>vit(0.9); el.querySelector('[data-act=lent]').onclick=()=>vit(0.65); }
+    const bt=el.querySelector('[data-act=rec]'), chrono=el.querySelector('.et-chrono'), res=el.querySelector('.et-oral-res'), tr=el.querySelector('.et-transcrit');
+    let rec=null, reco=null, morceaux=[], texte='', t0=0, minuteur=null;
+    const fin = () => { clearInterval(minuteur); bt.textContent='🎙️ Recommencer'; bt.classList.remove('en-cours'); chrono.textContent=''; };
+    function corriger(){
+      if(!Reco){ tr.innerHTML=''; return; }
+      if(!texte.trim()){ tr.innerHTML='<p class="et-aide">Je n\'ai pas pu reconnaître tes paroles. Parle un peu plus fort, près du micro.</p>'; return; }
+      let h=`<p><strong>Ce que la machine a compris :</strong> « ${echap(texte.trim())} »</p>`;
+      if(modele){
+        const dit=new Set(norm(texte).replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean));
+        const mots=modele.split(/(\s+)/); let ok=0,n=0;
+        const rendu=mots.map(m=>{ const k=nmot(m); if(!k) return echap(m); n++; const b=dit.has(k)||dit.has(k.replace(/'/g,'')); if(b) ok++; return `<span class="${b?'et-dit':'et-pasdit'}">${echap(m)}</span>`; }).join('');
+        const pct=Math.round(ok/Math.max(1,n)*100);
+        h+=`<p><strong>${pct} %</strong> des mots du modèle ont été reconnus. Les mots en <span class="et-pasdit">rouge</span> n'ont pas été compris : réécoute le modèle et entraîne-toi sur eux.</p><blockquote class="et-modele">${rendu.replace(/\n/g,'<br>')}</blockquote>`;
+        if(pct>=80) fete();
+      }
+      h+='<p class="et-aide">La machine se trompe parfois : c\'est un outil pour t\'entraîner, ton professeur reste le seul juge 😉</p>';
+      tr.innerHTML=h;
+    }
+    bt.onclick = async () => {
+      if(rec && rec.state==='recording'){ rec.stop(); if(reco) try{reco.stop();}catch(e){} return; }
+      let flux; try{ flux=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ chrono.textContent='⚠️ Autorise le micro dans ton navigateur pour t\'enregistrer.'; return; }
+      morceaux=[]; texte=''; rec=new MediaRecorder(flux);
+      rec.ondataavailable=e=>morceaux.push(e.data);
+      rec.onstop=()=>{ flux.getTracks().forEach(t=>t.stop()); const blob=new Blob(morceaux,{type:rec.mimeType||'audio/webm'}), url=URL.createObjectURL(blob);
+        res.hidden=false; res.querySelector('audio').src=url; const dl=res.querySelector('[data-act=dl]'); dl.href=url; dl.download=`oral-${docId}-${a.id}.${(rec.mimeType||'').includes('mp4')?'m4a':'webm'}`;
+        fin(); setTimeout(corriger, 600); };
+      if(Reco){ reco=new Reco(); reco.lang='en-GB'; reco.continuous=true; reco.interimResults=false;
+        reco.onresult=e=>{ texte=''; for(const r of e.results) texte+=r[0].transcript+' '; }; reco.onerror=()=>{}; try{ reco.start(); }catch(e){} }
+      rec.start(); t0=Date.now(); bt.textContent='⏹️ Arrêter'; bt.classList.add('en-cours'); tr.innerHTML='';
+      minuteur=setInterval(()=>{ const s=Math.round((Date.now()-t0)/1000); chrono.textContent=`🔴 ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; if(s>=180) bt.click(); },500);
+    };
+  };
   // Les réponses aux questions ouvertes sont gardées dans le navigateur
   function memoriser(el){ el.querySelectorAll('textarea[data-k]').forEach(t=>{ t.value=localStorage.getItem('clasp-'+t.dataset.k)||''; t.oninput=()=>localStorage.setItem('clasp-'+t.dataset.k,t.value); }); }
   // ===== Assemblage de la page =====
@@ -219,7 +275,9 @@
         :`<a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><span class="etape-label">Dernier document terminé</span><strong>Teste-toi avec le quiz du thème</strong></span><span class="etape-go">Faire le quiz →</span></a>`}
         <p><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p></div>`; })();
   z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
-  z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });
+  z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });  z.querySelectorAll('.et-bascule button').forEach(b=>b.onclick=()=>{ z.querySelectorAll('.et-bascule button').forEach(x=>x.classList.toggle('actif',x===b)); z.querySelectorAll('.et-doc .et-texte').forEach(t=>t.hidden=t.dataset.v!==b.dataset.v); });
+  const G = D.doc.glossaire; if(G){ const cles=Object.keys(G).map(k=>k.toLowerCase());
+    z.querySelectorAll('.et-doc .et-texte[data-v=orig] .et-w').forEach(w=>{ const m=nmot(w.textContent); if(cles.some(k=>k===m||m.startsWith(k)&&m.length-k.length<=3)) w.classList.add('et-gloss'); }); }
 })();
 
 // ===== Clic sur un mot du document : traduction (si connue), ajout au carnet, fiche de grammaire =====
@@ -234,7 +292,8 @@
   const base = s => s.toLowerCase().replace(/[’]/g,"'").replace(/\(.*?\)/g,'').replace(/^(to|a|an|the)\s+/,'').trim();
   // Traduction tirée du vocabulaire du thème, quand le mot y figure
   function traduction(mot){
-    const m = base(mot);
+    const m = base(mot), G = DD && DD.doc && DD.doc.glossaire;
+    if(G){ for(const [k,v] of Object.entries(G)){ const kk=k.toLowerCase(); if(m===kk || (m.startsWith(kk) && m.length-kk.length<=3)) return v; } }
     for(const g of Object.values(T.vocab||{})) for(const [en,fr] of g){ if(en.split('/').map(base).some(x=>x===m || x===m.replace(/s$/,''))) return fr; }
     return '';
   }
