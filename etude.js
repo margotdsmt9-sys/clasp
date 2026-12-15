@@ -331,8 +331,25 @@
     const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 3500);
     try{ const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|fr&q='+encodeURIComponent(texte), {signal:ctrl.signal});
       const j = await r.json(); const tr = (j && j.responseData && j.responseData.translatedText) || '';
-      if(!tr || /MYMEMORY|QUERY LENGTH|INVALID/i.test(tr) || tr.toLowerCase()===texte.toLowerCase()) return '';
+      if(!tr || /MYMEMORY|QUERY LENGTH|INVALID/i.test(tr)) return '';
       return tr; }catch(e){ return ''; } finally{ clearTimeout(t); }
+  }
+  // Plusieurs sens (« commencer ; le début ») : on met en premier celui qui va avec le mot d'avant
+  function selonContexte(fr, span){
+    const parts = String(fr).split(/\s*;\s*/).filter(Boolean); if(parts.length<2) return {fr, autres:''};
+    let prev = span.previousElementSibling; while(prev && !prev.classList.contains('et-w')) prev = prev.previousElementSibling;
+    // le mot d'avant doit être dans la même phrase (pas de point entre les deux)
+    const avant = prev ? prev.textContent.toLowerCase() : '';
+    const nom = /^(the|a|an|this|that|these|those|my|your|his|her|its|our|their|some|any|no|every|each|of|first|last|new|big|small|whole)$/.test(avant) || /(y|ful|ous|al|ic|ive|able|ible|less|est|er)$/.test(avant) && avant.length>3 && !/^(they|every|never|ever|after|over|under|whether|rather|either)$/.test(avant);
+    const verbe = /^(to|can|could|will|would|shall|should|must|may|might|i|you|we|they|he|she|it|did|didn't|don't|doesn't|do|does|let's|not|never|always|often)$/.test(avant);
+    const estNom = x => /^(le|la|les|l'|un|une|des|du)\b|^l'/i.test(x);
+    const estVerbe = x => /^(se |s')|^[a-zàâéèêîôûç']+(er|ir|re|oir)\b/i.test(x) && !estNom(x);
+    let i = -1;
+    if(nom) i = parts.findIndex(estNom);
+    else if(verbe) i = parts.findIndex(estVerbe);
+    if(i<=0) i = 0;
+    const choix = parts[i], autres = parts.filter((_,k)=>k!==i).join(' ; ');
+    return {fr: choix, autres};
   }
   // Phrase qui contient le mot cliqué
   function phraseDe(span){
@@ -352,7 +369,7 @@
     const gram = (typeof GRAMMAIRE_VOLANTE!=='undefined') ? GRAMMAIRE_VOLANTE.boutons(mot, phrase, NIV) : '';
     const dansCarnet = typeof CARNET!=='undefined' && CARNET.a(mot);
     bulle = document.createElement('div'); bulle.className = 'gv-bulle';
-    bulle.innerHTML = `<span class="gv-mot">${echapG(mot)}</span>${fr?`<span class="gv-fr">${echapG(fr)}</span>`:'<span class="gv-fr gv-attente">Traduction…</span>'}
+    bulle.innerHTML = `<span class="gv-mot">${echapG(mot)}</span>${fr?(()=>{ const c=selonContexte(fr,s); return `<span class="gv-fr">${echapG(c.fr)}</span>${c.autres?`<span class="gv-autres">Autre sens : ${echapG(c.autres)}</span>`:''}`; })():'<span class="gv-fr gv-attente">Traduction…</span>'}
       <div class="gv-actions"><button type="button" class="gv-act" data-x="ecoute">🔊</button>${typeof CARNET!=='undefined'?(dansCarnet?'<span class="gv-ok">✓ Déjà dans ton carnet</span>':'<button type="button" class="gv-act" data-x="carnet">＋ Carnet</button>'):''}</div>
       ${gram?`<div>${gram}</div>`:'<span class="gv-sans">Pas de fiche de grammaire pour ce mot.</span>'}`;
     document.body.appendChild(bulle);
