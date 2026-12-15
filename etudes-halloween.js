@@ -234,7 +234,6 @@ ETUDES["a1-1"] = {
       {p:"Halloween costumes from the first half of the 20th century were terrifying. People often opted for more morbid, serious costumes than the pop culture-inspired ones of today."} ],
       figures:[
         {src:"documents/halloween/costumes-today.jpg", alt:"Des enfants déguisés aujourd'hui devant une maison décorée : astronaute, citrouille, sorcière, squelette…", legende:"Photo 1 : Halloween costumes today"},
-        {src:"documents/halloween/costumes-collage.jpg", alt:"Quatre photos de costumes : deux anciennes en noir et blanc (des masques effrayants, des fantômes dans une voiture) et deux récentes en couleur (des enfants déguisés qui ramassent des bonbons, des adultes déguisés en prisonniers et en lapin)", legende:"Photos 3 à 6 : more Halloween costumes, then and now"},
         {src:"documents/halloween/costume-1905.jpg", alt:"Photo en noir et blanc de 1905 : une personne déguisée en fantôme dans une école de campagne", legende:"Photo 2 : a person wearing a ghost costume in a rural schoolhouse, 1905"} ],
       source:{ texte:"Cerini, CNN (20/10/2020), « Halloween costumes : then and now »" },
       glossaire: { "terrifying":"terrifiant", "opted":"opted for = ont choisi", "morbid":"morbide, qui fait penser à la mort", "serious":"sérieux", "inspired":"inspiré de", "century":"le siècle" } },
