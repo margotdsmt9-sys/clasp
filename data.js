@@ -30,15 +30,30 @@ const COURS = {
     1: {
       titre: "🎃 This is Halloween",
       difficulte: 1,
-      resume: { voc: "Les créatures, le corps et la météo pour décrire un monstre et une maison hantée.", gram: "can / can't, there is / there are, les prépositions de lieu, le comparatif et un premier prétérit." },
-      documents: [],
+      resume: { voc: "Les créatures, le corps et la météo pour décrire un monstre et une maison hantée.", gram: "can / be able to, there is / there are, les prépositions de lieu, le prétérit, le comparatif, his / her / its et le H soufflé." },
+      introDocs: "Suis les documents dans l'ordre : chaque séance prépare la tâche finale, le concours de monstres de ton collège !",
+      documents: [
+        {titre:"Halloween creatures", desc:"Six images pour découvrir les créatures d'Halloween et dire ce qu'elles savent faire (can / be able to).", etude:"creatures"},
+        {titre:"A world of fear", desc:"Un dialogue à écouter : la météo, les prépositions de lieu, et ta petite histoire qui fait peur.", etude:"fear"},
+        {titre:"The Origins and Symbols of Halloween", desc:"Un texte sur Samhain, les navets et le « souling » : le prétérit.", etude:"origins"},
+        {titre:"Halloween costumes: then and now", desc:"Deux photos (1905 et aujourd'hui) pour apprendre à comparer, et le H soufflé.", etude:"today"},
+        {titre:"Monster body parts", desc:"Les parties du corps, his / her / its… et la tâche finale : crée ton monstre !", etude:"monsters"}
+      ],
       vocab: {
         "👻 Créatures": [["a witch","une sorcière"],["a ghost","un fantôme"],["a vampire","un vampire"],["a zombie","un zombie"],["a werewolf","un loup-garou"],["a mummy","une momie"],["a skeleton","un squelette"],["a monster","un monstre"],["a bat","une chauve-souris"],["a spider","une araignée"],["a black cat","un chat noir"],["a pumpkin","une citrouille"]],
         "🧟 Le corps": [["the head","la tête"],["the eyes","les yeux"],["the nose","le nez"],["the mouth","la bouche"],["the teeth (a tooth)","les dents (une dent)"],["the ears","les oreilles"],["the hair","les cheveux"],["an arm","un bras"],["a hand","une main"],["a leg","une jambe"],["the feet (a foot)","les pieds (un pied)"],["claws","des griffes"],["a tail","une queue"],["wings","des ailes"]],
         "📏 Décrire un monstre": [["tall","grand"],["short","petit"],["fat","gros"],["thin","mince"],["huge","énorme"],["tiny","minuscule"],["ugly","laid"],["hairy","poilu"],["pointy","pointu"],["sharp","tranchant, acéré"],["slimy","visqueux, gluant"],["scary","qui fait peur"],["funny","drôle"]],
         "🏚️ Lieux & peur": [["a haunted house","une maison hantée"],["a graveyard","un cimetière"],["a castle","un château"],["a dark forest","une forêt sombre"],["spooky","qui donne la chair de poule"],["frightening","effrayant"],["to be scared","avoir peur"],["to scream","crier, hurler"],["a costume","un déguisement"],["sweets / candy","des bonbons"],["Trick or treat!","Des bonbons ou un sort !"],["a jack-o'-lantern","une citrouille-lanterne"]],
         "🌧️ La météo": [["What's the weather like?","Quel temps fait-il ?"],["It's raining.","Il pleut."],["It's windy.","Il y a du vent."],["It's foggy.","Il y a du brouillard."],["It's stormy.","Il y a de l'orage."],["thunder","le tonnerre"],["lightning","les éclairs"],["It's cold.","Il fait froid."],["It's dark.","Il fait nuit, il fait sombre."],["a full moon","une pleine lune"]],
-        "🔥 Les origines": [["the Celts","les Celtes"],["Samhain","Samhain, la fête celte de fin d'été"],["the harvest","la récolte"],["a bonfire","un feu de joie"],["the spirits","les esprits"],["the dead","les morts"],["a mask","un masque"],["to celebrate","fêter, célébrer"],["to carve a pumpkin","creuser une citrouille"]]
+        "🔥 Les origines": [["the Celts","les Celtes"],["Samhain","Samhain, la fête celte de fin d'été"],["the harvest","la récolte"],["a bonfire","un feu de joie"],["the spirits","les esprits"],["the dead","les morts"],["a mask","un masque"],["to celebrate","fêter, célébrer"],["to carve a pumpkin","creuser une citrouille"]],
+        "📐 Taille & force": [["tiny","minuscule"],["small","petit"],["average","moyen"],["large / big","gros, grand"],["tall","grand"],["long","long"],["wide","large"],["narrow","étroit"],["strong","fort"],["weak","faible"],["fat","gros"],["thin / skinny","mince, maigre"],["bony","squelettique, maigre"],["muscular","musclé"],["fast","rapide"],["slow","lent"]],
+        "✋ Texture & aspect": [["furry","couvert de fourrure"],["hairy","poilu"],["smooth","lisse"],["rough","rugueux"],["spiky","épineux, hérissé"],["slimy","gluant"],["soft","doux"],["pointy","pointu"],["curly","bouclé"],["scary","effrayant"],["mad / crazy","fou"],["evil","maléfique"],["old","vieux"],["young","jeune"],["dark","sombre"],["bright","lumineux, clair"],["pale","pâle"],["sharp","aiguisé, pointu"]],
+        "👔 Métiers & vêtements": [["a mayor","un maire"],["a politician","un politicien"],["a scientist","un scientifique"],["a singer","un chanteur"],["a king / a queen","un roi / une reine"],["a cleaner","un agent d'entretien"],["a doctor","un médecin"],["a writer","un écrivain"],["a businessman","un homme d'affaires"],["a hat","un chapeau"],["a dress","une robe"],["a bow","un nœud"],["a ribbon","un ruban"],["a tie","une cravate"],["a shirt","une chemise, un t-shirt"],["pants / trousers","un pantalon"],["a skirt","une jupe"],["a costume","un costume, un déguisement"]],
+        "👻 Doc 1 · Creatures": [["a witch","une sorcière"],["a broom","un balai"],["a ghost","un fantôme"],["a pumpkin","une citrouille"],["a haunted house","une maison hantée"],["a vampire","un vampire"],["a cape","une cape"],["fangs","des crocs"],["a zombie","un zombie"],["brains","des cerveaux"],["to fly","voler"],["to cast a spell","jeter un sort"],["can / can't","pouvoir / ne pas pouvoir"],["to be able to","être capable de"]],
+        "🌧️ Doc 2 · A world of fear": [["stormy","orageux"],["rainy","pluvieux"],["cloudy","nuageux"],["windy","venteux"],["foggy","brumeux (brouillard)"],["eerie","inquiétant, sinistre"],["cold","froid"],["damp","humide"],["dark","sombre"],["misty","brumeux (légère brume)"],["behind","derrière"],["above","au-dessus de"],["in front of","devant"],["next to","à côté de"],["under","sous"],["on","sur"],["a haunted manor","un manoir hanté"],["a mummy","une momie"]],
+        "🔥 Doc 3 · The origins": [["to originate from","venir de"],["ancient","très ancien"],["the Celts","les Celtes"],["Samhain","Samhain (fête celte)"],["the living","les vivants"],["the dead","les morts"],["a bonfire","un feu de joie"],["a spirit","un esprit"],["to carve","sculpter, creuser"],["a turnip","un navet"],["to scare away","faire fuir"],["instead","à la place"],["the harvest","la récolte"],["a custom","une coutume"],["to pray","prier"],["door to door","de porte en porte"]],
+        "🎭 Doc 4 · Then and now": [["then","autrefois, à l'époque"],["now / today","maintenant, aujourd'hui"],["the 20th century","le XXe siècle"],["terrifying","terrifiant"],["morbid","morbide"],["serious","sérieux"],["colourful","coloré"],["pop culture","la culture populaire"],["black and white","en noir et blanc"],["an astronaut","un astronaute"],["more… than","plus… que"],["less… than","moins… que"]],
+        "🦴 Doc 5 · Body parts": [["the skull","le crâne"],["the elbow","le coude"],["the fingers","les doigts"],["the knee","le genou"],["the shoulder","l'épaule"],["the muzzle","le museau"],["the eyebrows","les sourcils"],["the fur","la fourrure"],["the chest / the torso","la poitrine, le torse"],["the stomach / the belly","le ventre"],["the nails","les ongles"],["the claws","les griffes"],["a paw","une patte"],["a tail","une queue"]]
       },
       exercices: [
         {c:"Can / can't", p:"A vampire ___ fly.", a:"pouvoir", r:["can"], e:"Capacité → can + base verbale, à toutes les personnes."},
@@ -49,7 +64,22 @@ const COURS = {
         {c:"Comparatif & adjectifs", p:"The witch's nose is ___ than the vampire's nose.", a:"long", r:["longer"], e:"Adjectif court → adjectif + -er + than."},
         {c:"Comparatif & adjectifs", p:"It's a ___ monster.", a:"big / green (dans le bon ordre)", r:["big green"], e:"La taille se place avant la couleur : a big green monster."},
         {c:"Prétérit", p:"A long time ago, the Celts ___ Samhain.", a:"celebrate", r:["celebrated"], e:"Verbe régulier au prétérit → -ed (celebrate → celebrated)."},
-        {c:"Prétérit", p:"Last Halloween, we ___ pumpkins.", a:"carve", r:["carved"], e:"Prétérit régulier : carve → carved."}
+        {c:"Prétérit", p:"Last Halloween, we ___ pumpkins.", a:"carve", r:["carved"], e:"Prétérit régulier : carve → carved."},
+        {c:"Prétérit", p:"The Celts ___ more than 2,000 years ago.", a:"live", r:["lived"], e:"live → lived (on ajoute seulement -d)."},
+        {c:"Prétérit", p:"Last year, I ___ to a Halloween party.", a:"go", r:["went"], e:"go est irrégulier : went."},
+        {c:"Prétérit", p:"We ___ a lot of candy.", a:"eat", r:["ate"], e:"eat est irrégulier : ate."},
+        {c:"Prétérit", p:"My mum ___ a witch costume for me.", a:"make", r:["made"], e:"make est irrégulier : made."},
+        {c:"Prétérit", p:"I ___ go trick-or-treating last year.", a:"ne pas (négation)", r:["didn't","did not"], e:"Négation au prétérit : didn't + base verbale."},
+        {c:"Comparatif & adjectifs", p:"A ghost is ___ than a black cat.", a:"pale", r:["paler"], e:"Adjectif en -e → + r : paler."},
+        {c:"Comparatif & adjectifs", p:"A zombie is ___ than a vampire.", a:"slow", r:["slower"], e:"Adjectif court → -er."},
+        {c:"Comparatif & adjectifs", p:"A werewolf is ___ than a mummy.", a:"hairy", r:["hairier"], e:"-y → -ier."},
+        {c:"Comparatif & adjectifs", p:"A witch is ___ than a skeleton.", a:"famous", r:["more famous"], e:"Adjectif long → more + adjectif."},
+        {c:"There is / prépositions", p:"What's the weather ___ today?", a:"question sur la météo", r:["like"], e:"What's the weather like? = Quel temps fait-il ?"},
+        {c:"There is / prépositions", p:"The bat is ___ the castle. (au-dessus)", a:"au-dessus de", r:["above"], e:"au-dessus de = above."},
+        {c:"There is / prépositions", p:"The black cat is ___ the door. (devant)", a:"devant", r:["in front of"], e:"devant = in front of."},
+        {c:"His, her, its…", p:"The witch has got a broom. ___ broom can fly.", a:"son (à elle)", r:["Her"], e:"Possesseur féminin → her."},
+        {c:"His, her, its…", p:"The werewolf is angry. ___ eyes are red.", a:"ses (à lui)", r:["His"], e:"Possesseur masculin → his."},
+        {c:"His, her, its…", p:"The spider is big. ___ legs are hairy.", a:"ses (à l'animal)", r:["Its"], e:"Animal → its (sans apostrophe)."}
       ],
       quiz: {
         "Can / can't": [
@@ -78,6 +108,18 @@ const COURS = {
           {q:"« It's foggy » veut dire…", c:["Il pleut.","Il y a du brouillard.","Il fait chaud."], r:1, e:"fog = le brouillard."},
           {q:"Comment dit-on « une chauve-souris » ?", c:["a bird","a bat","a rat"], r:1, e:"chauve-souris = bat."},
           {q:"« Trick or treat! » veut dire…", c:["Joyeux Halloween !","Des bonbons ou un sort !","Attention, un monstre !"], r:1, e:"Ce que disent les enfants en sonnant aux portes."}
+        ],
+        "Doc 3 · The origins": [
+          {q:"Where does Halloween come from?", c:["the USA","a Celtic festival, Samhain","Spain"], r:1, e:"Halloween originated from Samhain."},
+          {q:"What did the Irish carve first?", c:["pumpkins","turnips","apples"], r:1, e:"Turnips! Pumpkins came later, in America."},
+          {q:"What does orange represent?", c:["the harvest","fire","the end of summer"], r:0, e:"Orange = the harvest ; black = the end of summer."},
+          {q:"“Souling” is the ancestor of…", c:["trick-or-treating","the jack-o'-lantern","costumes"], r:0, e:"Children went from door to door for small cakes."}
+        ],
+        "His, her, its… & le H": [
+          {q:"The witch and ___ cat.", c:["his","her","its"], r:1, e:"La sorcière (elle) → her."},
+          {q:"The bat and ___ wings.", c:["it's","its","his"], r:1, e:"Animal → its, sans apostrophe."},
+          {q:"The zombies and ___ clothes.", c:["their","there","they"], r:0, e:"they → their."},
+          {q:"Dans quel mot le H ne se prononce PAS ?", c:["Halloween","haunted","hour"], r:2, e:"hour, honest : H muet. Halloween, haunted : H soufflé !"}
         ]
       }
     },

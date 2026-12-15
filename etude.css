@@ -134,3 +134,11 @@
 .et-bascule button.actif{background:var(--brun,#6b4a3a);color:#fff;border-color:transparent}
 .et-w.et-gloss,.et-gloss-ex{text-decoration:underline dotted 2px;text-decoration-color:var(--accent,#a0715a);text-underline-offset:3px}
 @media print{.et-oral,.et-oral-res,.et-bascule,.et-verrou-msg{display:none!important}}
+/* Galerie d'images et document audio */
+.et-galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:.6rem 0}
+.et-galerie figure{margin:0;background:#fff;border-radius:12px;padding:.5rem;text-align:center;border:1px solid var(--bord)}
+.et-galerie img{width:100%;height:150px;object-fit:contain;cursor:zoom-in}
+.et-galerie figcaption{font-weight:700;margin-top:.3rem}
+.et-audio{background:rgba(255,255,255,.7);border-radius:14px;padding:1rem;border:1px solid var(--bord);margin:.6rem 0}
+.et-audio-titre{font-weight:700;margin:0 0 .5rem}
+.et-audio audio{width:100%}
