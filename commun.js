@@ -113,3 +113,25 @@ function confettis(){
   }
   document.querySelectorAll('link[rel="icon"]').forEach(l=>l.href='logo.svg');
 })();
+// ===== Identité visuelle des thèmes : couleur + bandeau illustré =====
+const STYLES_THEMES = {
+  'a1-1': { couleur:'#c0601f', clair:'#fbe8d6', fonce:'#6e3410', banniere:'themes/halloween.svg', accroche:'Trick or treat? · 31 October' },
+  'a1-2': { couleur:'#a63a2c', clair:'#f6e1dd', fonce:'#5e1c14', banniere:'themes/australia.svg', accroche:"G'day, mate! · Down Under" },
+  'a1-3': { couleur:'#3f6b4f', clair:'#e2ede4', fonce:'#21402e', banniere:'themes/canada.svg', accroche:'First Nations, Métis & Inuit' },
+  'b1-1': { couleur:'#3f6f8c', clair:'#e1edf3', fonce:'#1f3c4f', banniere:'themes/expeditions.svg', accroche:'Shackleton & the Endurance · 1914' },
+  'b1-2': { couleur:'#6b3f6e', clair:'#efe3ef', fonce:'#3e2442', banniere:'themes/salem.svg', accroche:'Salem, Massachusetts · 1692' }
+};
+(function(){
+  if(!RUBRIQUES.some(r=>r[0]===PAGE)) return;
+  const st = STYLES_THEMES[NIV+'-'+TH]; if(!st) return;
+  const r=document.documentElement.style;
+  r.setProperty('--theme',st.couleur); r.setProperty('--theme-clair',st.clair); r.setProperty('--theme-fonce',st.fonce);
+  document.body.classList.add('a-theme');
+  const h1=document.querySelector('.titre-theme');
+  if(h1 && st.banniere){
+    const b=document.createElement('section'); b.className='banniere-theme';
+    b.style.backgroundImage=`url("${st.banniere}")`;
+    b.innerHTML=`<div class="banniere-txt"><span class="banniere-niv">${NIVEAUX[NIV].nom} · ${NIVEAUX[NIV].titre}</span><h1>${COURS[NIV][TH].titre.replace(/^\p{Extended_Pictographic}️?\s*/u,'')}</h1><p>${st.accroche||''}</p></div>`;
+    h1.replaceWith(b);
+  }
+})();

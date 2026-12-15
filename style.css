@@ -330,3 +330,35 @@ body.page-doc .rubriques{display:none}
 .wotd-ex{font-style:italic;margin:.3rem 0 0}
 .wotd-haut{margin-top:0;margin-bottom:1.2rem;padding:2rem 1.5rem}
 .wotd-haut .wotd-en{font-size:3.2rem}
+/* ===== Nouvelles polices : Fraunces (titres) + Nunito (texte) ===== */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin-wght-italic.woff2) format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+body,button,input,select,textarea{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo-nom,.wotd-en,.niv-code,.col-titre,.etape-txt strong,.cote-titre{font-family:"Fraunces",Georgia,serif!important;letter-spacing:0}
+h1{font-weight:650}h2{font-weight:600}
+.logo-nom{font-weight:700!important;letter-spacing:.5px!important}
+/* ===== Couleur du thème ===== */
+.a-theme .etape{border-left-color:var(--theme)}
+.a-theme .etape-num{background:linear-gradient(135deg,var(--theme),var(--theme-fonce));box-shadow:0 4px 12px color-mix(in srgb,var(--theme) 40%,transparent)}
+.a-theme .etape-label{color:var(--theme)}
+.a-theme .etape-txt strong{color:var(--theme-fonce)}
+.a-theme .etape-go{background:var(--theme)}
+.a-theme .etape:hover{background:color-mix(in srgb,var(--theme-clair) 55%,white)}
+.a-theme .etape-fleche{color:var(--theme)}
+.a-theme .etape-fleche span{background:linear-gradient(var(--theme-clair),var(--theme))}
+.a-theme .niveaux.themes a.actif,.a-theme .rubriques a.actif{background:var(--theme);color:#fff}
+.a-theme .ariane a{color:var(--theme)}
+.a-theme .cote{border-top:4px solid var(--theme)}
+.a-theme .cote-titre{color:var(--theme-fonce)}
+.a-theme .btn{background:linear-gradient(135deg,var(--theme),var(--theme-fonce))}
+.a-theme h1{color:var(--theme-fonce)}
+/* ===== Bandeau illustré du thème ===== */
+.banniere-theme{position:relative;min-height:230px;border-radius:24px;overflow:hidden;margin:.2rem 0 1rem;background-size:cover;background-position:center;display:flex;align-items:flex-end;box-shadow:0 14px 40px color-mix(in srgb,var(--theme-fonce) 35%,transparent)}
+.banniere-theme::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,10,22,.55),rgba(20,10,22,.05) 65%)}
+.banniere-txt{position:relative;z-index:1;padding:1.6rem 2rem;color:#fbf3e8}
+.banniere-txt h1{margin:.2rem 0 .1rem;font-size:2.6rem;color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.banniere-txt p{margin:0;color:#f1e2cf;font-style:italic;font-family:"Fraunces",Georgia,serif}
+.banniere-niv{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.2rem .7rem;border-radius:999px;backdrop-filter:blur(6px)}
+@media(max-width:600px){.banniere-theme{min-height:170px;border-radius:18px}.banniere-txt{padding:1rem 1.2rem}.banniere-txt h1{font-size:1.8rem}}
