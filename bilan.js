@@ -61,7 +61,7 @@
       <p>Copie ce code et colle-le dans un message Pronote ou ENT à ton professeur :</p>
       <textarea id="bl-code" rows="3" readonly></textarea>
       <p class="bl-actions"><button class="btn" id="bl-copier">📋 Copier le code</button> <button class="btn btn-clair" onclick="print()">🖨️ Imprimer mon bilan</button> <span id="bl-ok"></span></p></div>
-    <details class="regle bl-prof"><summary>👩‍🏫 Je suis professeur : lire le code d'un élève</summary>
+    <details class="regle bl-prof"><summary>🎓 Je suis professeur : lire le code d'un élève</summary>
       <textarea id="bl-lire" rows="3" placeholder="Colle ici le code reçu…"></textarea><p><button class="btn" id="bl-voir">Voir le bilan</button></p></details>`;
   const nom=document.getElementById('bl-nom'), cl=document.getElementById('bl-classe');
   nom.value=lireLS('clasp-eleve-nom')||''; cl.value=lireLS('clasp-eleve-classe')||'';
