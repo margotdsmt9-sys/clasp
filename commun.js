@@ -35,6 +35,7 @@ const STYLES_THEMES = {
   'a1-2': { couleur:'#a63a2c', clair:'#f6e1dd', fonce:'#5e1c14', banniere:'themes/australia.svg', accroche:"G'day, mate! · Down Under" },
   'a1-3': { couleur:'#3f6b4f', clair:'#e2ede4', fonce:'#21402e', banniere:'themes/canada.svg', accroche:'First Nations, Métis & Inuit' },
   'b1-1': { couleur:'#3f6f8c', clair:'#e1edf3', fonce:'#1f3c4f', banniere:'themes/expeditions.svg', accroche:'Shackleton & the Endurance · 1914' },
+  'b1-3': { couleur:'#9e2a4f', clair:'#f6e0e7', fonce:'#5a1129', banniere:'themes/christmas.svg', accroche:'Merry Christmas… and happy shopping?' },
   'b1-2': { couleur:'#6b3f6e', clair:'#efe3ef', fonce:'#3e2442', banniere:'themes/salem.svg', accroche:'Salem, Massachusetts · 1692' }
 };
 const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;

@@ -392,6 +392,95 @@ const COURS = {
           {q:"Many innocent people ___ in prison.", c:["died","dead","dyed"], r:0, e:"die → died (mourir)."}
         ]
       }
+    },
+    3: {
+      titre: "🎄 Christmas: lost in consumerism?",
+      difficulte: 1,
+      resume: { voc: "Noël, le Grinch, le Boxing Day et la surconsommation pendant les fêtes.", gram: "le present perfect (et le prétérit), les noms en -ness, la probabilité avec might, may et must, la règle du lion et écrire un poème engagé." },
+      documents: [
+        {titre:"The Grinch: the opening of the film", desc:"Vidéo · le début du film : qui est le Grinch, et pourquoi déteste-t-il Noël ?", etude:"grinch"},
+        {titre:"What is Boxing Day?", desc:"Article de presse · les origines du 26 décembre et sa transformation en journée de soldes.", etude:"boxingday"},
+        {titre:"Season's greedies", desc:"Dessin de presse · « Happy Holidays » ou « Happy Make-Your-Kids-Into-Greedy-Little-Materialistic-Consumption-Addicts Day » ?", etude:"cartoon"},
+        {titre:"How the Grinch Stole Christmas", desc:"Poème · un extrait du conte de Dr. Seuss : et si Noël ne venait pas d'un magasin ?", etude:"poeme"}
+      ],
+      introDocs: "Problématique : <strong>Christmas: lost in consumerism?</strong> Étudie les documents dans l'ordre : 1. <strong>le Grinch</strong> (la vidéo) → 2. <strong>Boxing Day</strong> (l'article) → 3. <strong>le dessin de presse</strong> → 4. <strong>le poème</strong>. Tâche finale : écrire un poème qui dénonce la surconsommation à Noël.",
+      vocab: {
+        "🎄 Christmas": [["Christmas Eve","la veille de Noël (24 décembre)"],["Christmas Day","le jour de Noël"],["Boxing Day","le lendemain de Noël (26 décembre)"],["Santa Claus / Father Christmas","le Père Noël"],["a sleigh","un traîneau"],["a reindeer","un renne"],["a Christmas tree","un sapin de Noël"],["an ornament","une décoration, une boule"],["tinsel","les guirlandes"],["a stocking","une chaussette de Noël"],["the fireplace","la cheminée"],["a present / a gift","un cadeau"],["to wrap","emballer"],["wrapping paper","le papier cadeau"],["a ribbon","un ruban"],["a tag","une étiquette"],["gingerbread","le pain d'épices"],["mistletoe","le gui"],["to celebrate","fêter, célébrer"],["Merry Christmas! / Happy Holidays!","Joyeux Noël ! / Bonnes fêtes !"]],
+        "🛍️ Consumerism": [["consumerism","la société de consommation"],["a consumer","un consommateur"],["to consume","consommer"],["consumption","la consommation"],["overconsumption","la surconsommation"],["to shop / shopping","faire les courses / le shopping"],["a shop / a store","un magasin"],["a retailer","un commerçant, un distributeur"],["a discount","une réduction"],["the sales","les soldes"],["to spend money","dépenser de l'argent"],["to waste","gaspiller"],["greedy","avide, cupide"],["materialistic","matérialiste"],["an addict","un accro, un drogué"],["a bargain","une bonne affaire"],["charity","la charité, une association caritative"],["generosity","la générosité"],["values","les valeurs"]],
+        "📝 Poetry": [["a poem","un poème"],["a poet","un poète"],["a line","un vers"],["a stanza","une strophe"],["a rhyme / to rhyme","une rime / rimer"],["a repetition","une répétition"],["an alliteration","une allitération"],["an anaphora","une anaphore"],["the rhythm","le rythme"],["the message","le message"],["to denounce","dénoncer"],["committed","engagé"]],
+        "🎬 Doc 1 · The Grinch": [["the Grinch","le Grinch"],["Whoville / the Whos","Chouville / les Chous"],["a cave","une grotte"],["a mountain top","le sommet d'une montagne"],["grumpy","grincheux"],["mean","méchant"],["lonely","seul, solitaire"],["to hate","détester"],["to steal (stole, stolen)","voler (dérober)"],["jolly","joyeux, jovial"],["noisy","bruyant"],["to decorate","décorer"],["a crowd","une foule"],["a heart","un cœur"],["a feeling","un sentiment"]],
+        "📰 Doc 2 · Boxing Day": [["the origin","l'origine"],["the affluent","les gens aisés"],["the less fortunate / the needy","les plus démunis"],["surplus items","les objets en trop"],["a servant","un domestique"],["toil","le dur labeur"],["treats","des friandises, des gâteries"],["maritime","maritime"],["to evolve / evolution","évoluer / l'évolution"],["to morph into","se transformer en"],["a spectacle","un spectacle"],["a retailer","un commerçant"],["to entice","attirer, séduire"],["substantial","important, considérable"],["to stir debates","susciter des débats"],["to overshadow","éclipser, faire de l'ombre à"],["benevolence","la bienveillance"],["to shift","changer, se déplacer"],["altruistic","altruiste"],["a legacy","un héritage"]],
+        "🖼️ Doc 3 · The cartoon": [["a cartoon","un dessin de presse"],["a cartoonist","un dessinateur"],["a banner","une banderole"],["a ladder","une échelle"],["a lamppost","un lampadaire"],["a speech bubble","une bulle"],["political correctness","le politiquement correct"],["to be sick of","en avoir assez de"],["greedy","avide"],["materialistic","matérialiste"],["consumption","la consommation"],["an addict","un accro"],["ironic","ironique"],["to make fun of","se moquer de"],["religious","religieux"],["greediness","l'avidité"]],
+        "📜 Doc 4 · The Grinch poem": [["to sneak (snuck)","se faufiler"],["wrapping","l'emballage"],["trappings","les ornements, les décorations"],["to dump","jeter, se débarrasser de"],["to stare","fixer du regard"],["to shake (shook)","trembler"],["a shocking surprise","une surprise choquante"],["the tall and the small","les grands et les petits"],["without","sans"],["somehow","d'une manière ou d'une autre"],["ice-cold","glacé"],["to puzzle","se creuser la tête"],["sore","douloureux"],["a package","un paquet"],["a store","un magasin"],["to grow (grew)","grandir"],["three sizes","trois tailles"]]
+      },
+      exercices: [
+        {c:"Present perfect ou prétérit", p:"Yesterday afternoon, the Johnson family ___ the Christmas tree with lights and ornaments.", a:"decorate", r:["decorated"], e:"yesterday → prétérit."},
+        {c:"Present perfect ou prétérit", p:"Last year, they ___ a new star for the top of the tree.", a:"buy", r:["bought"], e:"last year → prétérit. buy → bought (irrégulier)."},
+        {c:"Present perfect ou prétérit", p:"Mrs. Johnson ___ gingerbread cookies, and the smell is spreading through the house.", a:"just / bake", r:["has just baked"], e:"just → present perfect : has just + participe passé."},
+        {c:"Present perfect ou prétérit", p:"Last week, the children ___ their letters to Santa and left them on the table.", a:"write", r:["wrote"], e:"last week → prétérit. write → wrote."},
+        {c:"Present perfect ou prétérit", p:"Mr. Johnson ___ the fireplace to make the room cosy.", a:"just / light", r:["has just lit"], e:"just → present perfect. light → lit → lit."},
+        {c:"Present perfect ou prétérit", p:"The family ___ stockings by the fireplace every Christmas Eve for ten years.", a:"hang", r:["has hung"], e:"for ten years (et ça continue) → present perfect. hang → hung."},
+        {c:"Present perfect ou prétérit", p:"They ___ a glass of milk and some cookies for Santa.", a:"already / prepare", r:["have already prepared"], e:"already → present perfect."},
+        {c:"Present perfect ou prétérit", p:"Two hours ago, the children ___ to their rooms.", a:"go", r:["went"], e:"ago → prétérit. go → went."},
+        {c:"Present perfect ou prétérit", p:"Mrs. Johnson ___ the last presents yesterday evening.", a:"wrap", r:["wrapped"], e:"yesterday evening → prétérit (attention au doublement du p)."},
+        {c:"Present perfect ou prétérit", p:"Santa's sleigh ___ in the neighbourhood yet.", a:"not / arrive", r:["hasn't arrived","has not arrived"], e:"yet → present perfect à la forme négative."},
+        {c:"Present perfect ou prétérit", p:"At six o'clock, the family ___ to open their presents.", a:"wake up", r:["woke up"], e:"at six o'clock → prétérit. wake → woke."},
+        {c:"Present perfect ou prétérit", p:"Five minutes ago, the children ___ chocolate in their stockings.", a:"find", r:["found"], e:"ago → prétérit. find → found."},
+        {c:"Present perfect ou prétérit", p:"He ___ hot chocolate every Christmas since 2010.", a:"make", r:["has made"], e:"since 2010 (jusqu'à aujourd'hui) → present perfect."},
+        {c:"Present perfect ou prétérit", p:"Last night, it ___, and now the garden is covered in white.", a:"snow", r:["snowed"], e:"last night → prétérit."},
+        {c:"Present perfect ou prétérit", p:"This is the best Christmas ever! They ___ such a magical Christmas before.", a:"never / spend", r:["have never spent"], e:"never … before → present perfect. spend → spent."},
+        {c:"Les noms en -ness", p:"ill → ___", a:"nom en -ness", r:["illness"], e:"illness = la maladie."},
+        {c:"Les noms en -ness", p:"deaf → ___", a:"nom en -ness", r:["deafness"], e:"deafness = la surdité."},
+        {c:"Les noms en -ness", p:"blind → ___", a:"nom en -ness", r:["blindness"], e:"blindness = la cécité."},
+        {c:"Les noms en -ness", p:"happy → ___", a:"nom en -ness", r:["happiness"], e:"Le y devient i : happiness = le bonheur."},
+        {c:"Les noms en -ness", p:"forgive → ___", a:"nom en -ness", r:["forgiveness"], e:"forgiveness = le pardon (on part ici d'un verbe)."},
+        {c:"Les noms en -ness", p:"mad → ___", a:"nom en -ness", r:["madness"], e:"madness = la folie."},
+        {c:"Les noms en -ness", p:"greedy → ___", a:"nom en -ness", r:["greediness"], e:"y → i : greediness = l'avidité."},
+        {c:"Les noms en -ness", p:"kind → ___", a:"nom en -ness", r:["kindness"], e:"kindness = la gentillesse."},
+        {c:"Les noms en -ness", p:"correct → ___", a:"nom en -ness", r:["correctness"], e:"political correctness = le politiquement correct (comme dans le dessin !)."},
+        {c:"Les noms en -ness", p:"lonely → ___", a:"nom en -ness", r:["loneliness"], e:"y → i : loneliness = la solitude (comme le Grinch)."},
+        {c:"Les noms en -ness", p:"selfish → ___", a:"nom en -ness", r:["selfishness"], e:"selfishness = l'égoïsme."},
+        {c:"Les noms en -ness", p:"The Grinch's ___ disappeared when his heart grew.", a:"mean → nom", r:["meanness"], e:"mean (méchant) → meanness (la méchanceté) : on garde les deux n !"},
+        {c:"Probabilité : might, may, must", p:"The Grinch is smiling. He ___ be happy now! (je suis presque sûr)", a:"forte probabilité", r:["must"], e:"must = je suis presque certain (≈ 90 %)."},
+        {c:"Probabilité : might, may, must", p:"Take an umbrella, it ___ snow tomorrow. (c'est possible)", a:"probabilité moyenne", r:["may","might"], e:"may / might = il est possible que (might est un peu moins sûr)."},
+        {c:"Probabilité : might, may, must", p:"Santa ___ come tonight, but I'm not sure at all.", a:"faible probabilité", r:["might"], e:"might = c'est possible mais peu probable."},
+        {c:"Probabilité : might, may, must", p:"___ Christmas means a little bit more! (peut-être, en un seul mot)", a:"adverbe", r:["maybe"], e:"maybe (en un mot) = peut-être. Ne pas confondre avec may be (verbe : pourrait être)."},
+        {c:"Probabilité : might, may, must", p:"Christmas ___ be a commercial holiday, but it is also about sharing. (pourrait être, en deux mots)", a:"modal + be", r:["may"], e:"may be (en deux mots) = peut être, pourrait être."}
+      ],
+      quiz: {
+        "Present perfect": [
+          {q:"Mrs. Johnson ___ baked cookies. The kitchen smells good!", c:["has just","just has","did just"], r:0, e:"has just + participe passé : une action qui vient de se terminer."},
+          {q:"Yesterday, we ___ the tree.", c:["have decorated","decorated","has decorated"], r:1, e:"yesterday = moment passé précis → prétérit."},
+          {q:"Santa ___ arrived yet.", c:["didn't","hasn't","haven't"], r:1, e:"yet → present perfect ; Santa → has."},
+          {q:"Boxing Day ___ a big shopping day.", c:["has become","has became","becomes ago"], r:0, e:"become → became → become : has become."},
+          {q:"Which word goes with the present perfect?", c:["ago","last year","already"], r:2, e:"already, just, yet, never, ever, since, for → present perfect."},
+          {q:"I ___ seen such a magical Christmas!", c:["have never","never have","did never"], r:0, e:"have + never + participe passé."}
+        ],
+        "Les noms en -ness": [
+          {q:"happy → ?", c:["happyness","happiness","happness"], r:1, e:"Le y devient i devant -ness."},
+          {q:"What does “kindness” mean?", c:["la gentillesse","la tristesse","la colère"], r:0, e:"kind = gentil → kindness = la gentillesse."},
+          {q:"greedy → ?", c:["greedness","greediness","greedyness"], r:1, e:"y → i : greediness."},
+          {q:"What does the suffix -ness do?", c:["It turns an adjective into a noun","It turns a noun into a verb","It makes a plural"], r:0, e:"adjectif + ness = nom : sad → sadness."},
+          {q:"“Political ___” (le politiquement correct)", c:["correction","correctness","correctity"], r:1, e:"correct → correctness."}
+        ],
+        "Probabilité": [
+          {q:"He's smiling: he ___ be happy. (presque sûr)", c:["must","might","can't"], r:0, e:"must = forte probabilité."},
+          {q:"It ___ snow tomorrow, who knows?", c:["must","might","mustn't"], r:1, e:"might = possible mais pas sûr."},
+          {q:"“Maybe” means…", c:["peut-être","pourrait être","doit être"], r:0, e:"maybe (un mot) = peut-être ; may be (deux mots) = pourrait être."}
+        ],
+        "Doc 2 · Boxing Day": [
+          {q:"Where does Boxing Day come from?", c:["Victorian England","the USA","Australia"], r:0, e:"« Boxing Day, hailing from Victorian England »."},
+          {q:"Why is it called “Boxing” Day?", c:["Because of the sport","Because rich people gave boxes to the poor and to servants","Because people throw away their boxes"], r:1, e:"« the affluent boxed surplus items for the less fortunate »."},
+          {q:"What has Boxing Day become?", c:["a religious day","a big shopping day","a sports day only"], r:1, e:"« it has become a significant shopping day »."},
+          {q:"What is the debate about?", c:["Consumerism overshadowing the holiday's history","The price of boxes","The weather"], r:0, e:"« concerns about consumerism overshadowing the holiday's historical significance »."}
+        ],
+        "Doc 4 · The Grinch poem": [
+          {q:"What did the Grinch steal?", c:["the Whos' presents, food and decorations","the Whos' houses","Santa's sleigh"], r:0, e:"« He stole all their presents… all their food, all their tinsel and trappings »."},
+          {q:"What surprised the Grinch?", c:["The Whos were crying","The Whos were singing without presents","The Whos had called the police"], r:1, e:"« Every Who… Was singing! Without any presents at all! »"},
+          {q:"What did the Grinch understand?", c:["Christmas doesn't come from a store","Christmas is only about gifts","He needed a bigger sleigh"], r:0, e:"« Maybe Christmas… doesn't come from a store. »"},
+          {q:"What happened to the Grinch's heart?", c:["It broke","It grew three sizes","It stopped"], r:1, e:"« the Grinch's small heart Grew three sizes that day! »"}
+        ]
+      }
     }
   },
   c1: {

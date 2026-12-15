@@ -128,9 +128,9 @@ const MOTS_DU_JOUR = [
 const A_LA_UNE_FORCE = null;
 const CALENDRIER_UNE = [
   { du:'10-01', au:'11-07', niveau:'a1', theme:'1', pourquoi:"🎃 Halloween approche : trick or treat ?" },
-  { du:'11-08', au:'11-30', niveau:'b1', theme:'2', pourquoi:"🍂 Novembre, la saison des mystères : plonge dans l'histoire des sorcières de Salem." },
-  { du:'12-01', au:'01-09', niveau:'a1', theme:'2', pourquoi:"🎄 En Australie, Noël se fête en plein été, à la plage !" },
-  { du:'01-10', au:'02-05', niveau:'a1', theme:'2', pourquoi:"🇦🇺 Le 26 janvier, c'est Australia Day, la fête nationale australienne." },
+  { du:'11-08', au:'11-24', niveau:'b1', theme:'2', pourquoi:"🍂 Novembre, la saison des mystères : plonge dans l'histoire des sorcières de Salem." },
+  { du:'11-25', au:'12-31', niveau:'b1', theme:'3', pourquoi:"🎄 Noël approche : et si Noël, c'était plus que des cadeaux ?" },
+  { du:'01-01', au:'02-05', niveau:'a1', theme:'2', pourquoi:"🇦🇺 Le 26 janvier, c'est Australia Day, la fête nationale australienne." },
   { du:'02-06', au:'04-15', niveau:'b1', theme:'1', pourquoi:"🧭 En mars 2022, on a retrouvé l'épave de l'Endurance au fond de la mer de Weddell." },
   { du:'04-16', au:'05-31', niveau:'b1', theme:'2', pourquoi:"⚖️ Au printemps 1692, les procès de Salem battaient leur plein." },
   { du:'06-01', au:'07-10', niveau:'a1', theme:'3', pourquoi:"🪶 Le 21 juin, le Canada célèbre la Journée nationale des peuples autochtones." },

@@ -25,7 +25,7 @@
   }
   function htmlDocBase(){
     const d = D.doc;
-    if(d.type==='texte') return `<div class="et-texte">${d.parties.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
+    if(d.type==='texte') return `<div class="et-texte${d.poeme?' et-poeme':''}">${d.parties.map(p=>p.h?`<h3>${echap(p.h)}</h3>`:`<p>${motsCliquables(p.p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;
     if(d.type==='image') return `<figure class="et-figure"><img src="${d.src}" alt="${echap(d.alt)}" loading="lazy"><figcaption>${echap(d.legende)}</figcaption></figure>`;
     if(d.type==='cartes') return `<p class="et-consigne">${echap(d.consigne||'')}</p><div class="et-cartes">${d.ordreAffiche.map((k,i)=>`<div class="et-carte"><span class="et-lettre">${String.fromCharCode(65+i)}</span><p>${motsCliquables(d.cartes[k])}</p></div>`).join('')}</div>`+
       (d.original?`<details class="et-original"><summary>🖼️ Voir le document original (après l'activité de remise en ordre !)</summary><img src="${d.original}" alt="${echap(d.alt||'')}" loading="lazy"></details>`:'');
@@ -75,7 +75,7 @@
     res[0].scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>res.forEach(e=>e.classList.remove('et-allume')),4000);
   }
   // Une copie du texte où l'on clique / surligne des mots
-  const copieTexte = () => `<div class="et-texte et-copie">${(D.doc.parties||(D.doc.lignes||[]).map(p=>({p}))||[]).concat(D.doc.ordreAffiche?D.doc.ordreAffiche.map(k=>({p:D.doc.cartes[k]})):[]).filter(p=>p.p).map(p=>`<p>${motsCliquables(p.p)}</p>`).join('')}</div>`;
+  const copieTexte = () => `<div class="et-texte et-copie${D.doc.poeme?' et-poeme':''}">${(D.doc.parties||(D.doc.lignes||[]).map(p=>({p}))||[]).concat(D.doc.ordreAffiche?D.doc.ordreAffiche.map(k=>({p:D.doc.cartes[k]})):[]).filter(p=>p.p).map(p=>`<p>${motsCliquables(p.p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`;
   // Cliquer sur les mots qui correspondent à une consigne
   A.clic = (el,a) => {
     el.innerHTML += copieTexte() + `<button class="btn" data-act="verifier">Vérifier</button> <button class="btn btn-clair" data-act="effacer">Effacer</button> <span class="et-score"></span>`;
