@@ -620,7 +620,7 @@ death=mort
 decision=décision
 degrees=degrés
 door=porte ; door to door = de porte à porte
-down=duvet ; down coat = doudoune
+down=en bas, vers le bas ; le duvet (down coat = doudoune)
 driver=chauffeur, conducteur
 emts=secouristes (ambulanciers)
 exploring=explorer, en train d'explorer

@@ -41,6 +41,9 @@
     if(d.type==='video') return `<div class="et-video"><iframe src="${d.src}" title="${echap(d.alt||'Vidéo')}" loading="lazy" allowfullscreen></iframe></div><p class="et-figure"><a class="btn btn-clair" href="${d.src}" target="_blank" rel="noopener">▶️ Ouvrir la vidéo dans un nouvel onglet</a></p>${d.legende?`<p class="et-aide">${echap(d.legende)}</p>`:''}`;
     return '';
   }
+  // Un mot du texte correspond-il à une entrée ? (forme exacte ou forme fléchie régulière : -s, -es, -ed, -ing…)
+  const formes = k => { const f=new Set([k,k+'s',k+'es',k+'ed',k+'d',k+'ing',k+"'s"]); if(/e$/.test(k)){ f.add(k.slice(0,-1)+'ing'); } if(/y$/.test(k)){ f.add(k.slice(0,-1)+'ies'); f.add(k.slice(0,-1)+'ied'); f.add(k.slice(0,-1)+'ier'); } if(/[^aeiou][aeiou][bdgmnprt]$/.test(k)){ const c=k.slice(-1); f.add(k+c+'ed'); f.add(k+c+'ing'); f.add(k+c+'er'); } return f; };
+  window.CLASP_FORMES = formes;
   // ===== Les activités =====
   const A = {};
   // Relier (mots ↔ définitions, personnages ↔ descriptions…)
@@ -285,7 +288,7 @@
   (T.vocab[D.vocab]||[]).forEach(([en,fr])=>en.split('/').forEach(x=>{ const k=x.toLowerCase().replace(/\(.*?\)/g,'').replace(/^\s*(to|a|an|the)\s+/,'').trim(); if(k && !/\s/.test(k) && k.length>2 && !G[k]) G[k]=fr; }));
   D.doc.glossaire = G;
   if(Object.keys(G).length){ const cles=Object.keys(G).map(k=>k.toLowerCase());
-    let n=0; z.querySelectorAll('.et-doc .et-w').forEach(w=>{ if(w.closest('.et-simple')) return; const m=nmot(w.textContent); const k=Object.keys(G).find(k=>{ k=k.toLowerCase(); return k===m||m.startsWith(k)&&m.length-k.length<=3; }); if(k){ w.classList.add('et-gloss'); w.dataset.def=G[k]; n++; } });
+    let n=0; z.querySelectorAll('.et-doc .et-w').forEach(w=>{ if(w.closest('.et-simple')) return; const m=nmot(w.textContent); const k=Object.keys(G).find(k=>formes(k.toLowerCase()).has(m)); if(k){ w.classList.add('et-gloss'); w.dataset.def = m===k.toLowerCase() ? G[k] : `${k} = ${G[k]}`; n++; } });
     if(n) z.querySelector('#et-doc h2').insertAdjacentHTML('afterend','<p class="et-aide">📘 Passe la souris sur les mots <span class="et-gloss-ex">soulignés en pointillés</span> pour voir leur traduction. Clique sur n\'importe quel mot pour l\'écouter et le traduire.</p>'); }
 })();
 
@@ -302,7 +305,7 @@
   // Traduction tirée du vocabulaire du thème, quand le mot y figure
   function traduction(mot){
     const m = base(mot), G = DD && DD.doc && DD.doc.glossaire;
-    if(G){ for(const [k,v] of Object.entries(G)){ const kk=k.toLowerCase(); if(m===kk || (m.startsWith(kk) && m.length-kk.length<=3)) return v; } }
+    if(G){ for(const [k,v] of Object.entries(G)){ if(window.CLASP_FORMES(k.toLowerCase()).has(m)) return m===k.toLowerCase() ? v : `${k} = ${v}`; } }
     for(const g of Object.values(T.vocab||{})) for(const [en,fr] of g){ if(en.split('/').map(base).some(x=>x===m || x===m.replace(/s$/,''))) return fr; }
     return '';
   }
@@ -310,12 +313,22 @@
   function dico(mot){
     if(typeof DICO==='undefined') return '';
     const m = mot.toLowerCase().replace(/’/g,"'");
-    const essais = [m, m.replace(/'s$/,''), m.replace(/s$/,''), m.replace(/es$/,''), m.replace(/ies$/,'y'), m.replace(/ed$/,''), m.replace(/d$/,''), m.replace(/ing$/,''), m.replace(/ing$/,'e'), m.replace(/ly$/,'')];
-    for(const e of essais) if(e && DICO[e]) return DICO[e];
+    if(DICO[m]) return DICO[m];
+    // Formes fléchies : on n'accepte la forme de base que si sa traduction ressemble à la bonne nature de mot
+    const verbe = fr => /(^se |^s'|er\b|ir\b|re\b|oir\b|;)/.test(fr);
+    const essais = [[m.replace(/'s$/,''),0],[m.replace(/ies$/,'y'),0],[m.replace(/es$/,''),0],[m.replace(/s$/,''),0],
+      [m.replace(/d$/,''),1],[m.replace(/ed$/,''),1],[m.replace(/([bdgmnprt])\1ed$/,'$1'),1],[m.replace(/ied$/,'y'),1],
+      [m.replace(/ing$/,'e'),1],[m.replace(/ing$/,''),1],[m.replace(/([bdgmnprt])\1ing$/,'$1'),1],[m.replace(/ly$/,''),0]];
+    for(const [e,v] of essais) if(e && e!==m && DICO[e] && (!v || verbe(DICO[e]))) return `${e} = ${DICO[e]}`;
     return '';
   }
+  const CACHE_TR = {};
   async function enLigne(texte){
-    const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 6000);
+    if(CACHE_TR[texte]!==undefined) return CACHE_TR[texte];
+    const tr = await enLigne2(texte); if(tr) CACHE_TR[texte]=tr; return tr;
+  }
+  async function enLigne2(texte){
+    const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 3500);
     try{ const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|fr&q='+encodeURIComponent(texte), {signal:ctrl.signal});
       const j = await r.json(); const tr = (j && j.responseData && j.responseData.translatedText) || '';
       if(!tr || /MYMEMORY|QUERY LENGTH|INVALID/i.test(tr) || tr.toLowerCase()===texte.toLowerCase()) return '';
