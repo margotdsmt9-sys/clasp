@@ -70,7 +70,67 @@ const MOTS_DU_JOUR = [
   const date=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   z.innerHTML=`<div class="wotd-tete"><h2>🌟 Word of the day</h2><span class="wotd-date">${date}</span></div>
     <div class="wotd-mot"><span class="wotd-en">${mot}</span><button class="ecouter wotd-ecouter" title="Écouter" aria-label="Écouter le mot">🔊</button><span class="wotd-nature">${nature}</span></div>
-    <p class="wotd-fr">🇫🇷 ${fr}</p>
-    <p class="wotd-ex">“${ex}”<button class="ecouter" title="Écouter la phrase" aria-label="Écouter la phrase">🔊</button></p>`;
+    <button class="wotd-devine" type="button">💡 Devine le sens, puis clique pour vérifier</button>
+    <p class="wotd-fr" hidden>🇫🇷 ${fr}</p>
+    <p class="wotd-ex">“${ex}”<button class="ecouter" title="Écouter la phrase" aria-label="Écouter la phrase">🔊</button></p>
+    <div class="wotd-defi"><label for="wotd-phrase">✍️ <strong>Mini-défi :</strong> écris ta propre phrase avec « ${mot} »</label>
+      <div class="wotd-ligne"><input id="wotd-phrase" type="text" autocomplete="off" placeholder="My sentence..."><button class="btn" type="button">Valider</button></div><p class="wotd-retour" aria-live="polite"></p></div>`;
   const b=z.querySelectorAll('.ecouter'); b[0].onclick=()=>parler(mot); b[1].onclick=()=>parler(ex);
+  const dv=z.querySelector('.wotd-devine'), frp=z.querySelector('.wotd-fr'); dv.onclick=()=>{frp.hidden=false; dv.remove();};
+  const inp=z.querySelector('#wotd-phrase'), ret=z.querySelector('.wotd-retour'), cle='clasp-defi-'+jour;
+  const verif=()=>{ const t=inp.value.trim(), racine=mot.split(' ')[0].toLowerCase().slice(0,Math.max(4,mot.length-2));
+    if(t.split(/\s+/).length<4){ ret.textContent='Écris une phrase d\'au moins 4 mots.'; ret.className='wotd-retour ko'; return; }
+    if(!t.toLowerCase().includes(racine)){ ret.textContent=`N'oublie pas d'utiliser « ${mot} » dans ta phrase !`; ret.className='wotd-retour ko'; return; }
+    ret.textContent='✅ Bravo, défi du jour réussi ! Lis ta phrase à voix haute pour t\'entraîner.'; ret.className='wotd-retour ok'; ecrireLS(cle,t); confettis(); };
+  z.querySelector('.wotd-defi .btn').onclick=verif; inp.onkeydown=e=>{ if(e.key==='Enter') verif(); };
+  if(lireLS(cle)){ inp.value=lireLS(cle); ret.textContent='✅ Défi du jour déjà réussi.'; ret.className='wotd-retour ok'; }
+})();
+
+// --- Bandeau d'accueil + bouton « Reprendre où j'en étais » ---
+(function(){
+  const z=document.getElementById('accueil-hero'); if(!z) return;
+  let d=null; try{ d=JSON.parse(lireLS('clasp-dernier')); }catch(e){}
+  const ok = d && COURS[d.niv] && COURS[d.niv][d.th];
+  const nomTh = ok ? COURS[d.niv][d.th].titre.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'') : '';
+  z.innerHTML=`<div class="hero-txt"><span class="hero-sur">Miss D's online classroom</span>
+    <h1>Welcome to class!</h1>
+    <p>Des cours, des documents à étudier et des lectures en anglais, à ton rythme.</p>
+    <div class="hero-btns">${ok?`<a class="btn hero-btn" href="${d.page}">Reprendre où j'en étais →<small>${NIVEAUX[d.niv].nom} · ${nomTh}</small></a>`:`<a class="btn hero-btn" href="niveau.html?niveau=a1">Commencer avec A1-A2 →</a>`}
+    <a class="btn btn-clair" href="lecture.html?niveau=a1">📖 Lecture VO</a></div></div>`;
+})();
+
+// --- Ta semaine : documents étudiés, quiz réussis, jours d'affilée ---
+(function(){
+  const z=document.getElementById('semaine'); if(!z) return;
+  let docs=0, quiz=0, jours=[];
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i);
+    if(/^clasp-vu-[a-z0-9]+-[0-9]+-(?!r-)/.test(k) && localStorage.getItem(k)==='1') docs++;
+    if(/^clasp-quiz-/.test(k) && +localStorage.getItem(k)>=60) quiz++; }
+    jours=JSON.parse(localStorage.getItem('clasp-jours'))||[]; }catch(e){}
+  const iso=x=>x.toISOString().slice(0,10), auj=new Date();
+  let serie=0; for(let d=new Date(auj); jours.includes(iso(d)); d.setDate(d.getDate()-1)) serie++;
+  const lundi=new Date(auj); lundi.setDate(auj.getDate()-((auj.getDay()+6)%7));
+  const semaine=['L','M','M','J','V','S','D'].map((l,i)=>{ const d=new Date(lundi); d.setDate(lundi.getDate()+i);
+    const f=iso(d), c = jours.includes(f)?'fait':(f===iso(auj)?'auj':(d>auj?'futur':'')); return `<span class="jour ${c}" title="${d.toLocaleDateString('fr-FR',{weekday:'long'})}">${l}</span>`; }).join('');
+  z.innerHTML=`<h2>📋 Ta semaine</h2>
+    <div class="jours">${semaine}</div>
+    <p class="serie">🔥 <strong>${serie}</strong> jour${serie>1?'s':''} d'affilée${serie>=3?' · continue comme ça !':''}</p>
+    <div class="stats"><div><strong>${docs}</strong><span>document${docs>1?'s':''} étudié${docs>1?'s':''}</span></div><div><strong>${quiz}</strong><span>quiz réussi${quiz>1?'s':''}</span></div></div>
+    <p class="semaine-note">Ta progression reste sur cet appareil.</p>`;
+})();
+
+// --- À découvrir : le thème à la une et la dernière lecture ajoutée ---
+const A_LA_UNE = { niveau:'b1', theme:'2' };   // thème mis en avant sur l'accueil (à changer quand on veut)
+(function(){
+  const z=document.getElementById('decouvrir'); if(!z) return;
+  const cartes=[];
+  const T=COURS[A_LA_UNE.niveau]&&COURS[A_LA_UNE.niveau][A_LA_UNE.theme], st=STYLES_THEMES[A_LA_UNE.niveau+'-'+A_LA_UNE.theme]||{};
+  if(T) cartes.push(`<a class="carte decouvre" href="${lien('documents.html',A_LA_UNE.niveau,A_LA_UNE.theme)}" style="--theme:${st.couleur||'var(--brun)'}">
+    <span class="decouvre-img" style="background-image:url('${st.banniere||''}')"></span>
+    <span class="decouvre-txt"><span class="decouvre-tag">🎯 Thème à la une · ${NIVEAUX[A_LA_UNE.niveau].nom}</span><strong>${T.titre.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}</strong><span>${(T.documents||[]).length} documents à étudier, du vocabulaire, de la grammaire et des quiz.</span></span></a>`);
+  if(typeof LECTURES!=='undefined'){ const niv=Object.keys(LECTURES).filter(k=>LECTURES[k].length && themesTries(k).length).pop(), L=LECTURES[niv][LECTURES[niv].length-1];
+    if(L) cartes.push(`<a class="carte decouvre decouvre-lecture" href="lecture.html?niveau=${niv}&texte=${L.id}">
+      <span class="decouvre-ico">📖</span>
+      <span class="decouvre-txt"><span class="decouvre-tag">✨ Nouvelle lecture VO · ${NIVEAUX[niv].nom}</span><strong>${L.titre}</strong><span>${L.resume||''}</span></span></a>`); }
+  z.innerHTML=cartes.join('');
 })();

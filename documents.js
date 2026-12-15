@@ -43,7 +43,9 @@
     <button class="cote-lien cote-imprimer" id="imprimer" type="button"><span class="cote-ico">🖨️</span><span><strong>Fiche de vocabulaire</strong><small>Tous les mots, à imprimer</small></span></button>
   </aside>`;
 
-  z.innerHTML = `<div class="theme-page">${parcours}${cote}</div>
+  const P = progression(NIV,TH);
+  const bilan = `<div class="prog-theme"><div><strong>Ta progression</strong> · ${P.fait} étape${P.fait>1?'s':''} sur ${P.total}${P.quiz?' · quiz réussi ✅':''}</div>${barreProgres(NIV,TH,false)}</div>`;
+  z.innerHTML = `${bilan}<div class="theme-page">${parcours}${cote}</div>
     <div id="fiche" class="fiche"><h2>Clasp · ${NIVEAUX[NIV].nom} · ${T.titre} — Vocabulaire</h2>${Object.entries(T.vocab).map(([g,m])=>`<h3>${g}</h3><table>${m.map(([en,fr])=>`<tr><td>${en}</td><td>${fr}</td></tr>`).join('')}</table>`).join('')}</div>`;
   document.getElementById('imprimer').onclick = () => window.print();
 })();

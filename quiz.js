@@ -34,6 +34,7 @@ function fin(){
   const msg= pct===100?'Parfait ! 🏆': pct>=60?'Bien joué ! 👍':'Continue à t\'entraîner, tu vas y arriver ! 💪';
   quizEl.innerHTML=`<div class="progres"><div style="width:100%"></div></div><h2>Ton score</h2><div class="score">${score} / ${questions.length}</div><p>${msg}</p>`;
   if(pct>=60) confettis();
+  const cle=`clasp-quiz-${NIV}-${TH}-${nom}`; if(pct>(+lireLS(cle)||0)) ecrireLS(cle,pct); // meilleur score, pour la progression
   const r=document.createElement('button'); r.className='btn'; r.textContent='Recommencer'; r.onclick=()=>lancer(nom); quizEl.appendChild(r);
 }
 Object.keys(QZ).forEach(n=>{const b=document.createElement('button'); b.textContent=n; b.onclick=()=>lancer(n); choixEl.appendChild(b);});

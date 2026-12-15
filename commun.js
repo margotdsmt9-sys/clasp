@@ -12,10 +12,40 @@ const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get
 const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
 const PAGE = location.pathname.split('/').pop() || 'index.html';
 const RUBRIQUES = [["documents.html","🧭 Parcours","doc"],["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"]];
+const STYLES_THEMES = {
+  'a1-1': { couleur:'#c0601f', clair:'#fbe8d6', fonce:'#6e3410', banniere:'themes/halloween.svg', accroche:'Trick or treat? · 31 October' },
+  'a1-2': { couleur:'#a63a2c', clair:'#f6e1dd', fonce:'#5e1c14', banniere:'themes/australia.svg', accroche:"G'day, mate! · Down Under" },
+  'a1-3': { couleur:'#3f6b4f', clair:'#e2ede4', fonce:'#21402e', banniere:'themes/canada.svg', accroche:'First Nations, Métis & Inuit' },
+  'b1-1': { couleur:'#3f6f8c', clair:'#e1edf3', fonce:'#1f3c4f', banniere:'themes/expeditions.svg', accroche:'Shackleton & the Endurance · 1914' },
+  'b1-2': { couleur:'#6b3f6e', clair:'#efe3ef', fonce:'#3e2442', banniere:'themes/salem.svg', accroche:'Salem, Massachusetts · 1692' }
+};
 const lien = (page,n=NIV,t=TH) => `${page}?niveau=${n}&theme=${t}`;
 // Thèmes d'un niveau, du plus facile au plus difficile (champ difficulte de data.js)
-const themesTries = k => Object.entries(COURS[k]).sort((a,b)=>(a[1].difficulte||99)-(b[1].difficulte||99));
+const themeVide = th => /^Thème \d+$/.test(th.titre); // contenu provisoire, pas encore écrit
+const themesTries = k => Object.entries(COURS[k]).filter(([t,th])=>!themeVide(th)).sort((a,b)=>(a[1].difficulte||99)-(b[1].difficulte||99));
 const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t].difficulte||1; return `<span class="diff" title="Difficulté ${d} sur ${n}">${'●'.repeat(d)}${'○'.repeat(Math.max(0,n-d))}</span>`; };
+// ===== Progression de l'élève (enregistrée dans son navigateur, rien n'est envoyé) =====
+const lireLS = c => { try{ return localStorage.getItem(c); }catch(e){ return null; } };
+const ecrireLS = (c,v) => { try{ localStorage.setItem(c,v); }catch(e){} };
+// Étapes d'un thème : chaque document d'étude (ou, sans documents, vocabulaire + grammaire + exercices), puis un quiz réussi (60 % ou plus)
+function progression(k,t){
+  const T=COURS[k][t], docs=(T.documents||[]).filter(d=>d.etude);
+  const etapes = docs.length ? docs.map(d=>lireLS(`clasp-vu-${k}-${t}-${d.etude}`)==='1') : ['voc','gram','ex'].map(r=>lireLS(`clasp-vu-${k}-${t}-r-${r}`)==='1');
+  const quiz = Object.keys(T.quiz||{}).some(n=>(+lireLS(`clasp-quiz-${k}-${t}-${n}`)||0)>=60);
+  etapes.push(quiz);
+  const fait=etapes.filter(Boolean).length, total=etapes.length;
+  return {fait,total,pct:Math.round(fait/total*100),quiz};
+}
+const barreProgres = (k,t,txt=true) => { const p=progression(k,t);
+  return `<span class="prog${p.fait===p.total?' prog-fini':''}" title="${p.fait} étape${p.fait>1?'s':''} sur ${p.total}"><span class="prog-barre"><span style="width:${p.pct}%"></span></span>${txt?`<span class="prog-txt">${p.fait===p.total?'Terminé ✓':p.pct+' %'}</span>`:''}</span>`; };
+// Visite d'une rubrique = étape faite (utile pour les thèmes sans documents d'étude)
+{ const r={'vocabulaire.html':'voc','grammaire.html':'gram','exercices.html':'ex'}[PAGE]; if(r && typeof NIV!=='undefined') ecrireLS(`clasp-vu-${NIV}-${TH}-r-${r}`,'1'); }
+// Dernier thème ouvert (bouton « Reprendre » de l'accueil) et jours de visite (série de l'accueil)
+if(RUBRIQUES.some(r=>r[0]===PAGE) || PAGE==='etude.html') ecrireLS('clasp-dernier', JSON.stringify({page:location.pathname.split('/').pop()+location.search, niv:NIV, th:TH}));
+{ const auj=new Date().toISOString().slice(0,10); let j=[]; try{ j=JSON.parse(lireLS('clasp-jours'))||[]; }catch(e){}
+  if(!j.includes(auj)){ j.push(auj); ecrireLS('clasp-jours', JSON.stringify(j.slice(-60))); } }
+// Couleur de chaque niveau (cartes de l'accueil)
+const COULEURS_NIVEAUX = { a1:'#b8892f', b1:'#b25a3a', c1:'#6f7f45' };
 // Menu principal : Accueil, Cours (déroulant compact : niveau → noms des thèmes), Lecture VO
 (function(){
   const nav=document.getElementById('menu'); if(!nav) return;
@@ -27,6 +57,7 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
       const ici = enCours && NIV===k && TH===t;
       cols+=`<a href="${lien(ici?PAGE:'documents.html',k,t)}" class="theme-lien${ici?' actif':''}">${th.titre}</a>`;
     }
+    if(!themesTries(k).length) cols+='<span class="theme-bientot">Bientôt disponible</span>';
     cols+='</div>';
   }
   nav.innerHTML=`<a href="index.html" class="${PAGE==='index.html'?'actif':''}">Accueil</a>
@@ -56,9 +87,12 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
 // Cartes des niveaux sur la page d'accueil
 (function(){
   const z=document.getElementById('niv-cartes'); if(!z) return;
-  z.innerHTML=Object.entries(NIVEAUX).map(([k,n])=>`<div class="carte niv-carte"><a class="niv-tete" href="niveau.html?niveau=${k}"><div class="niv-code">${n.nom}</div><h2>${n.titre}</h2></a>`+
-    `<div class="niv-themes">${themesTries(k).map(([t,th])=>`<a class="theme-mini" href="${lien('documents.html',k,t)}"><strong>${th.titre}</strong>${pointsDiff(k,t)}${th.resume?`<span>${th.resume.gram}</span>`:''}</a>`).join('')}</div>`+
-    `<a class="btn btn-clair niv-voir" href="niveau.html?niveau=${k}">Voir les thèmes ${n.nom} →</a></div>`).join('');
+  const mini=(k,t,th)=>{const st=STYLES_THEMES[k+'-'+t]||{};
+    return `<a class="theme-mini" href="${lien('documents.html',k,t)}" style="--theme:${st.couleur||'var(--brun)'}"><span class="mini-img"${st.banniere?` style="background-image:url('${st.banniere}')"`:''}></span><span class="mini-txt"><strong>${th.titre.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}</strong>${pointsDiff(k,t)}${barreProgres(k,t)}</span></a>`;};
+  z.innerHTML=Object.entries(NIVEAUX).map(([k,n])=>{const ths=themesTries(k);
+    return `<div class="carte niv-carte${ths.length?'':' niv-vide'}" style="--niv:${COULEURS_NIVEAUX[k]||'var(--brun)'}"><a class="niv-tete" href="niveau.html?niveau=${k}"><div class="niv-code">${n.nom}</div><h2>${n.titre}</h2></a>`+
+    (ths.length?`<div class="niv-themes">${ths.map(([t,th])=>mini(k,t,th)).join('')}</div><a class="niv-voir" href="niveau.html?niveau=${k}">Tous les thèmes ${n.nom} →</a>`
+      :`<p class="niv-bientot">Les thèmes de ce niveau arrivent bientôt.</p>`)+`</div>`;}).join('');
 })();
 // Page d'un niveau (niveau.html) : les thèmes, du plus facile au plus difficile
 (function(){
@@ -66,10 +100,11 @@ const pointsDiff = (k,t) => { const n=Object.keys(COURS[k]).length, d=COURS[k][t
   const n=NIVEAUX[NIV];
   document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=n.nom+' · '+n.titre);
   document.title=`${n.nom} · Clasp`;
+  if(!themesTries(NIV).length){z.innerHTML='<p class="niv-bientot">Les thèmes de ce niveau arrivent bientôt.</p>';return;}
   z.innerHTML=themesTries(NIV).map(([t,th],i)=>`<a class="carte theme-carte" href="${lien('documents.html',NIV,t)}">
     <div class="theme-num">Thème ${i+1} ${pointsDiff(NIV,t)}</div><h2>${th.titre}</h2>
     ${th.resume?`<p><strong>📚 Vocabulaire :</strong> ${th.resume.voc}</p><p><strong>✏️ Grammaire :</strong> ${th.resume.gram}</p>`:''}
-    <span class="theme-go">Commencer le thème →</span></a>`).join('');
+    ${barreProgres(NIV,t)}<span class="theme-go">${progression(NIV,t).fait?'Continuer le thème →':'Commencer le thème →'}</span></a>`).join('');
 })();
 // Fond animé (bulles floues) + halo qui suit la souris
 const fond=document.createElement('div'); fond.className='fond';
@@ -114,15 +149,8 @@ function confettis(){
   document.querySelectorAll('link[rel="icon"]').forEach(l=>l.href='logo.svg');
 })();
 // ===== Identité visuelle des thèmes : couleur + bandeau illustré =====
-const STYLES_THEMES = {
-  'a1-1': { couleur:'#c0601f', clair:'#fbe8d6', fonce:'#6e3410', banniere:'themes/halloween.svg', accroche:'Trick or treat? · 31 October' },
-  'a1-2': { couleur:'#a63a2c', clair:'#f6e1dd', fonce:'#5e1c14', banniere:'themes/australia.svg', accroche:"G'day, mate! · Down Under" },
-  'a1-3': { couleur:'#3f6b4f', clair:'#e2ede4', fonce:'#21402e', banniere:'themes/canada.svg', accroche:'First Nations, Métis & Inuit' },
-  'b1-1': { couleur:'#3f6f8c', clair:'#e1edf3', fonce:'#1f3c4f', banniere:'themes/expeditions.svg', accroche:'Shackleton & the Endurance · 1914' },
-  'b1-2': { couleur:'#6b3f6e', clair:'#efe3ef', fonce:'#3e2442', banniere:'themes/salem.svg', accroche:'Salem, Massachusetts · 1692' }
-};
 (function(){
-  if(!RUBRIQUES.some(r=>r[0]===PAGE)) return;
+  if(!RUBRIQUES.some(r=>r[0]===PAGE) && PAGE!=='etude.html') return;
   const st = STYLES_THEMES[NIV+'-'+TH]; if(!st) return;
   const r=document.documentElement.style;
   r.setProperty('--theme',st.couleur); r.setProperty('--theme-clair',st.clair); r.setProperty('--theme-fonce',st.fonce);
