@@ -150,8 +150,8 @@
       <div class="et-zone-img"><img src="${a.src}" alt="${echap(a.alt||'')}"></div><p class="et-score">Choisis un mot, puis clique sur l'image à l'endroit qui correspond.</p>`;
     let choix=-1, trouves=0; const zone=el.querySelector('.et-zone-img'), btns=[...el.querySelectorAll('.et-etiquettes button')];
     btns.forEach(b=>b.onclick=()=>{ if(b.classList.contains('ok')) return; choix=+b.dataset.i; btns.forEach(x=>x.classList.toggle('actif',x===b)); });
-    zone.onclick=e=>{ if(choix<0) return; const r=zone.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, c=a.cibles[choix], [x1,y1,x2,y2]=c.zone;
-      if(x>=x1&&x<=x2&&y>=y1&&y<=y2){ const p=document.createElement('span'); p.className='et-repere'; p.style.left=x+'%'; p.style.top=y+'%'; p.textContent=c.nom; zone.appendChild(p);
+    zone.onclick=e=>{ if(choix<0) return; const r=zone.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100, c=a.cibles[choix], dans=(c.zones||[c.zone]).some(([x1,y1,x2,y2])=>x>=x1&&x<=x2&&y>=y1&&y<=y2);
+      if(dans){ const p=document.createElement('span'); p.className='et-repere'; p.style.left=x+'%'; p.style.top=y+'%'; p.textContent=c.nom; zone.appendChild(p);
         btns[choix].classList.add('ok'); btns[choix].classList.remove('actif'); choix=-1; trouves++;
         el.querySelector('.et-score').textContent = trouves===a.cibles.length ? 'Bravo, tout est trouvé ! 🎉' : `✅ Bien vu ! ${trouves} / ${a.cibles.length}`; if(trouves===a.cibles.length) fete(); }
       else el.querySelector('.et-score').textContent='❌ Pas ici, regarde encore…'; };
