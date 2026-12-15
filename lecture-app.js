@@ -169,7 +169,8 @@
     if(i >= paras.length) return arreter();
     const p = paras[i]; p.classList.add('en-cours'); p.scrollIntoView({behavior:'smooth', block:'center'});
     const u = new SpeechSynthesisUtterance(texteSans(p));
-    u.lang = 'en-GB'; u.rate = parseFloat(vit.value); if(dialogue) u.pitch = i%2 ? 0.8 : 1.25;
+    const v = voixAnglaise(dialogue ? i%2 : 0), v0 = voixAnglaise(0); u.lang = v ? v.lang : 'en-GB'; if(v) u.voice = v; u.rate = parseFloat(vit.value);
+    if(dialogue && (!v || v===v0)) u.pitch = i%2 ? 0.8 : 1.25;   // une seule voix disponible : on change la hauteur pour distinguer les personnages
     u.onend = () => lire(i+1); u.onerror = () => arreter();
     speechSynthesis.speak(u);
   }

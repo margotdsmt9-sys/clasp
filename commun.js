@@ -1,9 +1,27 @@
 // Prononciation avec la synthèse vocale du navigateur
+// Choisit la voix anglaise la plus naturelle disponible sur l'appareil (voix « neurales » d'Edge, voix Google, voix Apple améliorées…)
+let _voix=[];
+function _chargerVoix(){ if(!('speechSynthesis' in window)) return;
+  const note=v=>{ const n=v.name.toLowerCase(), l=(v.lang||'').toLowerCase().replace('_','-'); let s=0;
+    if(!l.startsWith('en')) return -1;
+    if(/natural|neural|online/.test(n)) s+=60;          // voix neurales Microsoft Edge (Sonia, Ryan, Libby…)
+    if(/premium|enhanced|siri/.test(n)) s+=50;          // voix Apple téléchargées en qualité supérieure
+    if(/^google/.test(n)) s+=40;                        // voix Google de Chrome
+    if(/serena|daniel|kate|martha|arthur|stephanie|oliver|sonia|ryan|libby|maisie|thomas/.test(n)) s+=15;
+    if(/compact|espeak|novelty|albert|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|wobble|superstar|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/.test(n)) s-=80;
+    if(l==='en-gb') s+=20; else if(l==='en-us') s+=10; else if(/en-(ie|au|ca|nz)/.test(l)) s+=6;
+    if(v.localService===false) s+=5;
+    return s; };
+  _voix=speechSynthesis.getVoices().map(v=>[note(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+if('speechSynthesis' in window){ _chargerVoix(); speechSynthesis.addEventListener?.('voiceschanged',_chargerVoix); }
+// rang 0 = la meilleure voix ; rang 1 = une autre voix (pour les dialogues à deux personnages)
+function voixAnglaise(rang=0){ if(!_voix.length) _chargerVoix(); return _voix[Math.min(rang,_voix.length-1)]||null; }
 function parler(texte,vitesse=0.9){
   if(!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(texte);
-  u.lang='en-GB'; u.rate=vitesse;
+  const u=new SpeechSynthesisUtterance(texte), v=voixAnglaise();
+  u.lang=v?v.lang:'en-GB'; if(v) u.voice=v; u.rate=vitesse;
   speechSynthesis.speak(u);
 }
 // Niveau et thème choisis (dans l'adresse : ?niveau=a1&theme=1)
