@@ -29,7 +29,7 @@
     if(d.type==='texte') return (d.simple?`<div class="et-bascule"><button class="actif" data-v="orig">📰 Texte original</button><button data-v="simple">🪜 Version simplifiée</button></div>`:'')+
       `<div class="et-texte${d.poeme?' et-poeme':''}" data-v="orig">${parties(d.parties)}</div>`+
       (d.simple?`<div class="et-texte et-simple" data-v="simple" hidden><p class="et-aide">🪜 Même texte, avec des mots plus simples. Quand tu l'as compris, reviens au texte original !</p>${parties(d.simple)}</div>`:'')+
-      (d.glossaire?`<p class="et-aide">📘 Les mots <span class="et-gloss-ex">soulignés en pointillés</span> sont difficiles : clique dessus pour voir leur explication.</p>`:'');
+''; 
     if(d.type==='galerie') return `<div class="et-galerie">${d.images.map(f=>`<figure><img src="${f.src}" alt="${echap(f.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir">${f.legende?`<figcaption>${echap(f.legende)}</figcaption>`:''}</figure>`).join('')}</div>${d.legende?`<p class="et-aide">${echap(d.legende)}</p>`:''}`;
     if(d.type==='audio') return `<div class="et-audio"><p class="et-audio-titre">🎧 ${echap(d.titre||'Écoute le document')}</p><audio controls preload="metadata" src="${d.src}"></audio>
       <p class="et-aide">${echap(d.legende||'')}</p></div>`+(d.transcription?`<details class="et-original"><summary>📄 Voir le texte (après les activités d'écoute !)</summary><div class="et-texte">${d.transcription.map(p=>`<p>${motsCliquables(p)}</p>`).join('')}</div></details>`:'')+
@@ -280,8 +280,13 @@
         <p><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p></div>`; })();
   z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
   z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });  z.querySelectorAll('.et-bascule button').forEach(b=>b.onclick=()=>{ z.querySelectorAll('.et-bascule button').forEach(x=>x.classList.toggle('actif',x===b)); z.querySelectorAll('.et-doc .et-texte').forEach(t=>t.hidden=t.dataset.v!==b.dataset.v); });
-  const G = D.doc.glossaire; if(G){ const cles=Object.keys(G).map(k=>k.toLowerCase());
-    z.querySelectorAll('.et-doc .et-texte[data-v=orig] .et-w').forEach(w=>{ const m=nmot(w.textContent); if(cles.some(k=>k===m||m.startsWith(k)&&m.length-k.length<=3)) w.classList.add('et-gloss'); }); }
+  // Mots difficiles : glossaire du document + mots du vocabulaire du document (une seule forme, un seul mot)
+  const G = Object.assign({}, D.doc.glossaire||{});
+  (T.vocab[D.vocab]||[]).forEach(([en,fr])=>en.split('/').forEach(x=>{ const k=x.toLowerCase().replace(/\(.*?\)/g,'').replace(/^\s*(to|a|an|the)\s+/,'').trim(); if(k && !/\s/.test(k) && k.length>2 && !G[k]) G[k]=fr; }));
+  D.doc.glossaire = G;
+  if(Object.keys(G).length){ const cles=Object.keys(G).map(k=>k.toLowerCase());
+    let n=0; z.querySelectorAll('.et-doc .et-w').forEach(w=>{ if(w.closest('.et-simple')) return; const m=nmot(w.textContent); const k=Object.keys(G).find(k=>{ k=k.toLowerCase(); return k===m||m.startsWith(k)&&m.length-k.length<=3; }); if(k){ w.classList.add('et-gloss'); w.dataset.def=G[k]; n++; } });
+    if(n) z.querySelector('#et-doc h2').insertAdjacentHTML('afterend','<p class="et-aide">📘 Passe la souris sur les mots <span class="et-gloss-ex">soulignés en pointillés</span> pour voir leur traduction. Clique sur n\'importe quel mot pour l\'écouter et le traduire.</p>'); }
 })();
 
 // ===== Clic sur un mot du document : traduction (si connue), ajout au carnet, fiche de grammaire =====
@@ -301,6 +306,21 @@
     for(const g of Object.values(T.vocab||{})) for(const [en,fr] of g){ if(en.split('/').map(base).some(x=>x===m || x===m.replace(/s$/,''))) return fr; }
     return '';
   }
+  // Sinon : petit dictionnaire du site (dico.js), puis traduction en ligne
+  function dico(mot){
+    if(typeof DICO==='undefined') return '';
+    const m = mot.toLowerCase().replace(/’/g,"'");
+    const essais = [m, m.replace(/'s$/,''), m.replace(/s$/,''), m.replace(/es$/,''), m.replace(/ies$/,'y'), m.replace(/ed$/,''), m.replace(/d$/,''), m.replace(/ing$/,''), m.replace(/ing$/,'e'), m.replace(/ly$/,'')];
+    for(const e of essais) if(e && DICO[e]) return DICO[e];
+    return '';
+  }
+  async function enLigne(texte){
+    const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 6000);
+    try{ const r = await fetch('https://api.mymemory.translated.net/get?langpair=en|fr&q='+encodeURIComponent(texte), {signal:ctrl.signal});
+      const j = await r.json(); const tr = (j && j.responseData && j.responseData.translatedText) || '';
+      if(!tr || /MYMEMORY|QUERY LENGTH|INVALID/i.test(tr) || tr.toLowerCase()===texte.toLowerCase()) return '';
+      return tr; }catch(e){ return ''; } finally{ clearTimeout(t); }
+  }
   // Phrase qui contient le mot cliqué
   function phraseDe(span){
     const p = span.closest('p,li,.et-carte') || span.parentElement, t = p.textContent;
@@ -315,11 +335,11 @@
   zone.addEventListener('click', e=>{
     const s = e.target.closest('.et-w'); if(!s) return;
     e.stopPropagation(); fermer(); s.classList.add('gv-choisi');
-    const mot = s.textContent.replace(/^[’']+|[’']+$/g,''), phrase = phraseDe(s), fr = traduction(mot);
+    const mot = s.textContent.replace(/^[’']+|[’']+$/g,''), phrase = phraseDe(s); let fr = traduction(mot) || dico(mot); const attendre = !fr;
     const gram = (typeof GRAMMAIRE_VOLANTE!=='undefined') ? GRAMMAIRE_VOLANTE.boutons(mot, phrase, NIV) : '';
     const dansCarnet = typeof CARNET!=='undefined' && CARNET.a(mot);
     bulle = document.createElement('div'); bulle.className = 'gv-bulle';
-    bulle.innerHTML = `<span class="gv-mot">${echapG(mot)}</span>${fr?`<span class="gv-fr">${echapG(fr)}</span>`:''}
+    bulle.innerHTML = `<span class="gv-mot">${echapG(mot)}</span>${fr?`<span class="gv-fr">${echapG(fr)}</span>`:'<span class="gv-fr gv-attente">Traduction…</span>'}
       <div class="gv-actions"><button type="button" class="gv-act" data-x="ecoute">🔊</button>${typeof CARNET!=='undefined'?(dansCarnet?'<span class="gv-ok">✓ Déjà dans ton carnet</span>':'<button type="button" class="gv-act" data-x="carnet">＋ Carnet</button>'):''}</div>
       ${gram?`<div>${gram}</div>`:'<span class="gv-sans">Pas de fiche de grammaire pour ce mot.</span>'}`;
     document.body.appendChild(bulle);
@@ -328,6 +348,8 @@
     bulle.style.top = (r.bottom + scrollY + 6) + 'px';
     bulle.addEventListener('click', ev=>ev.stopPropagation());
     bulle.querySelector('[data-x=ecoute]').onclick = () => parler(mot);
+    if(attendre){ const b=bulle; enLigne(mot).then(tr=>{ if(bulle!==b) return; fr=tr; const z=b.querySelector('.gv-attente');
+      if(z) z.outerHTML = tr ? `<span class="gv-fr">${echapG(tr)}</span>` : `<span class="gv-fr"><a href="https://www.wordreference.com/enfr/${encodeURIComponent(mot.toLowerCase())}" target="_blank" rel="noopener">Voir la traduction sur WordReference ↗</a></span>`; }); }
     const bc = bulle.querySelector('[data-x=carnet]');
     if(bc) bc.onclick = () => { CARNET.ajouter({mot, fr, phrase, texte:DOC_TITRE, lien:location.pathname.split('/').pop()+location.search}); bc.outerHTML = `<span class="gv-ok">✓ Ajouté au carnet${fr?'':' : complète la traduction dans ton carnet'}</span>`; };
   });
