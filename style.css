@@ -449,3 +449,7 @@ h1{font-weight:650}h2{font-weight:600}
   .accueil-hero::before{background:linear-gradient(180deg,rgba(255,250,242,.93) 0%,rgba(255,250,242,.85) 60%,rgba(255,250,242,.4) 100%)}
   .hero-txt{padding:1.5rem}.hero-txt h1{font-size:2.1rem}.decouvre-img{flex-basis:32%}}
 .decouvre-pourquoi{font-style:normal;font-weight:700;color:var(--theme,#5a3a26)}
+.wotd-ecoute{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:14px;background:rgba(255,246,224,.7);border:1px dashed #c9a24f;font-size:.88rem}
+.wotd-ecoute[hidden]{display:none}
+.wotd-ecoute .btn{padding:.35rem .8rem;font-size:.85rem}
+.wotd-ecoute span{flex-basis:100%}.wotd-ecoute .btn{margin:0!important}

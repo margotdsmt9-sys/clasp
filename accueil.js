@@ -74,16 +74,19 @@ const MOTS_DU_JOUR = [
     <p class="wotd-fr" hidden>🇫🇷 ${fr}</p>
     <p class="wotd-ex">“${ex}”<button class="ecouter" title="Écouter la phrase" aria-label="Écouter la phrase">🔊</button></p>
     <div class="wotd-defi"><label for="wotd-phrase">✍️ <strong>Mini-défi :</strong> écris ta propre phrase avec « ${mot} »</label>
-      <div class="wotd-ligne"><input id="wotd-phrase" type="text" autocomplete="off" placeholder="My sentence..."><button class="btn" type="button">Valider</button></div><p class="wotd-retour" aria-live="polite"></p></div>`;
+      <div class="wotd-ligne"><input id="wotd-phrase" type="text" autocomplete="off" placeholder="My sentence..."><button class="btn" type="button">Valider</button></div><p class="wotd-retour" aria-live="polite"></p>
+      <div class="wotd-ecoute" hidden><span>Écoute ta phrase, puis répète-la à voix haute :</span><button class="btn btn-clair" type="button" data-v="0.9">🔊 Écouter</button><button class="btn btn-clair" type="button" data-v="0.6">🐢 Plus lentement</button></div></div>`;
   const b=z.querySelectorAll('.ecouter'); b[0].onclick=()=>parler(mot); b[1].onclick=()=>parler(ex);
   const dv=z.querySelector('.wotd-devine'), frp=z.querySelector('.wotd-fr'); dv.onclick=()=>{frp.hidden=false; dv.remove();};
   const inp=z.querySelector('#wotd-phrase'), ret=z.querySelector('.wotd-retour'), cle='clasp-defi-'+jour;
   const verif=()=>{ const t=inp.value.trim(), racine=mot.split(' ')[0].toLowerCase().slice(0,Math.max(4,mot.length-2));
     if(t.split(/\s+/).length<4){ ret.textContent='Écris une phrase d\'au moins 4 mots.'; ret.className='wotd-retour ko'; return; }
     if(!t.toLowerCase().includes(racine)){ ret.textContent=`N'oublie pas d'utiliser « ${mot} » dans ta phrase !`; ret.className='wotd-retour ko'; return; }
-    ret.textContent='✅ Bravo, défi du jour réussi ! Lis ta phrase à voix haute pour t\'entraîner.'; ret.className='wotd-retour ok'; ecrireLS(cle,t); confettis(); };
+    ret.textContent='✅ Bravo, défi du jour réussi !'; ret.className='wotd-retour ok'; ecrireLS(cle,t); ec.hidden=false; confettis(); };
+  const ec=z.querySelector('.wotd-ecoute'); ec.querySelectorAll('button').forEach(b=>b.onclick=()=>parler(inp.value.trim(),+b.dataset.v));
+  inp.addEventListener('input',()=>{ ec.hidden=true; });
   z.querySelector('.wotd-defi .btn').onclick=verif; inp.onkeydown=e=>{ if(e.key==='Enter') verif(); };
-  if(lireLS(cle)){ inp.value=lireLS(cle); ret.textContent='✅ Défi du jour déjà réussi.'; ret.className='wotd-retour ok'; }
+  if(lireLS(cle)){ inp.value=lireLS(cle); ret.textContent='✅ Défi du jour déjà réussi.'; ret.className='wotd-retour ok'; ec.hidden=false; }
 })();
 
 // --- Bandeau d'accueil + bouton « Reprendre où j'en étais » ---

@@ -1,9 +1,9 @@
 // Prononciation avec la synthèse vocale du navigateur
-function parler(texte){
+function parler(texte,vitesse=0.9){
   if(!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(texte);
-  u.lang='en-GB'; u.rate=0.9;
+  u.lang='en-GB'; u.rate=vitesse;
   speechSynthesis.speak(u);
 }
 // Niveau et thème choisis (dans l'adresse : ?niveau=a1&theme=1)
