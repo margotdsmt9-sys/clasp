@@ -6,7 +6,7 @@ ETUDES["a1-1"] = {
   creatures: {
     titre: "Halloween creatures",
     icone: "👻",
-    intro: "Six images pour entrer dans le thème. Qui sont ces créatures ? Comment sont-elles ? Que savent-elles faire ?",
+    intro: "Six images pour entrer dans le thème. Qui sont ces créatures ? Comment sont-elles ? Que savent-elles faire ? 🐈‍⬛ Fun fact #1 : Black cats are Halloween stars! In the Middle Ages, people believed black cats had magical powers or were witches in disguise.",
     vocab: "👻 Doc 1 · Creatures",
     doc: { type:"galerie", images:[
       {src:"documents/halloween/witch.jpg", alt:"Une sorcière sur un balai", legende:"1"},
@@ -63,7 +63,7 @@ ETUDES["a1-1"] = {
   fear: {
     titre: "A world of fear",
     icone: "🌧️",
-    intro: "Un dialogue d'Halloween à écouter. Il pleut, il fait nuit… Où sont les personnages, et que se passe-t-il ?",
+    intro: "Un dialogue d'Halloween à écouter. Il pleut, il fait nuit… Où sont les personnages, et que se passe-t-il ? 🗽 Fun fact #2 : The world's largest Halloween parade is in New York! Over 50,000 people dress up and march through the streets every October 31st.",
     vocab: "🌧️ Doc 2 · A world of fear",
     doc: { type:"audio", titre:"Halloween dialogue", src:"documents/halloween/halloween-dialogue.mp3",
       legende:"Écoute d'abord sans rien noter. Ensuite, réécoute en cherchant : Who? Where? When? What?",
@@ -100,6 +100,17 @@ ETUDES["a1-1"] = {
           {p:"The spider is ___ the chair.", a:"sous", r:["under"], e:"sous = under."},
           {p:"The pumpkin is ___ the table.", a:"sur", r:["on"], e:"sur = on."} ]}
       ]},
+      { titre:"Homework: identify the animal!", icone:"🦉", activites: [
+        { type:"image", titre:"1. What is it?", consigne:"Choisis un mot, puis clique sur le bon animal dans l'image.", src:"documents/halloween/animals.jpg", alt:"Six animaux d'Halloween : un corbeau, des chiens, un chat noir, une chouette, une chauve-souris, un loup", cibles:[
+          {nom:"a crow", zone:[0,0,17,100]},{nom:"dogs", zone:[17,0,33,100]},{nom:"a black cat", zone:[33,0,53,100]},{nom:"an owl", zone:[53,0,67,100]},{nom:"a bat", zone:[67,0,85,100]},{nom:"a wolf", zone:[85,0,100,100]} ]},
+        { type:"relie", titre:"2. What sound does it make?", consigne:"Relie chaque animal au bruit qu'il fait.", paires:[
+          ["a wolf","to howl (hurler)"],["a dog","to bark (aboyer)"],["an angry dog","to growl (grogner)"],["an owl","to hoot (hululer)"],["a cat","to meow (miauler)"],["a crow","to caw (croasser)"],["a bat","to screech (pousser un cri aigu)"] ]},
+        { type:"questions", titre:"3. Associate the words with the animals", consigne:"Avec ces mots, décris chaque animal : strange, wild, stray, menacing, ferocious, dangerous, noisy, mad, tiny, curious, weird, aggressive.", items:[
+          {q:"The wolf is…", r:"Proposition : The wolf is wild, ferocious and dangerous."},
+          {q:"The black cat is…", r:"Proposition : The black cat is curious, strange (and sometimes a stray cat)."},
+          {q:"The dogs are…", r:"Proposition : The dogs are menacing, aggressive and noisy."},
+          {q:"The bat is…", r:"Proposition : The bat is tiny, weird and noisy."} ]}
+      ]},
       { titre:"Intermediate task: write a little story", icone:"🖊️", activites: [
         { type:"redaction", titre:"A scary Halloween night", consigne:"Tâche intermédiaire : écris une petite histoire d'Halloween (à deux en classe, seul ici). N'oublie pas : Who? Where? When? What?", sujet:"Write a little Halloween story. Say who the characters are, where and when it happens, what the weather is like and where the monsters are.", mots:"50 à 80 mots",
           amorces:["It's the 31st of October…","It's dark and stormy…","There is a haunted house…","Behind the door, there is…","A ghost can…","Suddenly,…"],
@@ -116,7 +127,7 @@ ETUDES["a1-1"] = {
   origins: {
     titre: "The Origins and Symbols of Halloween",
     icone: "🔥",
-    intro: "D'où vient Halloween ? Un texte sur la fête celte de Samhain, les navets, les citrouilles et le « souling ».",
+    intro: "D'où vient Halloween ? Un texte sur la fête celte de Samhain, les navets, les citrouilles et le « souling ». 🍫 Fun fact #3 : The most popular Halloween candy is… Reese's! Every year, millions of peanut butter cups are sold around October 31st.",
     vocab: "🔥 Doc 3 · The origins",
     doc: { type:"texte", parties: [
       {h:"The Origins and Symbols of Halloween"},
@@ -205,12 +216,13 @@ ETUDES["a1-1"] = {
   today: {
     titre: "Halloween costumes: then and now",
     icone: "🎭",
-    intro: "Deux photos, deux époques. Les costumes d'Halloween d'aujourd'hui sont-ils aussi effrayants qu'avant ?",
+    intro: "Deux photos, deux époques. Les costumes d'Halloween d'aujourd'hui sont-ils aussi effrayants qu'avant ? 🎃 Fun fact #4 : The world record for the heaviest pumpkin is over 1,200 kg! That's heavier than a small car. It was grown in Italy in 2021!",
     vocab: "🎭 Doc 4 · Then and now",
     doc: { type:"texte", parties: [
       {p:"Halloween costumes from the first half of the 20th century were terrifying. People often opted for more morbid, serious costumes than the pop culture-inspired ones of today."} ],
       figures:[
         {src:"documents/halloween/costumes-today.jpg", alt:"Des enfants déguisés aujourd'hui devant une maison décorée : astronaute, citrouille, sorcière, squelette…", legende:"Photo 1 : Halloween costumes today"},
+        {src:"documents/halloween/costumes-collage.jpg", alt:"Quatre photos de costumes : deux anciennes en noir et blanc (des masques effrayants, des fantômes dans une voiture) et deux récentes en couleur (des enfants déguisés qui ramassent des bonbons, des adultes déguisés en prisonniers et en lapin)", legende:"Photos 3 à 6 : more Halloween costumes, then and now"},
         {src:"documents/halloween/costume-1905.jpg", alt:"Photo en noir et blanc de 1905 : une personne déguisée en fantôme dans une école de campagne", legende:"Photo 2 : a person wearing a ghost costume in a rural schoolhouse, 1905"} ],
       source:{ texte:"Cerini, CNN (20/10/2020), « Halloween costumes : then and now »" },
       glossaire: { "terrifying":"terrifiant", "opted":"opted for = ont choisi", "morbid":"morbide, qui fait penser à la mort", "serious":"sérieux", "inspired":"inspiré de", "century":"le siècle" } },
@@ -219,7 +231,10 @@ ETUDES["a1-1"] = {
         { type:"questions", titre:"1. Look! Describe the pictures", consigne:"Regarde les deux photos sous le texte et décris-les.", items:[
           {q:"Describe photo 1.", r:"Proposition : In photo 1, there are seven children in front of a house. They are wearing colourful costumes: an astronaut, a pumpkin, a witch, a skeleton… They look happy. There are pumpkins and spiders."},
           {q:"Describe photo 2.", r:"Proposition : Photo 2 is an old black and white photo (1905). There is a person in a white ghost costume with a scary mask. There is a pumpkin and plants. It's dark and eerie."} ]},
-        { type:"qcm", titre:"2. Then or now?", consigne:"Ces phrases parlent-elles de la photo de 1905 (then) ou d'aujourd'hui (now) ?", items:[
+        { type:"classe", titre:"2. Halloween then or Halloween today?", consigne:"Range ces adjectifs : décrivent-ils plutôt Halloween autrefois (then) ou aujourd'hui (now) ?", categories:["Then","Now"], items:[
+          ["scary",0],["frightening",0],["terrifying",0],["morbid",0],["serious",0],
+          ["friendly",1],["amusing",1],["family-oriented",1],["fun",1],["colourful",1] ]},
+        { type:"qcm", titre:"3. Then or now?", consigne:"Ces phrases parlent-elles de la photo de 1905 (then) ou d'aujourd'hui (now) ?", items:[
           {q:"The costumes are colourful.", c:["Then","Now"], r:1, e:"Photo 1 : les costumes sont colorés."},
           {q:"The costume is morbid and serious.", c:["Then","Now"], r:0, e:"« People often opted for more morbid, serious costumes »"},
           {q:"The costumes are inspired by pop culture (films, cartoons).", c:["Then","Now"], r:1, e:"« the pop culture-inspired ones of today »"},
@@ -270,23 +285,42 @@ ETUDES["a1-1"] = {
 
   // ---------- Séance 5 : Pop-culture monsters + tâche finale ----------
   monsters: {
-    titre: "Monster body parts",
+    titre: "Pop-culture monsters",
     icone: "🦴",
-    intro: "Un squelette et un loup-garou pour revoir les parties du corps… et préparer ton propre monstre pour le concours !",
-    vocab: "🦴 Doc 5 · Body parts",
-    doc: { type:"image", src:"documents/halloween/body-parts.jpg", alt:"Un squelette et un loup-garou avec le nom des parties du corps : head/skull, eyes, elbow, fingers, mouth, knee, foot, leg, arm, shoulder ; ears, nose/muzzle, eyebrows, teeth, fur, chest/torso, stomach/belly, tail, nails/claws, paw/foot", legende:"What are those body parts?" },
+    intro: "Les monstres de la pop culture : décris-les, revois les parties du corps… et prépare ton propre monstre pour le concours ! 😱 Fun fact #5 : Some people have a fear of Halloween. It's called Samhainophobia, and yes, it's a real phobia!",
+    vocab: "🦴 Doc 5 · Pop-culture monsters",
+    doc: { type:"image", src:"documents/halloween/pop-monsters.jpg", alt:"Huit monstres dessinés : un gobelin avec un couteau, un squelette, une sorcière sur son balai avec un chat noir, un fantôme, un zombie, un loup-garou, une momie et un vampire", legende:"Pop-culture costumes? Look! Describe the different monsters.",
+      figures:[{src:"documents/halloween/body-parts.jpg", alt:"Un squelette et un loup-garou avec le nom des parties du corps : head/skull, eyes, elbow, fingers, mouth, knee, foot, leg, arm, shoulder ; ears, nose/muzzle, eyebrows, teeth, fur, chest/torso, stomach/belly, tail, nails/claws, paw/foot", legende:"What are those body parts?"}] },
     etapes: [
-      { titre:"Body parts", icone:"🔍", activites: [
+      { titre:"Look! Describe the different monsters", icone:"🔍", activites: [
+        { type:"questions", titre:"1. Pop-culture costumes?", consigne:"Quels monstres connais-tu grâce aux films, aux séries ou aux dessins animés ?", items:[
+          {q:"Which monsters can you see? Do you know them from films or cartoons?", r:"Proposition : I can see a goblin, a skeleton, a witch, a ghost, a zombie, a werewolf, a mummy and a vampire. I know Dracula (a vampire) and the zombies from films."} ]},
+        { type:"relie", titre:"2. Who is it?", consigne:"Relie chaque description au bon monstre de l'image.", paires:[
+          ["He's small and green. He's got pointy ears and a knife.","a goblin"],
+          ["He's white and bony. He hasn't got any skin.","a skeleton"],
+          ["She's got a pointy purple hat and a broom. Her cat is black.","a witch"],
+          ["It's pale and it can fly through walls.","a ghost"],
+          ["He's green, his clothes are old and he's slow.","a zombie"],
+          ["He's hairy, he's got a long muzzle and sharp teeth.","a werewolf"],
+          ["She's covered with white bandages.","a mummy"],
+          ["He's got purple skin, fangs and an orange and black cape.","a vampire"] ]}
+      ]},
+      { titre:"Body parts", icone:"🦴", activites: [
         { type:"relie", titre:"1. The skeleton", consigne:"Relie chaque partie du corps à sa traduction.", paires:[
           ["the skull","le crâne"],["the elbow","le coude"],["the fingers","les doigts"],["the knee","le genou"],["the shoulder","l'épaule"],["the leg","la jambe"],["the arm","le bras"],["the foot (the feet)","le pied (les pieds)"] ]},
         { type:"relie", titre:"2. The werewolf", consigne:"Relie chaque partie du corps du loup-garou à sa traduction.", paires:[
           ["the muzzle","le museau"],["the eyebrows","les sourcils"],["the fur","la fourrure"],["the belly","le ventre"],["the tail","la queue"],["the claws","les griffes"],["the paws","les pattes"],["the teeth (a tooth)","les dents (une dent)"] ]}
       ]},
       { titre:"Describe and compare", icone:"🧟", activites: [
-        { type:"classe", titre:"1. Skeleton or werewolf?", consigne:"Range chaque phrase : parle-t-elle du squelette ou du loup-garou ?", categories:["The skeleton","The werewolf"], items:[
+        { type:"trous", titre:"1. Explain what the monsters CAN do", consigne:"Regarde l'image des monstres et complète avec can ou can't.", items:[
+          {p:"The witch ___ fly on her broom.", a:"capacité", r:["can"], e:"can + base verbale."},
+          {p:"The ghost ___ walk through walls.", a:"capacité", r:["can"], e:"can + base verbale."},
+          {p:"The mummy ___ run fast: she's covered with bandages!", a:"incapacité", r:["can't","cannot"], e:"can't + base verbale."},
+          {p:"The goblin ___ fight with his knife.", a:"capacité", r:["can"], e:"can + base verbale."} ]},
+        { type:"classe", titre:"2. Skeleton or werewolf?", consigne:"Range chaque phrase : parle-t-elle du squelette ou du loup-garou ?", categories:["The skeleton","The werewolf"], items:[
           ["He's got a big round skull.",0],["He is bony.",0],["He hasn't got any fur.",0],["He is white.",0],
           ["He's got sharp claws.",1],["He's got a long tail.",1],["He is hairy.",1],["He's got a long muzzle and sharp teeth.",1] ]},
-        { type:"trous", titre:"2. What can they do? Compare them!", consigne:"Complète avec can / can't ou un comparatif.", items:[
+        { type:"trous", titre:"3. What can they do? Compare them!", consigne:"Complète avec can / can't ou un comparatif.", items:[
           {p:"The werewolf ___ bite with his sharp teeth.", a:"capacité", r:["can"], e:"can + base verbale."},
           {p:"The skeleton ___ eat: he hasn't got a stomach!", a:"incapacité", r:["can't","cannot"], e:"Impossible → can't."},
           {p:"The werewolf is ___ than the skeleton.", a:"hairy", r:["hairier"], e:"hairy → hairier."},
