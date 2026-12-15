@@ -476,3 +476,9 @@ h1{font-weight:650}h2{font-weight:600}
 .rev-fr{font-size:1.6rem;font-weight:700;margin:.3rem 0}
 #rev-in{font:inherit;font-size:1.1rem;padding:.5rem .8rem;border-radius:10px;border:1px solid var(--bord);min-width:220px}
 .rev-ok{color:#2f6b3a;font-size:1.1rem}.rev-ko{color:#b3382b;font-size:1.1rem}
+
+/* Mes réponses */
+.mr-bloc .mr-btns{display:flex;flex-wrap:wrap;gap:.5rem}
+.mr-chapitre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:.6rem 0 1rem;padding:.7rem 1rem;border-radius:14px;background:rgba(255,255,255,.6);border:1px dashed var(--bord);color:var(--texte-doux)}
+.mr-chapitre.fini{border-style:solid;background:rgba(255,255,255,.85);color:inherit}
+.mr-chapitre .mr-btns{display:flex;gap:.5rem}
