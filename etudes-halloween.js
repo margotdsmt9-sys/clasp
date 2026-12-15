@@ -66,10 +66,13 @@ ETUDES["a1-1"] = {
     intro: "Un dialogue d'Halloween à écouter. Il pleut, il fait nuit… Où sont les personnages, et que se passe-t-il ? 🗽 Fun fact #2 : The world's largest Halloween parade is in New York! Over 50,000 people dress up and march through the streets every October 31st.",
     vocab: "🌧️ Doc 2 · A world of fear",
     doc: { type:"audio", titre:"Halloween dialogue", src:"documents/halloween/halloween-dialogue.mp3",
-      legende:"Écoute d'abord sans rien noter. Ensuite, réécoute en cherchant : Who? Where? When? What?",
-      images:[
-        {src:"documents/halloween/prepositions.jpg", alt:"Six images pour les prépositions de lieu : behind, above, in front of, next to, under, on", legende:"Fiche récap : les prépositions de lieu"},
-        {src:"documents/halloween/weather-cast.jpg", alt:"Weather cast : stormy, rainy, cloudy, windy, foggy, eerie, cold, damp, dark, misty", legende:"Fiche récap : Weather cast"} ] },
+      legende:"Écoute d'abord sans rien noter. Ensuite, réécoute en cherchant : Who? Where? When? What? Le texte du dialogue est caché sous le lecteur : ne l'ouvre qu'à la fin !",
+      transcription:[
+        "— Hey Mark, are you sure about going to this manor? There is a full moon and I can hear thunder in the distance. Creepy.",
+        "— It's alright. Don't worry. We are not going to go inside the manor, simply in front of it to take a picture for my blog.",
+        "— I trust you.",
+        "— Wait. What's behind that tree? I think it's a ghost. I can't be certain because it's raining now.",
+        "— Let's just leave. I'm not feeling good." ] },
     etapes: [
       { titre:"Before listening", icone:"🔮", activites: [
         { type:"questions", titre:"1. Listen! Reactions?", consigne:"Écoute les premières secondes : quels bruits entends-tu ? Qu'est-ce que ça t'évoque ?", items:[
@@ -77,10 +80,19 @@ ETUDES["a1-1"] = {
       ]},
       { titre:"Listening", icone:"🎧", activites: [
         { type:"questions", titre:"1. Who? Where? When? What?", consigne:"Écoute le dialogue et prends des notes : qui parle, où, quand, et que se passe-t-il ?", items:[
-          {q:"Who is speaking?"},{q:"Where are they?"},{q:"When is it?"},{q:"What happens?"} ]}
+          {q:"Who is speaking?", r:"Mark and his friend (a girl)."},
+          {q:"Where are they?", r:"Near a manor (they want to go in front of the manor), next to a tree."},
+          {q:"When is it?", r:"At night: there is a full moon (maybe on Halloween night!)."},
+          {q:"What happens?", r:"Mark wants to take a picture of the manor for his blog. There is thunder and it's raining. They see something behind a tree: maybe a ghost! His friend is scared and wants to leave."} ]},
+        { type:"qcm", titre:"2. True or false?", consigne:"Réécoute le dialogue et réponds.", items:[
+          {q:"What can she hear in the distance?", c:["A wolf","Thunder","The wind","A car"], r:1, e:"« I can hear thunder in the distance. »"},
+          {q:"They are going inside the manor.", c:["True","False"], r:1, e:"False: « We are not going to go inside the manor, simply in front of it to take a picture for my blog. »"},
+          {q:"The ghost is…", c:["in front of the tree","behind the tree","next to the tree","next to the manor"], r:1, e:"« What's behind that tree? I think it's a ghost. »"},
+          {q:"Mark is sure it's a ghost.", c:["True","False"], r:1, e:"False: « I think it's a ghost. I can't be certain because it's raining now. »"},
+          {q:"What's the weather like at the end?", c:["It's sunny.","It's raining.","It's snowing."], r:1, e:"« it's raining now »"} ]}
       ]},
       { titre:"The weather", icone:"⛈️", activites: [
-        { type:"relie", titre:"1. Weather cast", consigne:"Relie chaque mot de la météo à sa traduction (regarde la fiche Weather cast sous le document).", paires:[
+        { type:"relie", titre:"1. Weather cast", fiche:{src:"documents/halloween/weather-cast.jpg", alt:"Fiche Weather cast", legende:"Fiche récap : Weather cast"}, consigne:"Relie chaque mot de la météo à sa traduction (aide-toi de la fiche Weather cast).", paires:[
           ["stormy","orageux"],["rainy","pluvieux"],["cloudy","nuageux"],["windy","venteux"],["foggy","brumeux (brouillard)"],["eerie","inquiétant, sinistre"],["cold","froid"],["damp","humide"],["dark","sombre"],["misty","brumeux (légère brume)"] ]},
         { type:"qcm", titre:"2. What's the weather like?", consigne:"Choisis la bonne phrase.", items:[
           {q:"🌧️", c:["It's raining. / It's rainy.","It's sunny.","It's windy."], r:0, e:"rain = la pluie → It's raining / It's rainy."},
@@ -90,7 +102,7 @@ ETUDES["a1-1"] = {
       ]},
       { titre:"Grammar: where is the spider?", icone:"✏️", activites: [
         { type:"grammaire", titre:"La leçon", ids:["g-thereis"] },
-        { type:"relie", titre:"1. Prepositions of place", consigne:"Relie chaque préposition à sa traduction (regarde la fiche des prépositions).", paires:[
+        { type:"relie", titre:"1. Prepositions of place", fiche:{src:"documents/halloween/prepositions.jpg", alt:"Fiche récap des prépositions de lieu", legende:"Fiche récap : les prépositions de lieu"}, consigne:"Relie chaque préposition à sa traduction (aide-toi de la fiche).", paires:[
           ["behind","derrière"],["above","au-dessus de"],["in front of","devant"],["next to","à côté de"],["under","sous"],["on","sur"],["in","dans"] ]},
         { type:"trous", titre:"2. Where is it?", consigne:"Regarde la fiche des prépositions et complète.", items:[
           {p:"The haunted manor is ___ the boy.", a:"derrière", r:["behind"], e:"derrière = behind."},
