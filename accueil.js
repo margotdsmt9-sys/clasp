@@ -120,14 +120,39 @@ const MOTS_DU_JOUR = [
 })();
 
 // --- À découvrir : le thème à la une et la dernière lecture ajoutée ---
-const A_LA_UNE = { niveau:'b1', theme:'2' };   // thème mis en avant sur l'accueil (à changer quand on veut)
+// Thème à la une : il change tout seul selon la saison et les fêtes (dates au format mois-jour, du / au inclus).
+// Pour forcer un thème, écrire par exemple : const A_LA_UNE_FORCE = { niveau:'b1', theme:'2', pourquoi:'…' };
+const A_LA_UNE_FORCE = null;
+const CALENDRIER_UNE = [
+  { du:'10-01', au:'11-07', niveau:'a1', theme:'1', pourquoi:"🎃 Halloween approche : trick or treat ?" },
+  { du:'11-08', au:'11-30', niveau:'b1', theme:'2', pourquoi:"🍂 Novembre, la saison des mystères : plonge dans l'histoire des sorcières de Salem." },
+  { du:'12-01', au:'01-09', niveau:'a1', theme:'2', pourquoi:"🎄 En Australie, Noël se fête en plein été, à la plage !" },
+  { du:'01-10', au:'02-05', niveau:'a1', theme:'2', pourquoi:"🇦🇺 Le 26 janvier, c'est Australia Day, la fête nationale australienne." },
+  { du:'02-06', au:'04-15', niveau:'b1', theme:'1', pourquoi:"🧭 En mars 2022, on a retrouvé l'épave de l'Endurance au fond de la mer de Weddell." },
+  { du:'04-16', au:'05-31', niveau:'b1', theme:'2', pourquoi:"⚖️ Au printemps 1692, les procès de Salem battaient leur plein." },
+  { du:'06-01', au:'07-10', niveau:'a1', theme:'3', pourquoi:"🪶 Le 21 juin, le Canada célèbre la Journée nationale des peuples autochtones." },
+  { du:'07-11', au:'08-31', niveau:'b1', theme:'1', pourquoi:"🧭 C'est l'été, la saison des voyages et des grandes expéditions." },
+  { du:'09-01', au:'09-14', niveau:'a1', theme:'1', pourquoi:"✏️ C'est la rentrée : on commence en douceur avec le premier thème." },
+  { du:'09-15', au:'09-30', niveau:'a1', theme:'3', pourquoi:"🪶 Le 30 septembre, le Canada observe la Journée de la vérité et de la réconciliation." }
+];
+function themeALaUne(d=new Date()){
+  if(A_LA_UNE_FORCE) return A_LA_UNE_FORCE;
+  const md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const dans=e=> e.du<=e.au ? (md>=e.du && md<=e.au) : (md>=e.du || md<=e.au);   // une période peut passer le 1er janvier
+  const e=CALENDRIER_UNE.find(x=>dans(x) && COURS[x.niveau] && COURS[x.niveau][x.theme] && !themeVide(COURS[x.niveau][x.theme]));
+  if(e) return e;
+  // Sinon : un thème différent chaque semaine
+  const tous=Object.keys(NIVEAUX).flatMap(k=>themesTries(k).map(([t])=>({niveau:k,theme:t,pourquoi:''})));
+  return tous[Math.floor(d.getTime()/6048e5)%tous.length];
+}
+const A_LA_UNE = themeALaUne();
 (function(){
   const z=document.getElementById('decouvrir'); if(!z) return;
   const cartes=[];
   const T=COURS[A_LA_UNE.niveau]&&COURS[A_LA_UNE.niveau][A_LA_UNE.theme], st=STYLES_THEMES[A_LA_UNE.niveau+'-'+A_LA_UNE.theme]||{};
   if(T) cartes.push(`<a class="carte decouvre" href="${lien('documents.html',A_LA_UNE.niveau,A_LA_UNE.theme)}" style="--theme:${st.couleur||'var(--brun)'}">
     <span class="decouvre-img" style="background-image:url('${st.banniere||''}')"></span>
-    <span class="decouvre-txt"><span class="decouvre-tag">🎯 Thème à la une · ${NIVEAUX[A_LA_UNE.niveau].nom}</span><strong>${T.titre.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}</strong><span>${(T.documents||[]).length} documents à étudier, du vocabulaire, de la grammaire et des quiz.</span></span></a>`);
+    <span class="decouvre-txt"><span class="decouvre-tag">🎯 Thème à la une · ${NIVEAUX[A_LA_UNE.niveau].nom}</span><strong>${T.titre.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'')}</strong><span>${A_LA_UNE.pourquoi?`<em class="decouvre-pourquoi">${A_LA_UNE.pourquoi}</em><br>`:''}${(T.documents||[]).length?`${(T.documents||[]).length} documents à étudier, du vocabulaire, de la grammaire et des quiz.`:'Du vocabulaire, de la grammaire, des exercices et des quiz.'}</span></span></a>`);
   if(typeof LECTURES!=='undefined'){ const niv=Object.keys(LECTURES).filter(k=>LECTURES[k].length && themesTries(k).length).pop(), L=LECTURES[niv][LECTURES[niv].length-1];
     if(L) cartes.push(`<a class="carte decouvre decouvre-lecture" href="lecture.html?niveau=${niv}&texte=${L.id}">
       <span class="decouvre-ico">📖</span>

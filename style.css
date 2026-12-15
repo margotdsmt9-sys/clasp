@@ -448,3 +448,4 @@ h1{font-weight:650}h2{font-weight:600}
 @media(max-width:760px){.accueil-duo{grid-template-columns:1fr}.accueil-hero{min-height:340px;background-position:70% center}
   .accueil-hero::before{background:linear-gradient(180deg,rgba(255,250,242,.93) 0%,rgba(255,250,242,.85) 60%,rgba(255,250,242,.4) 100%)}
   .hero-txt{padding:1.5rem}.hero-txt h1{font-size:2.1rem}.decouvre-img{flex-basis:32%}}
+.decouvre-pourquoi{font-style:normal;font-weight:700;color:var(--theme,#5a3a26)}
