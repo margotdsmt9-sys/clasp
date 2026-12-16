@@ -28,7 +28,7 @@
           <div class="fiche-haut"><strong class="fiche-mot">${echap(x.mot)}</strong>
             <button class="pop-ecoute" title="Écouter" data-act="ecoute">🔊</button>
             <button class="fiche-suppr" title="Retirer du carnet" data-act="suppr">✕</button></div>
-          <div class="fiche-fr" contenteditable="true" spellcheck="false" title="Clique pour corriger ou compléter la traduction" data-placeholder="Écris la traduction…">${echap(x.fr)}</div>
+          ${x.fr?`<div class="fiche-fr" title="Traduction donnée par le site">${echap(x.fr)}</div>`:`<div class="fiche-fr" contenteditable="true" spellcheck="false" title="Aucune traduction trouvée : écris-la" data-placeholder="Écris la traduction…"></div>`}
           ${x.phrase?`<p class="fiche-phrase">« ${surligne(x.phrase, x.mot)} »</p>`:''}
           ${x.texte?`<a class="fiche-source" href="${echap(x.lien||'lecture.html')}">📄 ${echap(x.texte)}</a>`:''}
         </div>`).join('') || '<p>Aucun mot ne correspond à ta recherche.</p>'}</div>`;
@@ -47,8 +47,10 @@
         if(fi.classList.contains('cachee')) fi.classList.add('revelee');
       });
       const fr = fi.querySelector('.fiche-fr');
-      fr.addEventListener('blur', ()=>CARNET.modifier(mot, {fr: fr.textContent.trim()}));
-      fr.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); fr.blur(); } });
+      if(fr.isContentEditable){ // seulement quand le site n'a trouvé aucune traduction
+        fr.addEventListener('blur', ()=>CARNET.modifier(mot, {fr: fr.textContent.trim()}));
+        fr.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); fr.blur(); } });
+      }
     });
   }
   afficher();
