@@ -556,8 +556,31 @@ body.p-accueil header{z-index:20}
 .aide-parents li{margin:.35rem 0}
 .aide-fin{text-align:center;margin-top:1.6rem}
 /* Liens d'aide discrets */
-footer .lien-aide{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
+footer .lien-aide{color:#7d9fc2;text-decoration:none;border-bottom:1px dotted currentColor}
 footer .lien-aide:hover{opacity:1}
 .aide-ligne{text-align:right;margin:.3rem .4rem 0;font-size:.82rem}
-.aide-ligne a{color:var(--texte-doux);opacity:.7;text-decoration:none}
-.aide-ligne a:hover{opacity:1;text-decoration:underline}
+.aide-ligne a{color:#7d9fc2;text-decoration:none;font-weight:600}
+.aide-ligne a:hover{color:#5f85ad;text-decoration:underline}
+/* Interrogation de fin de chapitre */
+.r-interro{--r:#a2453f;--rf:rgba(162,69,63,.13);--rc:#f8ecea;--rt:rgba(162,69,63,.14)}
+.it-intro{font-size:1.05rem}
+.it-regles{border-left:4px solid #a2453f}
+.it-regles input{font:inherit;padding:.25rem .5rem;border:1px solid rgba(0,0,0,.2);border-radius:8px}
+.it-partie h2 small{font-weight:400;font-size:.8rem;color:var(--texte-doux)}
+.it-q{margin:.55rem 0}
+.it-q input:not([type=radio]){font:inherit;padding:.25rem .5rem;border:1px solid rgba(0,0,0,.25);border-radius:8px;min-width:9rem}
+.it-aide{color:var(--texte-doux)}
+.it-choix{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-left:1rem}
+.it-choix label{cursor:pointer}
+#interro textarea{width:100%;font:inherit;padding:.6rem;border-radius:10px;border:1px solid rgba(0,0,0,.2);box-sizing:border-box}
+.it-rendre{text-align:center;margin:1.5rem 0}
+.it-confirme{text-align:center;color:#a2453f;font-weight:600}
+.it-note{text-align:center;border-left:4px solid #a2453f}
+.it-score{font-family:'Fraunces',serif;font-size:3rem;margin:.2rem 0;color:#a2453f}
+.it-score small{font-size:1.2rem;color:var(--texte-doux)}
+.it-meta{color:var(--texte-doux);font-size:.88rem}
+.it-ok{color:#2f6b2f}.it-ko{color:#8a2f28}
+.it-corr{color:var(--texte)}
+.it-corr small{color:var(--texte-doux)}
+.it-ecrit{background:rgba(255,255,255,.6);border-radius:10px;padding:.7rem}
+@media print{.it-boutons{display:none}}

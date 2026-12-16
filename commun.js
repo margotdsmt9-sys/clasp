@@ -29,7 +29,7 @@ const _p = new URLSearchParams(location.search);
 const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get('niveau') : 'a1';
 const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
 const PAGE = location.pathname.split('/').pop() || 'index.html';
-const RUBRIQUES = [["documents.html","🧭 Parcours","doc"],["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"]];
+const RUBRIQUES = [["documents.html","🧭 Parcours","doc"],["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"],["interro.html","📋 Interro","interro"]];
 // Couleur de la rubrique de la page (vocabulaire vert, grammaire bleu, exercices orange, quiz violet, parcours doré)
 try{ const rp=(RUBRIQUES.find(r=>r[0]===PAGE)||[])[2]; if(rp && document.body) document.body.classList.add('p-rub','r-'+rp); }catch(e){}
 const STYLES_THEMES = {

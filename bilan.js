@@ -21,7 +21,8 @@
       const v=docs.filter(d=>lireLS(`clasp-vu-${k}-${t}-${d.etude}`)==='1').map(d=>d.etude);
       const red=docs.filter(d=>(lireLS(`clasp-redac-${k}-${t}-${d.etude}`)||'').trim().length>20).map(d=>d.etude);
       let m=0; try{ const L=JSON.parse(lireLS(`clasp-leitner-${k}-${t}`))||{}; m=Object.values(L).filter(x=>x.b>=4).length; }catch(e){}
-      if(p.fait || Object.keys(q).length || m) r.t[k+'-'+t]={p:p.pct, q, v, r:red, m};
+      let it=null; try{ const x=JSON.parse(lireLS(`clasp-interro-${k}-${t}`)); if(x) it=x.s; }catch(e){}
+      if(p.fait || Object.keys(q).length || m || it!==null) r.t[k+'-'+t]={p:p.pct, q, v, r:red, m, i:it};
     });
     return r;
   }
@@ -34,11 +35,11 @@
       const dc=docs.length?docs.map((d,i)=>`<span class="bl-doc ${x.v.includes(d.etude)?'ok':''}" title="${echap(d.titre)}">${x.v.includes(d.etude)?'✓':'·'} Doc ${i+1}${(x.r||[]).includes(d.etude)?' ✍️':''}</span>`).join(' '):'';
       return `<tr><td><strong>${echap(nomTh(k,t))}</strong><br><small>${NIVEAUX[k]?NIVEAUX[k].nom:k}</small></td>
         <td><span class="prog"><span class="prog-barre"><span style="width:${x.p}%"></span></span><span class="prog-txt">${x.p} %</span></span></td>
-        <td>${dc}</td><td>${qz}</td><td>${x.m||0}</td></tr>`; }).join('');
+        <td>${dc}</td><td>${qz}</td><td>${x.i!=null&&x.i!==undefined?`<strong>${x.i}/20</strong>`:'<span class="bl-vide">—</span>'}</td><td>${x.m||0}</td></tr>`; }).join('');
     return `<div class="regle bl-fiche">
       <h2>📋 Bilan de ${echap(r.n||'(prénom ?)')} ${r.c?`· ${echap(r.c)}`:''}</h2>
       <p class="bl-meta">Bilan du ${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${r.j||0} jour${(r.j||0)>1?'s':''} de travail sur Clasp</p>
-      ${lignes?`<div class="bl-table"><table><thead><tr><th>Thème</th><th>Progression</th><th>Documents étudiés</th><th>Quiz (meilleur score)</th><th>Mots maîtrisés</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      ${lignes?`<div class="bl-table"><table><thead><tr><th>Thème</th><th>Progression</th><th>Documents étudiés</th><th>Quiz (meilleur score)</th><th>Interro</th><th>Mots maîtrisés</th></tr></thead><tbody>${lignes}</tbody></table></div>
       <p class="bl-legende">✓ = document étudié · ✍️ = rédaction écrite · « mots maîtrisés » = mots bien révisés plusieurs fois de suite dans « Révisions du jour ».</p>`
       :`<p>${prof?'Ce bilan est vide.':'Tu n\'as pas encore commencé de thème sur cet appareil. Lance-toi !'}</p>`}
     </div>`;
