@@ -539,6 +539,7 @@ body.p-accueil header,body.p-accueil main,body.p-accueil footer{max-width:1200px
 .deco-r{right:calc((100vw - 1200px)/4 - 30px)}
 @keyframes deco-flotte{50%{transform:rotate(var(--r)) translateY(-12px)}}
 @media(min-width:1380px){.deco-cotes{display:block}}
-body.p-accueil header,body.p-accueil main,body.p-accueil footer{position:relative;z-index:1}
+body.p-accueil main,body.p-accueil footer{position:relative;z-index:1}
+body.p-accueil header{z-index:20}
 @media(max-width:1000px){.accueil-trio{grid-template-columns:1fr 1fr}.accueil-trio .wotd{grid-column:1/-1}}
 @media(max-width:760px){.accueil-trio{grid-template-columns:1fr}}
