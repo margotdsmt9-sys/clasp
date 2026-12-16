@@ -255,6 +255,7 @@
       `<div class="et-oral"><button class="btn et-rec" data-act="rec">🎙️ M'enregistrer</button><span class="et-chrono"></span></div>
       <div class="et-oral-res" hidden><audio controls></audio>
         <p><a class="btn btn-clair" data-act="dl" download>⬇️ Télécharger mon enregistrement</a></p>
+        <p class="et-oral-aide">📤 Pour le rendre : dépose ce fichier dans le devoir sur Pronote ou ÉcoleDirecte.</p>
         <div class="et-transcrit"></div></div>
       <p class="et-aide">🔒 Ton enregistrement reste sur ton appareil. Tu peux le télécharger pour le rendre à ton professeur.${Reco?'':' (La transcription automatique marche sur Chrome et Edge.)'}</p>`;
     const vit = (v) => modele && parler(modele.replace(/\n/g,' '), v);
@@ -283,7 +284,7 @@
       morceaux=[]; texte=''; rec=new MediaRecorder(flux);
       rec.ondataavailable=e=>morceaux.push(e.data);
       rec.onstop=()=>{ flux.getTracks().forEach(t=>t.stop()); const blob=new Blob(morceaux,{type:rec.mimeType||'audio/webm'}), url=URL.createObjectURL(blob);
-        res.hidden=false; res.querySelector('audio').src=url; const dl=res.querySelector('[data-act=dl]'); dl.href=url; dl.download=`oral-${docId}-${a.id}.${(rec.mimeType||'').includes('mp4')?'m4a':'webm'}`;
+        res.hidden=false; res.querySelector('audio').src=url; const dl=res.querySelector('[data-act=dl]'); dl.href=url; const nomEl=(localStorage.getItem('clasp-eleve-nom')||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''); dl.download=`oral-${nomEl?nomEl+'-':''}${docId}-${a.id}.${(rec.mimeType||'').includes('mp4')?'m4a':'webm'}`;
         fin(); setTimeout(corriger, 600); };
       if(Reco){ reco=new Reco(); reco.lang='en-GB'; reco.continuous=true; reco.interimResults=false;
         reco.onresult=e=>{ texte=''; for(const r of e.results) texte+=r[0].transcript+' '; }; reco.onerror=()=>{}; try{ reco.start(); }catch(e){} }

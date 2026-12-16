@@ -185,3 +185,4 @@
 .et-act.t-redaction,.et-act.t-oral{--rt:rgba(125,79,140,.15)}
 .et-voc,.et-act{background:linear-gradient(var(--rt),var(--rt)),rgba(255,255,255,.6);backdrop-filter:blur(8px)}
 .et-act input[type=text],.et-act select,.et-act textarea,.et-voc table{background:rgba(255,255,255,.75)}
+.et-oral-aide{font-size:.88rem;color:var(--texte-doux);margin:.3rem 0 0}
