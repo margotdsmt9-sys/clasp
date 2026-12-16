@@ -36,12 +36,22 @@ LECTURES.a1.push({
   source: "Adapted version from « The Song My Paddle Sings », E. Pauline Johnson (Tekahionwake), poétesse mohawk (1892). Domaine public.",
   texte: `Wind from the west, wake up! Blow, wind, blow!
 My [canoe|canoë] is waiting for you on the river.
-But the wind is asleep in the mountains, so I take my [paddle|pagaie].
-The river is fast and the water is cold.
+I call you again and again, but you do not answer.
+The wind is asleep in the mountains, so I take my [paddle|pagaie].
+I am alone, but I am not sad: the river is my friend.
+The river is fast and the water is cold and blue.
 My canoe runs on the river like a bird in the sky.
 There are tall trees and grey rocks all around me.
-Listen! I can hear the [rapids|rapides]: the water is singing.
-I am not afraid. My paddle sings with the river, and my canoe dances on the water.`,
+I can see a [deer|cerf] on the bank. It is drinking. It looks at me, then it runs into the forest.
+High in the sky, an eagle is flying over the mountains.
+The sun is shining and the water is [shining|briller] too, like silver.
+Listen! I can hear the [rapids|rapides]: the water is singing, louder and louder.
+The river is angry now. White water jumps over the rocks.
+My canoe goes up and down, up and down, like a horse.
+I am not afraid. I know the river, and the river knows me.
+My paddle sings with the river, and my canoe dances on the water.
+Then the river is calm again. The forest is quiet. The evening is coming.
+Goodnight, river. Goodnight, trees. Tomorrow, I will come back.`,
   questions: [
     ["Where is the canoe?", "On the river."],
     ["Why does the poet take the paddle?", "Because the wind is asleep in the mountains."],
@@ -57,12 +67,14 @@ LECTURES.a1.push({
   titre: "Waltzing Matilda",
   auteur: "Adapted version from A. B. « Banjo » Paterson",
   source: "Adapted version from « Waltzing Matilda », A. B. « Banjo » Paterson (1895). Domaine public.",
-  texte: `Once upon a time in Australia, a [swagman|vagabond] sat next to a [billabong|point d'eau], under a big tree.
-He waited for his tea and sang a song: « Who will come waltzing Matilda with me? » Matilda was not a woman: it was his bag!
-Then a sheep came to drink at the billabong. The swagman was very hungry. He took the sheep and put it in his bag.
-Suddenly, the [farmer|fermier] arrived on his horse, with three policemen. « Where is my sheep? » he asked.
-The swagman jumped into the billabong. « You will never catch me! » he shouted.
-Today, people say you can hear his [ghost|fantôme] near the billabong. He is still singing: « Who will come waltzing Matilda with me? »`,
+  texte: `Once upon a time in Australia, there was a [swagman|vagabond]. A swagman was a poor man with no house and no job. He walked from farm to farm with all his things in a bag on his back. He slept under the stars.
+One hot afternoon, the swagman stopped next to a [billabong|point d'eau], under a big tree. He was tired and very thirsty. He made a small fire and put some water on it for his tea.
+While he waited for his tea, he sang a song: « Who will come waltzing Matilda with me? » Matilda was not a woman: it was his bag! « Waltzing Matilda » meant walking across Australia with his bag.
+Then a sheep came to drink at the billabong. It was a big, fat, white sheep. The swagman looked at it. He was very hungry: he had no food in his bag. He [grabbed|attraper] the sheep and put it in his bag. « You are coming with me! » he said, and he laughed.
+Suddenly, he heard horses. The [farmer|fermier], the owner of the sheep, arrived on his big horse, with three policemen. The farmer was rich and angry. « Where is my sheep? » he asked. « What is in your bag? »
+The swagman did not want to go to prison. He looked at the farmer, he looked at the policemen, and he jumped into the billabong. « You will never catch me! » he shouted. And he disappeared under the water.
+Today, people say that you can hear his [ghost|fantôme] near the billabong at night. He is still singing his song: « Who will come waltzing Matilda with me? »
+This song is now very famous in Australia. Some people say it is the real national song of the country!`,
   questions: [
     ["Where did the swagman sit?", "Next to a billabong, under a big tree."],
     ["What is « Matilda »?", "His bag."],
@@ -80,11 +92,14 @@ LECTURES.b1.push({
   titre: "The End of the Endurance",
   auteur: "Adapted version from Ernest Shackleton",
   source: "Adapted version from South, Ernest Shackleton (1919). Domaine public.",
-  texte: `On October 27, 1915, the [pack ice|banquise] finally won. For months, the ice had been [squeezing|écraser, comprimer] our ship, the Endurance, and now she was breaking. The noise was terrible: the wood [groaned|gémir] and cracked like a living creature in pain.
-I gave the order to [abandon ship|abandonner le navire]. The men moved quickly but calmly. We took tents, food, [sledges|traîneaux], the dogs and the three lifeboats, and we set up a camp on the ice.
+  texte: `In August 1914, my ship, the Endurance, left England for the Antarctic. Our plan was [ambitious|ambitieux]: to cross the whole frozen continent on foot, from one sea to the other. Nobody had ever done it. There were twenty-eight men on board, sixty-nine dogs and enough food for two years.
+In January 1915, the Endurance entered the Weddell Sea. Every day, there was more ice around us. One morning, we woke up and the ship could not move: the [pack ice|banquise] was holding her like a hand. We were only a few days from the coast, but we could not go any further.
+For ten long months, we [drifted|dériver] with the ice. The winter was dark: the sun disappeared for weeks, and the temperature fell to minus thirty degrees. To keep the men busy and happy, we played football on the ice, we trained the dogs and we organised concerts and dinners. Morale was good, but I knew that the ice was dangerous.
+On October 27, 1915, the pack ice finally won. For days, it had been [squeezing|écraser, comprimer] the ship, and now she was breaking. The noise was terrible: the wood [groaned|gémir] and cracked like a living creature in pain. Water came into the ship.
+I gave the order to [abandon ship|abandonner le navire]. The men moved quickly but calmly. We took tents, food, [sledges|traîneaux], the dogs and the three lifeboats, and we set up a camp on the ice. Each man could keep only two pounds of personal things. I threw my gold watch and my Bible into the snow to set an example.
 That night, I could not sleep. I walked up and down on the ice and looked at the ship. It is hard to describe what I felt: a ship is more than wood and ropes. For more than a year, she had been our home.
 Our new task was easy to explain but very hard to do: we had to reach land and bring every man home [safely|sain et sauf]. The expedition had failed, but I was [determined|déterminé] that nobody would die.
-On November 21, the Endurance [sank|couler (sink, sank, sunk)] under the ice. « She's going, boys! » I shouted. A few seconds later, she was gone.`,
+On November 21, the Endurance [sank|couler (sink, sank, sunk)] under the ice. « She's going, boys! » I shouted. The men came out of their tents and watched in silence. A few seconds later, she was gone. We were alone, on a piece of moving ice, more than a thousand miles from the nearest human being. The real adventure was just beginning.`,
   questions: [
     ["What happened on October 27, 1915?", "The pack ice crushed the Endurance and Shackleton gave the order to abandon ship."],
     ["How did the men react?", "They moved quickly but calmly."],
@@ -116,7 +131,21 @@ No creature. I am falsely [accused|accusé].
 Why did you leave Mr. Parris's house [muttering|marmonner]?
 I did not mutter. I only thanked him for what he gave my child.
 Look at the children: they say you hurt them. What do you say?
-It is not me. It is Sarah Osborne who [torments|tourmenter] them.`,
+It is not me. It is Sarah Osborne who [torments|tourmenter] them.
+How do you know it is Sarah Osborne?
+I do not know. I suppose it is her.
+Do you serve God?
+Yes, I do serve God.
+What God do you serve?
+The God that made heaven and earth.
+Then why did you not go to church on Sundays?
+Because I had no clothes to wear.
+Your husband says that he is afraid you are a witch, or that you will soon be one. What do you say?
+My husband is wrong. He does not know me. I am not a witch.
+The children are crying again. Every time you look at them, they [scream|hurler]. How do you explain this?
+I cannot explain it. Somebody else hurts them, not me.
+Sarah Good, you will go to [prison|la prison] in Boston and wait for your trial.
+I am innocent. God will judge you all.`,
   questions: [
     ["Who is the judge? Who is accused?", "Judge Hathorne questions Sarah Good, who is accused of witchcraft."],
     ["What is Sarah Good accused of?", "Of working with an evil spirit, making a contract with the devil and hurting the children."],
@@ -134,12 +163,19 @@ LECTURES.b1.push({
   auteur: "Adapted version from O. Henry",
   source: "Adapted version from « The Gift of the Magi », O. Henry (1905). Domaine public.",
   texte: `One dollar and eighty-seven cents. That was all. And tomorrow would be Christmas.
-Della counted the money three times. She had [saved|économiser] it, penny by penny, for months, but it was not enough to buy a nice present for Jim, her husband.
-Jim and Della were poor, but they had two [treasures|trésors]. The first was Jim's gold watch, which had belonged to his father and his grandfather. The second was Della's beautiful brown hair, which fell below her knees.
-Della had an idea. She went to a shop where a woman bought hair. « Twenty dollars », said the woman. Della sold her hair, and with the money she bought a simple and elegant [chain|chaîne] for Jim's watch.
-In the evening, Jim came home. He stopped at the door and looked at Della's short hair with a strange expression. Then he gave her a little package. Inside, there were beautiful [combs|peignes] for her long hair: the combs she had wanted for years.
-« I sold my watch to buy your combs », said Jim with a smile.
-They had [sacrificed|sacrifier] the greatest treasures of their home for each other. But of all the people who give presents, these two were the [wisest|les plus sages]. They are the magi.`,
+Della counted the money three times. She had [saved|économiser] it, penny by penny, for months. Every time she went shopping, she [argued|marchander] with the grocer and the butcher to pay a little less. But one dollar and eighty-seven cents was not enough to buy a nice present for Jim, her husband. Della sat down on the old sofa and cried.
+Jim and Della lived in a small, cheap flat in New York. Jim worked hard, but he earned only twenty dollars a week. They were poor, but they loved each other very much, and they had two [treasures|trésors].
+The first was Jim's gold watch. It had belonged to his father and to his grandfather, and Jim was very proud of it. But the watch had no chain: Jim had to keep it on an old leather strap, and sometimes he looked at it secretly, because he was a little ashamed.
+The second treasure was Della's hair. It was long, brown and beautiful, and when she let it down, it fell below her knees like a waterfall. Even the Queen of Sheba would have been jealous.
+Della stood up and looked at herself in the mirror for a long time. Then she put on her old brown coat and her old brown hat, and she ran out into the street.
+She stopped in front of a shop with a sign: « Madame Sofronie. Hair Goods of All Kinds. » She went in. « Will you buy my hair? » she asked. Madame Sofronie touched it. « Twenty dollars », she said. « Give it to me quickly », said Della.
+For the next two hours, Della visited every shop in the city. At last, she found the perfect present: a simple and elegant platinum [chain|chaîne] for Jim's watch. It cost twenty-one dollars. With it, Jim could look at his watch proudly in front of everybody.
+At home, Della looked at her short hair in the mirror. « Oh, what will Jim say? » she thought. « Please God, make him think I am still pretty. »
+At seven o'clock, Jim came home. He stopped at the door and looked at Della's short hair with a strange expression. It was not anger, not surprise: it was something she could not understand. « You've cut off your hair? » he asked slowly. « Don't worry, it will grow again », said Della. « Say Merry Christmas, Jim, and let's be happy! »
+Jim took a little package out of his coat and gave it to her. Inside, there were beautiful [combs|peignes] for her long hair: the expensive combs she had admired in a shop window for years. Now she had them, but her hair was gone. Della held them against her heart and smiled through her tears.
+Then she gave him the chain. « Isn't it perfect, Jim? Give me your watch. I want to see how it looks with it. »
+Jim sat down on the sofa, put his hands behind his head and smiled. « Della », he said, « let's put our presents away and keep them for a while. They're too nice to use now. I sold my watch to buy your combs. »
+They had [sacrificed|sacrifier] the greatest treasures of their home for each other. Some people will say they were foolish. But of all the people who give presents, these two were the [wisest|les plus sages]. They are the magi.`,
   questions: [
     ["How much money does Della have?", "One dollar and eighty-seven cents."],
     ["What are the two treasures of the couple?", "Jim's gold watch and Della's long hair."],
