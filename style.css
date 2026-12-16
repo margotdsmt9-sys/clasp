@@ -584,3 +584,6 @@ footer .lien-aide:hover{opacity:1}
 .it-corr small{color:var(--texte-doux)}
 .it-ecrit{background:rgba(255,255,255,.6);border-radius:10px;padding:.7rem}
 @media print{.it-boutons{display:none}}
+.it-boutons .btn,.it-boutons .btn:visited{color:#ffd9d3!important}
+.it-boutons .btn:hover{color:#fff!important}
+.it-boutons .btn svg{stroke:currentColor}
