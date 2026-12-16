@@ -605,3 +605,29 @@ header,main,footer{max-width:1200px}
 main,footer{position:relative;z-index:1}
 header{z-index:20}
 .deco-cotes .deco{color:var(--deco,#8a5f45)}
+/* Fiches mémo de grammaire */
+.memo-barre{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 1rem}
+.memo-barre small{color:var(--texte-doux);flex-basis:100%}
+.memo-titre,.memo-chap{display:none}
+@media print{
+  body.mode-memo header,body.mode-memo footer,body.mode-memo .niveaux,body.mode-memo .onglets,body.mode-memo .rubriques,body.mode-memo .ariane,body.mode-memo .memo-barre,body.mode-memo main>h1,body.mode-memo main>p,body.mode-memo .theme-bandeau,body.mode-memo .a-bandeau,body.mode-memo .deco-cotes,body.mode-memo .fond,body.mode-memo .halo,
+  body.mode-memo .g-test,body.mode-memo .astuce,body.mode-memo .g-but,body.mode-memo [class*="exos"],body.mode-memo button{display:none!important}
+  body.mode-memo{font-size:9.5pt;background:#fff!important}
+  body.mode-memo main{max-width:none;padding:0}
+  body.mode-memo .memo-titre{display:block;border-bottom:2px solid #8a5f45;padding:0 0 .3rem;margin-bottom:.5rem;font-size:10.5pt}
+  body.mode-memo .memo-chap{display:block;font-weight:800;font-size:11pt;color:#8a5f45;margin:.6rem 0 .2rem;border-top:1px solid #ccc;padding-top:.3rem}
+  body.mode-memo .regle{box-shadow:none!important;background:#fff!important;border:1px solid #ddd;border-radius:6px;padding:.4rem .6rem;margin:.35rem 0;backdrop-filter:none!important}
+  body.mode-memo .regle h2{font-size:11.5pt;margin:.1rem 0 .2rem}
+  body.mode-memo .regle h3{font-size:9.5pt;margin:.3rem 0 .1rem}
+  body.mode-memo .regle p,body.mode-memo .regle li{margin:.1rem 0}
+  body.mode-memo .regle table{font-size:8.5pt;break-inside:avoid}
+  body.mode-memo .regle h2,body.mode-memo .regle h3{break-after:avoid}
+  body.mode-memo .regle td,body.mode-memo .regle th{padding:.1rem .35rem}
+}
+/* Code de sauvegarde */
+.sv-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:700px){.sv-col{grid-template-columns:1fr}}
+.sv-bloc textarea{width:100%;box-sizing:border-box;font-family:monospace;font-size:.8rem;margin:.5rem 0;padding:.5rem;border-radius:10px;border:1px solid rgba(0,0,0,.2);word-break:break-all}
+.sv-aide{font-size:.85rem;color:var(--texte-doux)}
+.sv-msg.ok{color:#2f6b2f;font-weight:700}.sv-msg.ko{color:#a2453f;font-weight:700}
+@media print{#sauvegarde{display:none}}
