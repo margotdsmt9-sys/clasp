@@ -27,7 +27,8 @@
     .map(([h,ic,t,ds],i)=>`<a class="etape" href="${lien(h)}"><span class="etape-num">${i+1}</span><span class="etape-ico">${ic}</span><span class="etape-txt"><span class="etape-label">Étape ${i+1}</span><strong>${t}</strong><span class="etape-desc">${ds}</span></span><span class="etape-go">Commencer →</span></a>`);
   const fleche = '<div class="etape-fleche" aria-hidden="true"><span></span>▼</div>';
   const parcours = `<div class="parcours">${etapes.join(fleche)}${fleche}
-    <a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><strong>${docs.length?'Bravo, tu as fini le parcours !':'Dernière étape : se tester'}</strong><span class="etape-desc">Vérifie tes connaissances avec le quiz du thème.</span></span><span class="etape-go">Faire le quiz →</span></a>
+    <a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><strong>${docs.length?'Bravo, tu as fini le parcours !':'Dernière étape : se tester'}</strong><span class="etape-desc">Vérifie tes connaissances avec le quiz du thème.</span></span><span class="etape-go">Faire le quiz →</span></a>${fleche}
+    <a class="etape etape-fin etape-interro" href="${lien('interro.html')}"><span class="etape-num">📋</span><span class="etape-txt"><strong>${lireLS(`clasp-interro-${NIV}-${TH}`)?'Interro rendue : voir ma note':'Pour finir : l\'interrogation'}</strong><span class="etape-desc">Un seul essai, notée sur 20. À faire quand tu te sens prêt(e) !</span></span><span class="etape-go">Passer l'interro →</span></a>
     ${docs.length?'':'<p class="astuce">💡 Les documents d\'étude de ce thème arrivent bientôt.</p>'}</div>`;
 
   // ===== Les rubriques (colonne de droite) =====

@@ -595,3 +595,8 @@ footer .lien-aide:hover{opacity:1}
 .theme-colore .theme-go{color:var(--tf)}
 .theme-colore .prog-barre span{background:var(--tc)}
 .theme-bandeau{height:70px;margin:-1.4rem -1.4rem .9rem calc(-1.4rem - 5px);background-size:cover;background-position:center}
+.vers-interro{display:inline-block;margin-top:1rem}
+.etape-interro{border-color:#a2453f!important}
+.etape-interro .etape-num{background:#a2453f!important;color:#fff}
+.apres-quiz{text-align:center;margin:.6rem 0 0}
+.apres-quiz a{color:#a2453f;font-weight:700}

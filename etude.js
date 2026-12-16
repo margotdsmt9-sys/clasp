@@ -309,7 +309,8 @@
       // Document suivant dans le parcours du thème
       const L=(T.documents||[]).filter(d=>d.etude), k=L.findIndex(d=>d.etude===docId), s=L[k+1];
       return `<div class="et-suivant">${s?`<a class="etape" href="etude.html?niveau=${NIV}&theme=${TH}&doc=${s.etude}"><span class="etape-num">${k+2}</span><span class="etape-txt"><span class="etape-label">Document suivant</span><strong>${echap(s.titre)}</strong></span><span class="etape-go">Continuer →</span></a>`
-        :`<a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><span class="etape-label">Dernier document terminé</span><strong>Teste-toi avec le quiz du thème</strong></span><span class="etape-go">Faire le quiz →</span></a>`}
+        :`<a class="etape etape-fin" href="${lien('quiz.html')}"><span class="etape-num">🏁</span><span class="etape-txt"><span class="etape-label">Dernier document terminé</span><strong>Teste-toi avec le quiz du thème</strong></span><span class="etape-go">Faire le quiz →</span></a>
+          <p class="apres-quiz">Ensuite : <a href="${lien('interro.html')}">📋 l'interrogation du thème →</a></p>`}
         <p><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p></div>`; })();
   z.querySelectorAll('.et-voc tr').forEach((tr,i)=>tr.querySelector('button').onclick=()=>parler(voc[i][0].replace(/\s*\(.*$/,'').replace(/\s*\/.*$/,'')));
   z.querySelectorAll('.et-act').forEach(el=>{ const a=D.etapes[el.dataset.e].activites[el.dataset.a]; a.id=el.dataset.e+'-'+el.dataset.a; (A[a.type]||(()=>{}))(el,a); });  z.querySelectorAll('.et-bascule button').forEach(b=>b.onclick=()=>{ z.querySelectorAll('.et-bascule button').forEach(x=>x.classList.toggle('actif',x===b)); z.querySelectorAll('.et-doc .et-texte').forEach(t=>t.hidden=t.dataset.v!==b.dataset.v); });
