@@ -660,3 +660,4 @@ header{z-index:20}
 .bl-alerte{background:#fbe3df;border-left:4px solid #a2453f;padding:.6rem .9rem;border-radius:10px}
 .bl-ancien{background:#fdf3dc;border-left-color:#b8892f}
 .bl-verifie{color:#2f6b2f;font-weight:700}
+footer .copyright{display:block;margin-top:.35rem;opacity:.75;font-size:.8rem}
