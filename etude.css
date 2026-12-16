@@ -149,6 +149,19 @@
 @media (hover:none){.et-w.et-gloss[data-def]:hover::after{display:none}}
 .gv-autres{display:block;font-size:.8rem;color:var(--texte-doux);margin-top:.15rem}
 
+/* ===== Couleurs des rubriques dans les pages d'étude (2026-12-16) ===== */
+.et-voc{--r:#4f7d3e;--rf:rgba(79,125,62,.13);--rc:#eef5ea}
+.et-act{--r:#c0652f;--rf:rgba(192,101,47,.13);--rc:#fbefe6}
+.et-act.t-grammaire,.et-act.t-trous{--r:#3d6a99;--rf:rgba(61,106,153,.13);--rc:#ebf1f8}
+.et-act.t-redaction,.et-act.t-oral{--r:#7d4f8c;--rf:rgba(125,79,140,.13);--rc:#f4ecf6}
+.et-voc,.et-act{background:linear-gradient(180deg,var(--rc),rgba(255,255,255,.88) 120px);border:1px solid var(--rf);border-left:6px solid var(--r)}
+.et-voc h2,.et-act h3{color:var(--r)}
+.et-act .et-consigne{color:var(--texte)}
+.et-act .btn:not(.btn-clair){background:var(--r);border-color:var(--r)}
+.et-act .btn-clair{color:var(--r);border-color:var(--r)}
+.et-titre-etape{color:var(--brun);border-bottom:3px solid var(--theme,#a3843a)}
+.et-legende-couleurs{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;margin:.4rem 0 0}
+.et-legende-couleurs span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;background:var(--c)}
 /* Classer dans un tableau / choix multiple */
 .et-tab-reserve{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2.6rem;padding:.6rem;border:2px dashed var(--rf,rgba(154,122,44,.22));border-radius:12px;margin:.6rem 0}
 .et-tab-reserve:empty::after{content:"Tout est rangé ! Clique sur Vérifier.";color:var(--texte-doux);font-style:italic;font-size:.9rem}
@@ -165,3 +178,10 @@
 .et-tab-cases .et-tab-mot{text-align:left;border-radius:8px}
 .et-multi{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
 @media(max-width:640px){.et-tab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Fond coloré translucide par catégorie (2026-12-16) */
+.et-voc{--rt:rgba(79,125,62,.16)}
+.et-act{--rt:rgba(192,101,47,.14)}
+.et-act.t-grammaire,.et-act.t-trous{--rt:rgba(80,140,210,.16)}
+.et-act.t-redaction,.et-act.t-oral{--rt:rgba(125,79,140,.15)}
+.et-voc,.et-act{background:linear-gradient(var(--rt),var(--rt)),rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+.et-act input[type=text],.et-act select,.et-act textarea,.et-voc table{background:rgba(255,255,255,.75)}

@@ -298,7 +298,7 @@
   const voc = T.vocab[D.vocab]||[];
   z.innerHTML = `<p class="ariane"><a href="${lien('documents.html')}">← Retour au parcours du thème</a></p>
     <h1>${D.icone||'📄'} ${echap(D.titre)}</h1><p class="et-intro">${echap(D.intro||'')}</p>
-    <nav class="et-sommaire">${D.etapes.map((e,i)=>`<a href="#etape-${i}">${e.icone||''} ${echap(e.titre)}</a>`).join('')}</nav>
+    <nav class="et-sommaire">${D.etapes.map((e,i)=>`<a href="#etape-${i}">${e.icone||''} ${echap(e.titre)}</a>`).join('')}</nav><p class="et-legende-couleurs"><span style="--c:#4f7d3e">Vocabulaire</span><span style="--c:#c0652f">Compréhension</span><span style="--c:#3d6a99">Grammaire</span><span style="--c:#7d4f8c">Expression (écrire, parler)</span></p>
     <section class="regle et-doc" id="et-doc"><h2>📄 Le document</h2>${htmlDocument()}
       ${D.pdf?`<p class="et-pdf">${D.pdf.map(p=>`<a class="btn btn-clair" href="${p.lien}" target="_blank" rel="noopener">⬇️ ${echap(p.titre)}</a>`).join(' ')}</p>`:''}</section>
     <section class="regle et-voc"><h2>📚 Vocabulaire du document</h2><p>Ces mots sont aussi dans l'onglet <a href="${lien('vocabulaire.html')}">Vocabulaire</a> du thème. Clique sur 🔊 pour les écouter.</p>

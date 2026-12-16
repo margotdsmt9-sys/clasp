@@ -30,6 +30,8 @@ const NIV = (typeof NIVEAUX!=='undefined' && NIVEAUX[_p.get('niveau')]) ? _p.get
 const TH = (typeof COURS!=='undefined' && COURS[NIV] && COURS[NIV][_p.get('theme')]) ? _p.get('theme') : '1';
 const PAGE = location.pathname.split('/').pop() || 'index.html';
 const RUBRIQUES = [["documents.html","🧭 Parcours","doc"],["vocabulaire.html","📚 Vocabulaire","voc"],["grammaire.html","✏️ Grammaire","gram"],["exercices.html","📝 Exercices","ex"],["quiz.html","🎯 Quiz","quiz"]];
+// Couleur de la rubrique de la page (vocabulaire vert, grammaire bleu, exercices orange, quiz violet, parcours doré)
+try{ const rp=(RUBRIQUES.find(r=>r[0]===PAGE)||[])[2]; if(rp && document.body) document.body.classList.add('p-rub','r-'+rp); }catch(e){}
 const STYLES_THEMES = {
   'a1-1': { couleur:'#c0601f', clair:'#fbe8d6', fonce:'#6e3410', banniere:'themes/halloween.svg', accroche:'Trick or treat? · 31 October' },
   'a1-2': { couleur:'#a63a2c', clair:'#f6e1dd', fonce:'#5e1c14', banniere:'themes/australia.svg', accroche:"G'day, mate! · Down Under" },

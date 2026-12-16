@@ -482,3 +482,30 @@ h1{font-weight:650}h2{font-weight:600}
 .mr-chapitre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:.6rem 0 1rem;padding:.7rem 1rem;border-radius:14px;background:rgba(255,255,255,.6);border:1px dashed var(--bord);color:var(--texte-doux)}
 .mr-chapitre.fini{border-style:solid;background:rgba(255,255,255,.85);color:inherit}
 .mr-chapitre .mr-btns{display:flex;gap:.5rem}
+
+/* ===== Couleurs des rubriques plus franches (2026-12-16) ===== */
+.r-voc{--r:#4f7d3e;--rf:rgba(79,125,62,.13);--rc:#eef5ea}
+.r-gram{--r:#3d6a99;--rf:rgba(61,106,153,.13);--rc:#ebf1f8}
+.r-ex{--r:#c0652f;--rf:rgba(192,101,47,.13);--rc:#fbefe6}
+.r-quiz{--r:#7d4f8c;--rf:rgba(125,79,140,.13);--rc:#f4ecf6}
+.r-doc{--r:#9a7a2c;--rf:rgba(154,122,44,.14);--rc:#f7f1e1}
+.rubriques a{background:var(--rc);border-color:var(--rf)}
+.a-theme .rubriques a.actif,.rubriques a.actif{background:var(--r);border-color:var(--r);color:#fff}
+/* Pages de rubrique : titres, encadrés et cartes aux couleurs de la rubrique */
+body.p-rub main h1{color:var(--r)}
+body.p-rub .regle,body.p-rub .quiz{background:linear-gradient(180deg,var(--rc),rgba(255,255,255,.85) 140px);border:1px solid var(--rf);border-top:5px solid var(--r)}
+body.p-rub .regle h2,body.p-rub .regle h3,body.p-rub .quiz h2,body.p-rub .quiz h3{color:var(--r)}
+body.p-rub .regle em,body.p-rub .regle strong{color:var(--r)}
+body.p-rub .regle table th{background:var(--r);color:#fff}
+body.p-rub .regle .exemple{border-left:4px solid var(--r);background:var(--rf)}
+body.p-rub .onglets button{border:1px solid var(--rf);color:var(--r)}
+body.p-rub .onglets button.actif{background:var(--r);color:#fff;border-color:var(--r)}
+body.r-voc .face{border-top:4px solid var(--r);background:linear-gradient(180deg,var(--rc),#fffdf9)}
+body.r-voc .face.dos,body.r-voc .verso{background:var(--r);color:#fff}
+body.p-rub .btn:not(.btn-clair){background:var(--r);border-color:var(--r)}
+body.p-rub .btn-clair{color:var(--r);border-color:var(--r)}
+/* Fond coloré translucide pour chaque rubrique (2026-12-16) */
+.r-voc{--rt:rgba(79,125,62,.16)}.r-gram{--rt:rgba(80,140,210,.17)}.r-ex{--rt:rgba(192,101,47,.15)}.r-quiz{--rt:rgba(125,79,140,.15)}.r-doc{--rt:rgba(154,122,44,.15)}
+body.p-rub .regle,body.p-rub .quiz{background:linear-gradient(var(--rt),var(--rt)),rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+body.p-rub .regle table,body.p-rub .regle .g-but,body.p-rub .regle .exemple{background-color:rgba(255,255,255,.7)}
+body.r-voc .face{background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
