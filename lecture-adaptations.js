@@ -186,7 +186,7 @@ They had [sacrificed|sacrifier] the greatest treasures of their home for each ot
 });
 
 // ---------- Quiz interactifs ----------
-Object.assign(COMPREHENSION, {
+if(typeof COMPREHENSION!=="undefined") Object.assign(COMPREHENSION, {
   "pumpkin": [
     {type:"vf", q:"The pumpkin is in the sea.", rep:false, why:"It is on the hills, in the fields of corn."},
     {type:"qcm", q:"What colour is the pumpkin?", choix:["Yellow and orange","Green and blue","Black and white","Red"]},

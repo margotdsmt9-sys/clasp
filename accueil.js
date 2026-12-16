@@ -163,3 +163,32 @@ const A_LA_UNE = themeALaUne();
       <span class="decouvre-txt"><span class="decouvre-tag">✨ Nouvelle lecture VO · ${NIVEAUX[niv].nom}</span><strong>${L.titre}</strong><span>${L.resume||''}</span></span></a>`); }
   z.innerHTML=cartes.join('');
 })();
+
+// ===== Did you know? Une anecdote par jour, liée aux thèmes des cours =====
+const FUN_FACTS = [
+  ["🎃","Halloween","The first jack-o'-lanterns were made with turnips, not pumpkins, in Ireland and Scotland."],
+  ["🎃","Halloween","The word Halloween comes from « All Hallows' Eve », the evening before All Saints' Day."],
+  ["🦘","Australia","A group of kangaroos is called a « mob »."],
+  ["🦘","Australia","Australia is wider than the Moon: about 4,000 km from east to west!"],
+  ["🦘","Australia","There are more than 10,000 beaches in Australia."],
+  ["🪶","Indigenous Canada","The word « Canada » comes from « kanata », which means « village » in the Iroquoian language."],
+  ["🪶","Indigenous Canada","There are more than 70 Indigenous languages in Canada."],
+  ["🪶","Indigenous Canada","An « inukshuk » is a stone landmark built by the Inuit to show the way."],
+  ["🧭","Expeditions","Shackleton's ship, the Endurance, was found in 2022, 3,000 metres under the Antarctic sea."],
+  ["🧭","Expeditions","All 28 men of the Endurance expedition survived after almost two years on the ice."],
+  ["🧹","Salem","In 1692, more than 200 people were accused of witchcraft in Salem."],
+  ["🧹","Salem","In 1711, the colony officially said the Salem trials were wrong and paid the families."],
+  ["🎄","Christmas","Boxing Day comes from the « Christmas boxes » that people gave to their servants on December 26."],
+  ["🎄","Christmas","In Australia, Christmas is in summer: many families eat on the beach!"],
+  ["🎄","Christmas","The Grinch was created by Dr. Seuss in 1957."],
+  ["🇬🇧","English","« Set » is the English word with the most meanings: more than 400!"],
+  ["🇬🇧","English","The most common letter in English is E, and the least common is Q."],
+  ["🇬🇧","English","« Goodbye » comes from « God be with ye »."]
+];
+(function(){
+  const z=document.getElementById('funfact'); if(!z) return;
+  const d=new Date(), n=Math.floor((d - new Date(d.getFullYear(),0,0))/864e5), f=FUN_FACTS[n%FUN_FACTS.length];
+  z.innerHTML=`<h2>💡 Did you know?</h2><p class="funfact-tag">${f[0]} ${f[1]}</p><p class="funfact-txt">${f[2]}</p>
+    <button class="ecouter funfact-ecoute" aria-label="Écouter">🔊 Listen</button>`;
+  z.querySelector('.funfact-ecoute').onclick=()=>{ if(typeof parler==='function') parler(f[2]); };
+})();
