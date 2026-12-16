@@ -33,6 +33,10 @@
       L.push({k:'q'+li.dataset.i, q: net(li.querySelector('.et-q').textContent), r: net((faux||bon).textContent), s: faux?'ko':'ok'}); });
     // Classement avec boutons
     act.querySelectorAll('.et-classe .et-ligne').forEach(l=>{ const b=l.querySelector('.et-cats button.actif'); if(b) L.push({k:'c'+l.dataset.i, q: net(l.querySelector('.et-g').textContent), r: net(b.textContent), s: statut(l)}); });
+    // Tableau à compléter : contenu de chaque colonne
+    act.querySelectorAll('.et-tab-col').forEach(col=>{ const m=[...col.querySelectorAll('.et-tab-mot')].map(b=>net(b.textContent)+(b.classList.contains('ko')?' ✘':'')); if(m.length) L.push({k:'col'+col.dataset.k, q: net(col.querySelector('.et-tab-titre').textContent), r: m.join(', ')}); });
+    // Choix multiple : réponses cliquées
+    const ch=[...act.querySelectorAll('.et-multi button.actif')].map(b=>net(b.textContent)); if(ch.length) L.push({k:'multi', q:'Mes choix', r: ch.join(', ')});
     // Remettre dans l'ordre (une fois vérifié)
     const ol = act.querySelector('.et-ordre'); if(ol && ol.querySelector('.ok, .ko')) L.push({k:'ordre', q:'Mon ordre', r:[...ol.children].map((li,i)=>`${i+1}. ${net(li.querySelector('.et-txt').textContent)}`).join('\n'), s: ol.querySelector('.ko')?'ko':'ok'});
     // Image : éléments trouvés

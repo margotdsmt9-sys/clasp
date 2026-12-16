@@ -148,3 +148,20 @@
 .et-w.et-gloss[data-def]:hover::after{content:attr(data-def);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:#3b2a22;color:#fff;font-size:.82rem;font-weight:500;line-height:1.3;padding:.35rem .6rem;border-radius:8px;white-space:normal;width:max-content;max-width:240px;z-index:30;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 @media (hover:none){.et-w.et-gloss[data-def]:hover::after{display:none}}
 .gv-autres{display:block;font-size:.8rem;color:var(--texte-doux);margin-top:.15rem}
+
+/* Classer dans un tableau / choix multiple */
+.et-tab-reserve{display:flex;flex-wrap:wrap;gap:.4rem;min-height:2.6rem;padding:.6rem;border:2px dashed var(--rf,rgba(154,122,44,.22));border-radius:12px;margin:.6rem 0}
+.et-tab-reserve:empty::after{content:"Tout est rangé ! Clique sur Vérifier.";color:var(--texte-doux);font-style:italic;font-size:.9rem}
+.et-tab-mot,.et-multi button{font:inherit;font-size:.92rem;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--rf,rgba(154,122,44,.22));background:#fff;color:var(--texte);cursor:pointer}
+.et-tab-mot.actif,.et-multi button.actif{background:var(--r,#9a7a2c);border-color:var(--r,#9a7a2c);color:#fff}
+.et-tab-mot.ok,.et-multi button.ok{background:#e3f1dc;border-color:#5f9a4c;color:#2f5f22}
+.et-tab-mot.ko,.et-multi button.ko{background:#fbe3df;border-color:#c0574a;color:#8a2a20}
+.et-multi button.manque{border:2px dashed #5f9a4c}
+.et-tab{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.5rem;margin:.4rem 0 .8rem}
+.et-tab-col{border:1px solid var(--rf,rgba(154,122,44,.22));border-radius:12px;background:#fff;min-height:9rem;cursor:pointer;display:flex;flex-direction:column}
+.et-tab-col.survol{outline:3px solid var(--r,#9a7a2c)}
+.et-tab-titre{background:var(--r,#9a7a2c);color:#fff;font-weight:700;text-align:center;padding:.45rem .3rem;border-radius:11px 11px 0 0;font-size:.92rem}
+.et-tab-cases{display:flex;flex-direction:column;gap:.3rem;padding:.5rem;flex:1}
+.et-tab-cases .et-tab-mot{text-align:left;border-radius:8px}
+.et-multi{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+@media(max-width:640px){.et-tab{grid-template-columns:repeat(2,minmax(0,1fr))}}

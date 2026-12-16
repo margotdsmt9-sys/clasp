@@ -166,6 +166,35 @@
         let r=l.querySelector('.et-res'); if(!r){ r=document.createElement('span'); r.className='et-res et-aide'; l.appendChild(r); } r.textContent = b?'':'→ '+a.categories[a.items[l.dataset.i][1]]; });
       el.querySelector('.et-score').textContent=`${ok} / ${a.items.length}`; if(ok===a.items.length) fete(); };
   };
+  // Classer dans un tableau : on choisit une étiquette, puis on clique sur la bonne colonne (ou on la fait glisser)
+  A.tableau = (el,a) => {
+    el.innerHTML += `<div class="et-tab-reserve">${melanger(a.items.map((it,i)=>[it,i])).map(([it,i])=>`<button class="et-tab-mot" draggable="true" data-i="${i}">${echap(it[0])}</button>`).join('')}</div>
+      <div class="et-tab" style="--n:${a.categories.length}">${a.categories.map((c,k)=>`<div class="et-tab-col" data-k="${k}"><div class="et-tab-titre">${echap(c)}</div><div class="et-tab-cases"></div></div>`).join('')}</div>
+      <button class="btn" data-act="verifier">Vérifier</button> <button class="btn btn-clair" data-act="solution">Voir la solution</button> <span class="et-score"></span>`;
+    const reserve=el.querySelector('.et-tab-reserve'); let choisi=null;
+    const choisir=b=>{ choisi = choisi===b ? null : b; el.querySelectorAll('.et-tab-mot').forEach(x=>x.classList.toggle('actif',x===choisi)); };
+    const poser=(b,col)=>{ (col?col.querySelector('.et-tab-cases'):reserve).appendChild(b); b.classList.remove('ok','ko','actif'); choisi=null; };
+    el.querySelectorAll('.et-tab-mot').forEach(b=>{ b.onclick=e=>{ e.stopPropagation(); if(choisi && choisi!==b && b.closest('.et-tab-col')){ poser(choisi,b.closest('.et-tab-col')); return; } if(b.closest('.et-tab-col') && !choisi){ poser(b,null); return; } choisir(b); };
+      b.ondragstart=e=>{ e.dataTransfer.setData('text/plain',b.dataset.i); }; });
+    el.querySelectorAll('.et-tab-col').forEach(col=>{ col.onclick=()=>{ if(choisi) poser(choisi,col); };
+      col.ondragover=e=>{ e.preventDefault(); col.classList.add('survol'); }; col.ondragleave=()=>col.classList.remove('survol');
+      col.ondrop=e=>{ e.preventDefault(); col.classList.remove('survol'); const b=el.querySelector(`.et-tab-mot[data-i="${e.dataTransfer.getData('text/plain')}"]`); if(b) poser(b,col); }; });
+    reserve.ondragover=e=>e.preventDefault(); reserve.ondrop=e=>{ e.preventDefault(); const b=el.querySelector(`.et-tab-mot[data-i="${e.dataTransfer.getData('text/plain')}"]`); if(b) poser(b,null); };
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0; el.querySelectorAll('.et-tab-col .et-tab-mot').forEach(b=>{ const bon=a.items[b.dataset.i][1]==b.closest('.et-tab-col').dataset.k; b.classList.toggle('ok',bon); b.classList.toggle('ko',!bon); if(bon) ok++; });
+      const reste=reserve.children.length; el.querySelector('.et-score').textContent=`${ok} / ${a.items.length} bien rangés`+(reste?` · ${reste} à ranger`:''); if(ok===a.items.length) fete(); };
+    el.querySelector('[data-act=solution]').onclick=()=>{ el.querySelectorAll('.et-tab-mot').forEach(b=>{ poser(b,el.querySelector(`.et-tab-col[data-k="${a.items[b.dataset.i][1]}"]`)); b.classList.add('ok'); }); };
+  };
+  // Choisir toutes les bonnes réponses dans une liste (plusieurs réponses possibles)
+  A.choix = (el,a) => {
+    el.innerHTML += `<div class="et-multi">${a.items.map(([t],i)=>`<button data-i="${i}">${echap(t)}</button>`).join('')}</div>
+      <button class="btn" data-act="verifier">Vérifier</button> <span class="et-score"></span><p class="et-expl"></p>`;
+    const bs=[...el.querySelectorAll('.et-multi button')];
+    bs.forEach(b=>b.onclick=()=>{ b.classList.toggle('actif'); bs.forEach(x=>x.classList.remove('ok','ko','manque')); });
+    el.querySelector('[data-act=verifier]').onclick=()=>{ let ok=0, total=a.items.filter(x=>x[1]).length, faux=0;
+      bs.forEach(b=>{ const bon=a.items[b.dataset.i][1], pris=b.classList.contains('actif'); b.classList.toggle('ok',bon&&pris); b.classList.toggle('ko',!bon&&pris); b.classList.toggle('manque',bon&&!pris); if(bon&&pris) ok++; if(!bon&&pris) faux++; });
+      el.querySelector('.et-score').textContent=`${ok} / ${total} trouvés`+(faux?` · ${faux} erreur${faux>1?'s':''}`:'');
+      if(ok===total && !faux){ fete(); if(a.e) el.querySelector('.et-expl').textContent='✅ '+a.e; } };
+  };
   // Phrases à trous
   A.trous = (el,a) => {
     el.innerHTML += `<div class="et-trous">${a.items.map((x,i)=>{ const [av,ap]=x.p.split('___'); return `<div class="et-ligne" data-i="${i}"><span>${i+1}. ${echap(av)}</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${i+1}"><span>${echap(ap)}</span> <span class="et-aide">(${echap(x.a)})</span><div class="et-expl"></div></div>`; }).join('')}</div>
@@ -274,7 +303,7 @@
       ${D.pdf?`<p class="et-pdf">${D.pdf.map(p=>`<a class="btn btn-clair" href="${p.lien}" target="_blank" rel="noopener">⬇️ ${echap(p.titre)}</a>`).join(' ')}</p>`:''}</section>
     <section class="regle et-voc"><h2>📚 Vocabulaire du document</h2><p>Ces mots sont aussi dans l'onglet <a href="${lien('vocabulaire.html')}">Vocabulaire</a> du thème. Clique sur 🔊 pour les écouter.</p>
       <table>${voc.map(([en,fr])=>`<tr><td><button class="et-petit" aria-label="Écouter">🔊</button> ${echap(en)}</td><td>${echap(fr)}</td></tr>`).join('')}</table></section>`+
-    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}${a.fiche?`<figure class="et-figure et-fiche"><img src="${a.fiche.src}" alt="${echap(a.fiche.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir"><figcaption>${echap(a.fiche.legende||'')} · 🔍 clique pour agrandir</figcaption></figure>`:''}</div>`).join('')}</section>`).join('') +
+    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act t-${a.type}" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}${a.fiche?`<figure class="et-figure et-fiche"><img src="${a.fiche.src}" alt="${echap(a.fiche.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir"><figcaption>${echap(a.fiche.legende||'')} · 🔍 clique pour agrandir</figcaption></figure>`:''}</div>`).join('')}</section>`).join('') +
     (D.traceEcrite ? `<section class="regle et-trace"><h2>📝 Trace écrite : ${echap(D.traceEcrite.titre)}</h2><p>${echap(D.traceEcrite.texte||'')}</p>${D.traceEcrite.apercu?`<img class="et-zoomable" src="${D.traceEcrite.apercu}" alt="${echap(D.traceEcrite.titre)}" loading="lazy" title="Clique pour agrandir">`:''}<p class="et-trace-btn"><a class="btn" href="${D.traceEcrite.pdf}" download target="_blank" rel="noopener">⬇️ Télécharger la frise (PDF)</a></p></section>` : '') + (()=>{
       // Document suivant dans le parcours du thème
       const L=(T.documents||[]).filter(d=>d.etude), k=L.findIndex(d=>d.etude===docId), s=L[k+1];

@@ -22,7 +22,7 @@ ETUDES["a1-2"] = {
           {q:"Railways are very popular tourist attractions in Australia.", c:["True","False"], r:0, e:"True: look at the Kuranda Scenic Railway!"} ]}
       ]},
       { titre:"Look and classify", icone:"🔍", activites: [
-        { type:"classe", titre:"1. What can you see on the map?", consigne:"Range chaque élément de la carte dans la bonne colonne.", categories:["Landscapes","Animals & plants","Cities & tourism","Food"], items:[
+        { type:"tableau", titre:"1. What can you see on the map?", consigne:"Range chaque élément de la carte dans la bonne colonne du tableau : clique sur un mot, puis sur la colonne (ou fais-le glisser).", categories:["Landscapes","Animals & plants","Cities & tourism","Food"], items:[
           ["the Great Sandy Desert",0],["Uluru",0],["the Great Barrier Reef",0],["the Great Dividing Range",0],["the Indian Ocean",0],["Tasmania",0],
           ["a kangaroo",1],["a koala",1],["a quokka",1],["a crocodile",1],["a black swan",1],["a wombat",1],["an echidna",1],["an orchid",1],
           ["Sydney Opera House",2],["Melbourne",2],["Perth",2],["the Kuranda Scenic Railway",2],["surfing",2],
@@ -58,8 +58,8 @@ ETUDES["a1-2"] = {
       glossaire: { "siblings":"les frères et sœurs", "snorkeling":"faire de la plongée avec masque et tuba", "corals":"les coraux", "hike":"faire de la randonnée", "trails":"les sentiers", "views":"les vues", "nearby":"tout près", "awesome":"génial", "definitely":"absolument" } },
     etapes: [
       { titre:"Read and understand", icone:"📖", activites: [
-        { type:"classe", titre:"1. Who is in Australia right now?", consigne:"Lis le dialogue : qui est en Australie en ce moment ?", categories:["In Australia","Not in Australia"], items:[
-          ["Tom",0],["Tom's siblings",0],["Tom's parents",0],["Tom's brother",0],["Emma",1],["Tom's grandparents",1],["Tom's aunt",1],["Tom's cousins",1],["Tom's girlfriend",1] ]},
+        { type:"choix", titre:"1. Who is in Australia right now?", consigne:"Lis le dialogue et clique sur toutes les personnes qui sont en Australie en ce moment, puis vérifie.", items:[
+          ["Emma",false],["Tom",true],["Tom's grandparents",false],["Tom's siblings",true],["Tom's aunt",false],["Tom's parents",true],["Tom's cousins",false],["Tom's girlfriend",false] ], e:"Tom, his siblings (his brother…) and his parents are in Australia. Emma is not: she wants to go too!" },
         { type:"relie", titre:"2. What are they doing? Where?", consigne:"Relie chaque personne à ce qu'elle fait.", paires:[
           ["Tom and his siblings","are snorkeling at the Great Barrier Reef."],
           ["Tom's parents","are visiting the Sydney Opera House and Bondi Beach."],
@@ -105,7 +105,7 @@ ETUDES["a1-2"] = {
     icone: "🐊",
     intro: "Une bande-annonce de documentaire sur les animaux les plus dangereux d'Australie. Attention : l'accent est difficile ! Regarde la vidéo trois fois : une fois sans rien noter, puis pour les activités, puis avec les sous-titres si besoin. 🦈 Fun fact: Australia has more venomous snakes than any other country.",
     vocab: "🐊 Doc 3 · Dangerous animals",
-    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/6o1h0cpcMBs", alt:"Vidéo : bande-annonce de la série 72 Dangerous Animals: Australia", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+    doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/fd7dc7661d5cef7a", alt:"Vidéo : bande-annonce de la série 72 Dangerous Animals: Australia", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
       source:{ texte:"72 Dangerous Animals: Australia (Netflix), bande-annonce sur YouTube", lien:"https://www.youtube.com/watch?v=6o1h0cpcMBs" } },
     etapes: [
       { titre:"Before watching", icone:"🔮", activites: [
