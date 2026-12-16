@@ -1,6 +1,6 @@
 :root{
   --verre:rgba(255,250,243,.45);--verre-fort:rgba(255,250,243,.7);--bord:rgba(255,255,255,.7);
-  --texte:#4a3b30;--texte-doux:#6f5d50;--accent:#b07d5b;--brun:#8a5f45;--vert:#7a9a6a;--rouge:#b8665a;
+  --texte:#4a3b30;--texte-doux:#57473b;--accent:#b07d5b;--brun:#8a5f45;--vert:#7a9a6a;--rouge:#b8665a;
   --flou:blur(16px) saturate(130%);--ombre:0 8px 30px rgba(120,90,60,.12)
 }
 *{box-sizing:border-box}
@@ -509,3 +509,19 @@ body.p-rub .btn-clair{color:var(--r);border-color:var(--r)}
 body.p-rub .regle,body.p-rub .quiz{background:linear-gradient(var(--rt),var(--rt)),rgba(255,255,255,.6);backdrop-filter:blur(8px)}
 body.p-rub .regle table,body.p-rub .regle .g-but,body.p-rub .regle .exemple{background-color:rgba(255,255,255,.7)}
 body.r-voc .face{background:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+/* === Aperçu couleurs v3 (2026-12-16) === */
+/* 2. La couleur du thème reste sur le bandeau, les bordures et les titres ; les boutons reprennent le brun du site */
+.a-theme .btn{background:linear-gradient(135deg,var(--brun),#6b4532)}
+.a-theme .etape-go{background:var(--brun)}
+/* 1. Lecture VO : couleur propre, bleu canard */
+body.p-lecture{--lv:#2f6f73;--lv-fonce:#1f4d50;--lv-clair:rgba(47,111,115,.14)}
+.p-lecture main h1,.p-lecture h2,.p-lecture h3{color:var(--lv-fonce)}
+.p-lecture .btn{background:linear-gradient(135deg,var(--lv),var(--lv-fonce))}
+.p-lecture .niveaux a.actif,.p-lecture .docs-vo a.actif{background:var(--lv);border-color:var(--lv);color:#fff}
+.p-lecture .docs-vo .badge{background:var(--lv-clair);color:var(--lv-fonce)}
+.p-lecture .regle,.p-lecture .lecture-carte{border-top:4px solid var(--lv)}
+.p-lecture .texte-vo .mot-vo{text-decoration-color:var(--lv)}
+.p-lecture .texte-vo .w:hover{background:var(--lv-clair)}
+.p-lecture .texte-vo p.en-cours{background:rgba(47,111,115,.12)}
+.p-lecture .lien-carnet,.p-lecture .pop-mot{color:var(--lv-fonce)}
+.p-lecture .deroulant>button.actif{background:var(--lv);color:#fffaf3}
