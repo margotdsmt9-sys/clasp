@@ -115,9 +115,8 @@ ETUDES["a1-3"] = {
     icone: "🎬",
     intro: "Une vidéo pour le mois de l'histoire autochtone (Indigenous History Month, en juin). Regarde-la une première fois sans rien noter, puis note tous les mots que tu as retenus.",
     vocab: "🎬 Doc 3 · Indigenous History Month",
-    doc: { type:"texte", parties: [
-      {h:"🎬 Spotlight on Indigenous culture"},
-      {p:"La vidéo « Indigenous History Month » sera bientôt ajoutée ici. En attendant, ta professeure la passe en classe."} ] },
+    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/CISeEFTsgDA", alt:"Vidéo : The word Indigenous explained, CBC Kids News", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+      source:{ texte:"The word Indigenous explained, CBC Kids News (YouTube)", lien:"https://www.youtube.com/watch?v=CISeEFTsgDA" } },
     etapes: [
       { titre:"First viewing", icone:"👀", activites: [
         { type:"questions", titre:"1. What did you hear?", consigne:"Après la première écoute, note les mots que tu as entendus pour chaque catégorie.", items:[
