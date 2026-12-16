@@ -115,8 +115,9 @@ ETUDES["a1-3"] = {
     icone: "🎬",
     intro: "Une vidéo pour le mois de l'histoire autochtone (Indigenous History Month, en juin). Regarde-la une première fois sans rien noter, puis note tous les mots que tu as retenus.",
     vocab: "🎬 Doc 3 · Indigenous History Month",
-    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/OzpKdPEBLfQ", alt:"Vidéo : Indigenous History Month", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
-      source:{ texte:"Indigenous History Month (YouTube)", lien:"https://youtu.be/OzpKdPEBLfQ" } },
+    doc: { type:"texte", parties: [
+      {h:"🎬 Spotlight on Indigenous culture"},
+      {p:"La vidéo « Indigenous History Month » sera bientôt ajoutée ici. En attendant, ta professeure la passe en classe."} ] },
     etapes: [
       { titre:"First viewing", icone:"👀", activites: [
         { type:"questions", titre:"1. What did you hear?", consigne:"Après la première écoute, note les mots que tu as entendus pour chaque catégorie.", items:[
@@ -152,9 +153,8 @@ ETUDES["a1-3"] = {
     icone: "🥁",
     intro: "Une vidéo de tourisme qui présente les cultures autochtones du Canada. Que nous apprend-elle de plus que les documents précédents ? 🎨 Indice : l'art !",
     vocab: "🥁 Doc 4 · Canada Explore",
-    doc: { type:"texte", parties: [
-      {h:"🎬 Canada Explore"},
-      {p:"La vidéo « Canada Explore » sera bientôt ajoutée ici. En attendant, ta professeure la passe en classe."} ] },
+    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/OzpKdPEBLfQ", alt:"Vidéo : Indigenous Canada – A Story to Tell", legende:"Watch the video! Écoute bien le passage « They need to leave… » vers 1:00. Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+      source:{ texte:"Indigenous Canada – A Story to Tell (YouTube)", lien:"https://www.youtube.com/watch?v=OzpKdPEBLfQ" } },
     etapes: [
       { titre:"Watch and classify", icone:"🔍", activites: [
         { type:"tableau", titre:"1. What can you see and hear?", consigne:"Range les éléments de la vidéo dans le tableau : clique sur un mot, puis sur la colonne (ou fais-le glisser).", categories:["Natural elements (place)","Cultural elements (topic)","Characters"], items:[
