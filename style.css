@@ -661,3 +661,60 @@ header{z-index:20}
 .bl-ancien{background:#fdf3dc;border-left-color:#b8892f}
 .bl-verifie{color:#2f6b2f;font-weight:700}
 footer .copyright{display:block;margin-top:.35rem;opacity:.75;font-size:.8rem}
+/* ===== Jeux de vocabulaire ===== */
+.jx-theme select{font:inherit;padding:.35rem .6rem;border-radius:10px;border:1px solid rgba(0,0,0,.18);background:#fffaf3;max-width:100%}
+.jx-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
+.jx-carte{font:inherit;text-align:left;display:flex;flex-direction:column;gap:.2rem;padding:1rem;border-radius:16px;border:1px solid rgba(125,79,140,.25);background:rgba(125,79,140,.08);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.jx-carte:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(80,50,30,.15)}
+.jx-carte span{font-size:1.8rem}.jx-carte strong{font-size:1.1rem;color:#5e3a6b}.jx-carte small{color:var(--texte-doux)}
+.jx-retour{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.jx-retour span{color:var(--texte-doux);font-weight:700}
+.jx-info{font-weight:700}
+.jx-fin{margin-top:1rem;padding:.8rem 1rem;border-radius:14px;background:rgba(79,125,62,.12);border-left:4px solid #4f7d3e}
+.jx-memory{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.jx-mcarte{font:inherit;min-height:84px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#8a5f45,#b98a62);color:transparent;padding:.4rem;transition:transform .2s}
+.jx-mcarte span{visibility:hidden}
+.jx-mcarte.vue,.jx-mcarte.ok{background:#fffaf3;color:#3b2a20;box-shadow:inset 0 0 0 2px #b98a62}
+.jx-mcarte.vue span,.jx-mcarte.ok span{visibility:visible}
+.jx-mcarte[data-l=en].vue,.jx-mcarte[data-l=en].ok{font-weight:700}
+.jx-mcarte.ok{box-shadow:inset 0 0 0 2px #4f7d3e;background:#eef5e9}
+.jx-mot{font-size:2rem;letter-spacing:.25em;font-weight:700;font-family:monospace;margin:.5rem 0}
+.jx-clavier{display:flex;flex-wrap:wrap;gap:.35rem;max-width:560px}
+.jx-clavier button{font:inherit;font-weight:700;width:2.4rem;height:2.4rem;border-radius:10px;border:1px solid rgba(0,0,0,.15);background:#fffaf3;cursor:pointer}
+.jx-clavier button.ok{background:#4f7d3e;color:#fff}.jx-clavier button.ko{background:#e9d8d2;color:#9b8a82}
+.jx-meles{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start}
+.jx-gr{display:grid;gap:3px;width:min(100%,420px)}
+.jx-gr button{font:inherit;font-weight:700;aspect-ratio:1;border:none;border-radius:6px;background:#fffaf3;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:pointer;padding:0;font-size:clamp(.8rem,2.6vw,1.05rem)}
+.jx-gr button.sel{background:#f3d9a8}.jx-gr button.ok{background:#cfe3c4;color:#2f5a24}.jx-gr button.ko{background:#f2c9c1}
+.jx-liste{list-style:none;padding:0;margin:0;min-width:200px}.jx-liste li{padding:.25rem 0}.jx-liste li span{color:var(--texte-doux);font-size:.85rem}.jx-liste li.ok{color:#2f5a24}
+.jx-barre{height:12px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}.jx-barre span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c0652f,#e0a85a);transition:width .2s linear}
+.jx-q{font-size:1.5rem;font-weight:700;margin:.6rem 0}
+.jx-rep{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;max-width:560px}
+.jx-rep .btn.ok{background:#4f7d3e!important;color:#fff!important}.jx-rep .btn.ko{opacity:.45}
+@media(max-width:600px){.jx-memory{grid-template-columns:repeat(3,1fr)}.jx-rep{grid-template-columns:1fr}}
+/* ===== Badges ===== */
+.bg-bloc h2 small{font-size:.9rem;color:var(--texte-doux);font-weight:600}
+.bg-defi{padding:.8rem 1rem;border-radius:14px;background:rgba(154,122,44,.12);border-left:4px solid #9a7a2c;margin-bottom:.8rem}
+.bg-defi.reussi{background:rgba(79,125,62,.13);border-left-color:#4f7d3e}
+.bg-barre{height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden;margin:.45rem 0 .2rem}.bg-barre span{display:block;height:100%;background:linear-gradient(90deg,#9a7a2c,#d8b45a)}
+.bg-defi.reussi .bg-barre span{background:#4f7d3e}
+.bg-serie{font-weight:600}
+.bg-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem}
+.bg-badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem;padding:.7rem .5rem;border-radius:14px;background:rgba(0,0,0,.04);opacity:.55}
+.bg-badge span{font-size:1.9rem;filter:grayscale(1)}.bg-badge small{font-size:.78rem;color:var(--texte-doux)}
+.bg-badge.gagne{opacity:1;background:linear-gradient(160deg,#fff6e0,#f6e2bd);box-shadow:0 2px 8px rgba(154,122,44,.25)}.bg-badge.gagne span{filter:none}
+@media print{.bg-bloc{break-inside:avoid}}
+/* ===== Confort de lecture DYS ===== */
+@font-face{font-family:"OpenDyslexic";src:url(fonts/opendyslexic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OpenDyslexic";src:url(fonts/opendyslexic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+.dys-btn{position:fixed;left:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,250,243,.85);backdrop-filter:blur(6px);font:700 1rem/1 Georgia,serif;color:#6b4a36;cursor:pointer;box-shadow:0 2px 10px rgba(60,40,25,.15);opacity:.7;transition:opacity .2s}
+.dys-btn:hover,.dys-btn.actif{opacity:1}.dys-btn.actif{background:#8a5f45;color:#fff}
+.dys-panneau{position:fixed;left:14px;bottom:66px;z-index:60;width:min(300px,calc(100vw - 28px));display:flex;flex-direction:column;gap:.5rem;padding:1rem;border-radius:16px;background:#fffaf3;box-shadow:0 8px 28px rgba(60,40,25,.22);font-size:.95rem}
+.dys-panneau label{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}.dys-panneau small{color:var(--texte-doux)}
+html.dys-police body,html.dys-police input,html.dys-police textarea,html.dys-police button,html.dys-police select,html.dys-police h1,html.dys-police h2,html.dys-police h3,html.dys-police h4{font-family:"OpenDyslexic",Verdana,sans-serif!important}
+html.dys-grand{font-size:118%}
+html.dys-espace body{line-height:1.85;letter-spacing:.02em;word-spacing:.08em}html.dys-espace p,html.dys-espace li{margin-bottom:.8em}
+html.dys-calme *{animation:none!important;transition:none!important}
+html.dys-calme body{background:#f7f1e6!important}html.dys-calme .halo,html.dys-calme .deco-cotes,html.dys-calme .deco{display:none!important}
+@media print{.dys-btn,.dys-panneau{display:none!important}}
+.dys-panneau[hidden]{display:none!important}
+.dys-panneau{letter-spacing:normal!important;word-spacing:normal!important;line-height:1.35!important;font-size:.95rem!important}

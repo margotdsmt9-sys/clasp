@@ -44,12 +44,13 @@
   }
 
   // ----- Accueil de la page -----
-  function accueil(onglet='seance'){
+  function accueil(onglet= location.hash==='#jeux' ? 'jeux' : 'seance'){
     const err=ERREURS.lire(), dus=motsDus();
-    z.innerHTML = `<div class="rv-onglets"><button class="${onglet==='seance'?'actif':''}" data-o="seance">🎯 Séance du jour</button><button class="${onglet==='erreurs'?'actif':''}" data-o="erreurs">📕 Mes erreurs <span class="pastille-rev">${err.length}</span></button></div>
+    z.innerHTML = `<div class="rv-onglets"><button class="${onglet==='seance'?'actif':''}" data-o="seance">🎯 Séance du jour</button><button class="${onglet==='erreurs'?'actif':''}" data-o="erreurs">📕 Mes erreurs <span class="pastille-rev">${err.length}</span></button><button class="${onglet==='jeux'?'actif':''}" data-o="jeux">🎮 Jeux</button></div>
       <div id="rv-corps"></div>`;
     z.querySelectorAll('.rv-onglets button').forEach(b=>b.onclick=()=>accueil(b.dataset.o));
     const c=z.querySelector('#rv-corps');
+    if(onglet==='jeux'){ JEUX.ouvrir(c); return; }
     if(onglet==='seance'){
       c.innerHTML = `<div class="regle rv-carte">
         <h2>🎯 Séance du jour</h2>
@@ -102,6 +103,7 @@
         conclure(ok, `<br>Phrase : ${x.q.split(/\s+/).map(m=>dit.has(norm(m))?echap(m):`<mark>${echap(m)}</mark>`).join(' ')}${manques.length?` <small>(${manques.length} mot${manques.length>1?'s':''} à revoir en jaune)</small>`:''}`); };
     };
     const fin=()=>{
+      if(typeof compterSemaine==='function') compterSemaine('seances');
       z.innerHTML=`<div class="regle rv-carte"><h2>🎉 Séance terminée !</h2><p class="rv-score">${bons} / ${liste.length}</p>
         <p>Il te reste <strong>${ERREURS.nombre()}</strong> erreur${ERREURS.nombre()>1?'s':''} dans ton carnet. ${bons===liste.length?'Parfait, bravo !':'Les questions ratées reviendront dans tes prochaines séances.'}</p>
         <p><button class="btn" id="rv-encore">Une autre séance</button> <button class="btn btn-clair" id="rv-retour">Retour</button></p></div>`;

@@ -193,3 +193,24 @@ function confettis(){
     h1.replaceWith(b);
   }
 })();
+
+// ===== Compteurs de la semaine (défi de la semaine, badges) =====
+function semaineISO(d=new Date()){ const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const j=x.getUTCDay()||7; x.setUTCDate(x.getUTCDate()+4-j); const a=new Date(Date.UTC(x.getUTCFullYear(),0,1)); return x.getUTCFullYear()+'-'+Math.ceil(((x-a)/864e5+1)/7); }
+function compterSemaine(cle){ let s={}; try{ s=JSON.parse(lireLS('clasp-semaine'))||{}; }catch(e){} const w=semaineISO(); if(s.w!==w) s={w}; s[cle]=(s[cle]||0)+1; ecrireLS('clasp-semaine',JSON.stringify(s));
+  let t={}; try{ t=JSON.parse(lireLS('clasp-totaux'))||{}; }catch(e){} t[cle]=(t[cle]||0)+1; ecrireLS('clasp-totaux',JSON.stringify(t)); }
+
+// ===== Confort de lecture (police adaptée aux élèves DYS, taille, espacement) =====
+(function(){
+  const OPTS=[['police','Police adaptée (OpenDyslexic)'],['grand','Texte plus grand'],['espace','Plus d\'espace entre les lignes et les lettres'],['calme','Couleurs plus douces, sans animations']];
+  let r={}; try{ r=JSON.parse(lireLS('clasp-dys'))||{}; }catch(e){}
+  const appliquer=()=>OPTS.forEach(([k])=>document.documentElement.classList.toggle('dys-'+k,!!r[k]));
+  appliquer();
+  const b=document.createElement('button'); b.className='dys-btn'; b.type='button'; b.title='Confort de lecture'; b.setAttribute('aria-label','Confort de lecture'); b.textContent='Aa';
+  const p=document.createElement('div'); p.className='dys-panneau'; p.hidden=true;
+  p.innerHTML='<strong>Confort de lecture</strong>'+OPTS.map(([k,t])=>`<label><input type="checkbox" data-k="${k}" ${r[k]?'checked':''}> ${t}</label>`).join('')+'<small>Ton choix est gardé sur cet appareil.</small>';
+  p.querySelectorAll('input').forEach(i=>i.onchange=()=>{ r[i.dataset.k]=i.checked; ecrireLS('clasp-dys',JSON.stringify(r)); appliquer(); b.classList.toggle('actif',Object.values(r).some(Boolean)); });
+  b.classList.toggle('actif',Object.values(r).some(Boolean));
+  b.onclick=e=>{ e.stopPropagation(); p.hidden=!p.hidden; };
+  document.addEventListener('click',e=>{ if(!p.contains(e.target)&&e.target!==b) p.hidden=true; });
+  document.body.append(b,p);
+})();
