@@ -21,7 +21,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:syste
 </div>
 <script>
 (async function(){
-  const ITER=300000, V='mxq0z294', CLE='cle-clasp';
+  const ITER=300000, V='mxq1454z', CLE='cle-clasp';
   const porte=document.getElementById('porte'), err=document.getElementById('err');
   let brut;
   async function charger(){ if(!brut){ const r=await fetch('coffre.bin?v='+V); brut=new Uint8Array(await r.arrayBuffer()); } return brut; }
@@ -46,7 +46,10 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:syste
     document.open(); document.write(h); document.close();
   }
   const memo=localStorage.getItem(CLE)||sessionStorage.getItem(CLE);
-  if(memo){ try{ return afficher(await ouvrir(deb64(memo))); }catch(e){ localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } }
+  if(memo){ try{ return afficher(await ouvrir(deb64(memo))); }catch(e){
+      // coffre peut-être encore en cache : on le recharge une fois avant de redemander le mot de passe
+      try{ const r=await fetch('coffre.bin?v='+V+'&r='+Date.now(),{cache:'reload'}); brut=new Uint8Array(await r.arrayBuffer()); return afficher(await ouvrir(deb64(memo))); }
+      catch(e2){ localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } } }
   porte.hidden=false; document.getElementById('mdp').focus();
   document.getElementById('f').onsubmit=async e=>{ e.preventDefault(); err.textContent='⏳ Ouverture…';
     try{ const k=await deriver(document.getElementById('mdp').value.trim()); const F=await ouvrir(k);
