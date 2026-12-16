@@ -32,6 +32,7 @@
       <button class="btn" id="sv-restaurer" type="button">♻️ Récupérer ma progression</button>
       <p class="sv-msg" id="sv-msg" role="status"></p></div></div></div>`;
   const code = z.querySelector('#sv-code'), msg = z.querySelector('#sv-msg');
+  if(location.hash==='#sauvegarde') setTimeout(()=>{ z.scrollIntoView({behavior:'smooth',block:'start'}); z.querySelector('#sv-coller').focus({preventScroll:true}); }, 300);
   z.querySelector('#sv-creer').onclick = async () => { code.value = await exporter(); z.querySelector('#sv-copier').disabled = z.querySelector('#sv-fichier').disabled = false; code.select(); };
   z.querySelector('#sv-copier').onclick = async () => { try{ await navigator.clipboard.writeText(code.value); }catch(e){ code.select(); document.execCommand('copy'); } z.querySelector('#sv-copier').textContent='✅ Copié !'; };
   z.querySelector('#sv-fichier').onclick = () => { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain'})); a.download=`clasp-sauvegarde-${(lireLS('clasp-eleve-nom')||'eleve').replace(/\s+/g,'-')}-${new Date().toISOString().slice(0,10)}.txt`; a.click(); };
