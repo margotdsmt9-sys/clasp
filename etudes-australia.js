@@ -118,11 +118,11 @@ ETUDES["a1-2"] = {
         { type:"questions", titre:"1. Which animals did you see?", consigne:"Parmi ces animaux, lesquels as-tu vus dans la vidéo ? A shark, a snake, a wallaby, a crocodile, a starfish, a jellyfish, a spider, a toad / a frog, a quokka, a fox.", items:[
           {q:"In the video, I saw…"} ]},
         { type:"trous", titre:"2. Listen! Complete the text", consigne:"Écoute le début de la vidéo et complète.", items:[
-          {p:"Australia is the world's ___ island.", a:"le plus grand", r:["largest","biggest"], e:"the largest island = la plus grande île."},
-          {p:"… resulted in more than ___ percent of the species found in Australia…", a:"un nombre", r:["80","eighty"], e:"more than 80 percent."},
-          {p:"… being ___ to this vast land.", a:"uniques", r:["unique","endemic"], e:"unique = qu'on ne trouve que là."},
-          {p:"And for the ___, living here means living among…", a:"les êtres humains", r:["humans","people"], e:"the humans = les humains."},
-          {p:"… some of the world's ___ animals.", a:"les plus mortels", r:["deadliest","most dangerous"], e:"the deadliest = les plus mortels (superlatif de deadly)."} ]},
+          {p:"Australia is the world's ___ island.", a:"le plus grand", r:["largest"], e:"the largest island = la plus grande île."},
+          {p:"… resulted in more than ___ percent of the species found in Australia…", a:"un nombre", r:["eighty","80"], e:"more than eighty percent."},
+          {p:"… being ___ to this vast land.", a:"qu'on ne trouve que là", r:["endemic"], e:"endemic = endémique : qu'on ne trouve que dans ce pays."},
+          {p:"And for the ___, living here means living among…", a:"les habitants", r:["locals"], e:"the locals = les habitants du pays."},
+          {p:"… some of the world's ___ animals.", a:"les plus dangereux", r:["most dangerous"], e:"the most dangerous = les plus dangereux (superlatif d'un adjectif long : the most + adjectif)."} ]},
         { type:"relie", titre:"3. Emotions", consigne:"Relie chaque émotion à sa traduction. Lesquelles ressens-tu face à ces animaux ?", paires:[
           ["cautious","prudent"],["reckless","imprudent"],["anxious","anxieux"],["carefree","insouciant"],["fearful","craintif"],["confident","sûr de soi"],["wary","méfiant"],["trustful","confiant"] ]}
       ]},
