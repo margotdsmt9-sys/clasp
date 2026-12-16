@@ -130,3 +130,8 @@
 .lecture-choix h2{font-size:1.3rem}
 .docs-vo a.retour-liste{background:none;border-color:transparent;font-weight:700;padding-left:.2rem}
 .docs-vo a.retour-liste:hover{text-decoration:underline;background:none}
+/* Liste des lectures rangée par difficulté puis par durée */
+.vo-groupe{margin:1.6rem 0 2rem}
+.vo-diff{font-size:1.35rem;margin:0 0 .4rem;display:flex;align-items:center;gap:.6rem;border-bottom:2px solid rgba(47,111,115,.25);padding-bottom:.3rem}
+.vo-diff .diff{font-size:1rem;letter-spacing:.1em}
+.vo-duree{font-size:.95rem;font-weight:700;color:var(--texte-doux);margin:1rem 0 .5rem;text-transform:none}

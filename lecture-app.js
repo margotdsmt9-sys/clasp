@@ -23,15 +23,26 @@
     docs.remove();
     document.title = 'Lecture VO ' + NIVEAUX[niv].nom + ' · Clasp';
     const activites = x => [COMPREHENSION && COMPREHENSION[x.id] ? '🎯 Quiz' : '', x.recherche ? '🔍 Chasse aux mots' : '', x.exercice ? '🧩 Texte à trous' : ''].filter(Boolean).join(' · ');
-    document.getElementById('lecture').innerHTML = `
-      <p class="intro-liste-vo">Les lectures ${NIVEAUX[niv].nom} sont rangées de la plus facile à la plus difficile. Choisis-en une pour la lire en ligne.</p>
-      <div class="themes-grille">${liste.map((x,i)=>`<a class="carte theme-carte lecture-choix" href="lecture.html?niveau=${niv}&texte=${x.id}">
-        <div class="theme-num">Lecture ${i+1} ${points(x)}</div>
+    const minutes = x => x.duree ? parseFloat(x.duree) : x.texte.replace(/\[([^|\]]+)\|[^\]]+\]/g,'$1').split(/\s+/).length / 120;
+    const tranche = x => { const m = minutes(x); return m < 5 ? 0 : m <= 10 ? 1 : 2; };
+    const NOMS_DIFF = ['Facile','Moyen','Plus difficile','Difficile','Très difficile'];
+    const NOMS_DUREE = ['⏱️ Moins de 5 min','⏱️ Entre 5 et 10 min','⏱️ Plus de 10 min'];
+    const tries = liste.slice().sort((a,b)=>(a.difficulte||1)-(b.difficulte||1) || minutes(a)-minutes(b));
+    let num = 0;
+    const carte = x => `<a class="carte theme-carte lecture-choix" href="lecture.html?niveau=${niv}&texte=${x.id}">
+        <div class="theme-num">Lecture ${++num} ${points(x)}</div>
         <h2>${x.titre}</h2>
         ${x.resume?`<p>${x.resume}</p>`:''}
         <p class="meta-vo">⏱️ ${duree(x)} de lecture${x.type==='dialogue'?' · 💬 Dialogue':''}</p>
         ${activites(x)?`<p class="meta-vo">${activites(x)}</p>`:''}
-        <span class="theme-go">Lire le texte →</span></a>`).join('')}</div>`;
+        <span class="theme-go">Lire le texte →</span></a>`;
+    const diffs = [...new Set(tries.map(x=>x.difficulte||1))];
+    document.getElementById('lecture').innerHTML = `
+      <p class="intro-liste-vo">Les lectures ${NIVEAUX[niv].nom} sont rangées par difficulté, puis par durée. Choisis-en une pour la lire en ligne.</p>
+      ${diffs.map(d=>{ const groupe = tries.filter(x=>(x.difficulte||1)===d);
+        return `<section class="vo-groupe"><h2 class="vo-diff"><span class="diff">${'●'.repeat(d)}${'○'.repeat(Math.max(0,maxDiff-d))}</span> ${NOMS_DIFF[d-1]||'Niveau '+d}</h2>
+        ${[0,1,2].filter(t=>groupe.some(x=>tranche(x)===t)).map(t=>`<h3 class="vo-duree">${NOMS_DUREE[t]}</h3>
+        <div class="themes-grille">${groupe.filter(x=>tranche(x)===t).map(carte).join('')}</div>`).join('')}</section>`; }).join('')}`;
     return;
   }
   docs.innerHTML = `<a class="retour-liste" href="lecture.html?niveau=${niv}">← Toutes les lectures ${NIVEAUX[niv].nom}</a>` +
