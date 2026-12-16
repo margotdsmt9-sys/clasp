@@ -115,7 +115,7 @@ ETUDES["a1-3"] = {
     icone: "🎬",
     intro: "Une vidéo pour le mois de l'histoire autochtone (Indigenous History Month, en juin). Regarde-la une première fois sans rien noter, puis note tous les mots que tu as retenus.",
     vocab: "🎬 Doc 3 · Indigenous History Month",
-    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/CISeEFTsgDA", alt:"Vidéo : The word Indigenous explained, CBC Kids News", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+    doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/339638fc117d1adf", alt:"Vidéo : The word Indigenous explained, CBC Kids News", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
       source:{ texte:"The word Indigenous explained, CBC Kids News (YouTube)", lien:"https://www.youtube.com/watch?v=CISeEFTsgDA" } },
     etapes: [
       { titre:"First viewing", icone:"👀", activites: [
@@ -152,7 +152,7 @@ ETUDES["a1-3"] = {
     icone: "🥁",
     intro: "Une vidéo de tourisme qui présente les cultures autochtones du Canada. Que nous apprend-elle de plus que les documents précédents ? 🎨 Indice : l'art !",
     vocab: "🥁 Doc 4 · Canada Explore",
-    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/OzpKdPEBLfQ", alt:"Vidéo : Indigenous Canada – A Story to Tell", legende:"Watch the video! Écoute bien le passage « They need to leave… » vers 1:00. Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+    doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/58c3bb63ca34d809", alt:"Vidéo : Indigenous Canada – A Story to Tell", legende:"Watch the video! Écoute bien le passage « They need to leave… » vers 1:00. Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
       source:{ texte:"Indigenous Canada – A Story to Tell (YouTube)", lien:"https://www.youtube.com/watch?v=OzpKdPEBLfQ" } },
     etapes: [
       { titre:"Watch and classify", icone:"🔍", activites: [
