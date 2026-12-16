@@ -174,7 +174,7 @@ ETUDES["a1-2"] = {
     icone: "🦄",
     intro: "La publicité de l'office du tourisme australien : un kangourou, une licorne… et plein de choses à faire ! Regarde-la une première fois sans rien noter, puis une deuxième fois pour compléter les activités. 🦘 Fun fact: « G'day, mate! » means « Hello, my friend! » in Australian English.",
     vocab: "🦄 Doc 4 · Come and Say G'day",
-    doc: { type:"video", src:"https://www.youtube-nocookie.com/embed/DEjgK96R0GA", alt:"Vidéo : publicité « Come and Say G'day » de Tourism Australia", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
+    doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/fbd62f681fbd827c", alt:"Vidéo : publicité « Come and Say G'day » de Tourism Australia", legende:"Watch the video! Si elle ne s'affiche pas, ouvre-la dans un nouvel onglet.",
       source:{ texte:"Tourism Australia, « Come and Say G'day », sur YouTube", lien:"https://www.youtube.com/watch?v=DEjgK96R0GA" } },
     etapes: [
       { titre:"Before watching", icone:"🔮", activites: [

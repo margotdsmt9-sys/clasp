@@ -8,7 +8,7 @@ ETUDES["a1-3"] = {
   carte: {
     titre: "A beaded map of Canada",
     icone: "🗺️",
-    intro: "Une carte du Canada entièrement brodée de perles par des artistes autochtones. Que nous apprend-elle sur le pays ? 🎵 Pour commencer, écoute un extrait de musique autochtone et devine le thème de la séquence : <a href=\"https://www.youtube.com/watch?v=_QItPa24xPI\" target=\"_blank\" rel=\"noopener\">écouter la musique ↗</a>. Rituel : à chaque cours, un groupe présente une communauté autochtone du Canada en 2 ou 3 phrases.",
+    intro: "Une carte du Canada entièrement brodée de perles par des artistes autochtones. Que nous apprend-elle sur le pays ? Rituel : à chaque cours, un groupe présente une communauté autochtone du Canada en 2 ou 3 phrases.",
     vocab: "🗺️ Doc 1 · A beaded map of Canada",
     doc: { type:"image", src:"documents/canada/beadwork-map.jpg", alt:"Carte du Canada réalisée en perles brodées : chaque province a ses couleurs, ses fleurs, ses animaux et ses symboles autochtones.",
       source:{ texte:"Beadwork by Amanda Laliberte, Ashley Copage, Ashley McKenzie-Dion, Didi Grandjambe, Jennelle Doyle, Joelle Charlie, Kyla Woodward, Lenore Augustine, Marissa Magneson, Mellz Compton, Monique Jolly and Rena Laboucan. Graphic design by Justin Romero." } },
