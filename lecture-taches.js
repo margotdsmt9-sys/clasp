@@ -1,12 +1,12 @@
 // ===== Lecture VO : activités après la lecture, différentes selon le niveau (2026-12-16) =====
 // Types : voix (lire à voix haute), oral (compte rendu oral), ecrit (compte rendu écrit),
 //         avis (donner son avis par écrit), essai (réponse argumentée), debat (questions de discussion).
-// Par défaut, chaque texte reçoit 2 activités (3 en C1-C2) tirées du réservoir de son niveau,
+// Par défaut, chaque texte reçoit 1 activité tirées du réservoir de son niveau,
 // en tournant d'un texte à l'autre pour varier. Un texte peut imposer les siennes : taches:["oral","ecrit"].
 const TACHES_NIVEAUX = {
-  a1: ['voix','oral','ecrit'],
-  b1: ['ecrit','oral','avis','voix'],
-  c1: ['ecrit','oral','essai']
+  a1: ['oral','ecrit','avis'],
+  b1: ['oral','ecrit','avis'],
+  c1: ['oral','ecrit','essai']
 };
 const TACHES = {
   voix:  { ico:'🗣️', titre:'Lis à voix haute', oral:true,
@@ -37,13 +37,13 @@ const TACHES = {
 function tachesLecture(z, L, niv, index){
   if(!z) return;
   const reserve = TACHES_NIVEAUX[niv] || TACHES_NIVEAUX.a1;
-  const nb = niv==='c1' ? 3 : 2;
+  const nb = 1; // une seule activité par texte (demande de Santosh), qui change d'un texte à l'autre
   const liste = L.taches || Array.from({length:Math.min(nb,reserve.length)},(_,k)=>reserve[(index+k)%reserve.length]);
   const pick = (v) => (v && typeof v==='object') ? (v[niv]||v.b1||v.a1) : v;
   const echap = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const cle = t => `clasp-vo-${L.id}-${t}`;
 
-  let html = `<h2>🎯 Après la lecture</h2><p class="taches-intro">Choisis une ou plusieurs activités. ${niv==='c1'?'Elles prennent appui sur les questions de discussion ci-dessous.':''}</p>`;
+  let html = `<h2>🎯 Après la lecture</h2>`;
   if(L.discussion && L.discussion.length) html += `<div class="tache-debat"><h3>💭 Questions de discussion</h3><ul>${L.discussion.map(q=>`<li>${echap(q)}</li>`).join('')}</ul></div>`;
   html += liste.map(t=>{ const T=TACHES[t]; if(!T) return '';
     const am = pick(T.amorces)||[];
