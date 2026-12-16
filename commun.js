@@ -122,10 +122,11 @@ const COULEURS_NIVEAUX = { a1:'#b8892f', b1:'#b25a3a', c1:'#6f7f45' };
   document.querySelectorAll('.niv-nom').forEach(el=>el.textContent=n.nom+' · '+n.titre);
   document.title=`${n.nom} · Clasp`;
   if(!themesTries(NIV).length){z.innerHTML='<p class="niv-bientot">Les thèmes de ce niveau arrivent bientôt.</p>';return;}
-  z.innerHTML=themesTries(NIV).map(([t,th],i)=>`<a class="carte theme-carte" href="${lien('documents.html',NIV,t)}">
+  z.innerHTML=themesTries(NIV).map(([t,th],i)=>{ const st=STYLES_THEMES[NIV+'-'+t]||{}; return `<a class="carte theme-carte${st.couleur?' theme-colore':''}" style="${st.couleur?`--tc:${st.couleur};--tf:${st.fonce||st.couleur}`:''}" href="${lien('documents.html',NIV,t)}">
+    ${st.banniere?`<div class="theme-bandeau" style="background-image:url('${st.banniere}')"></div>`:''}
     <div class="theme-num">Thème ${i+1} ${pointsDiff(NIV,t)}</div><h2>${th.titre}</h2>
     ${th.resume?`<p><strong>📚 Vocabulaire :</strong> ${th.resume.voc}</p><p><strong>✏️ Grammaire :</strong> ${th.resume.gram}</p>`:''}
-    ${barreProgres(NIV,t)}<span class="theme-go">${progression(NIV,t).fait?'Continuer le thème →':'Commencer le thème →'}</span></a>`).join('');
+    ${barreProgres(NIV,t)}<span class="theme-go">${progression(NIV,t).fait?'Continuer le thème →':'Commencer le thème →'}</span></a>`; }).join('');
 })();
 // Fond animé (bulles floues) + halo qui suit la souris
 const fond=document.createElement('div'); fond.className='fond';

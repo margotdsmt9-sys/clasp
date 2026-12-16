@@ -587,3 +587,11 @@ footer .lien-aide:hover{opacity:1}
 .it-boutons .btn,.it-boutons .btn:visited{color:#ffd9d3!important}
 .it-boutons .btn:hover{color:#fff!important}
 .it-boutons .btn svg{stroke:currentColor}
+/* Cartes de thème colorées (page d'un niveau) */
+.theme-colore{background:color-mix(in srgb,var(--tc) 13%,rgba(255,255,255,.6));border-left:5px solid var(--tc);overflow:hidden}
+.theme-colore:hover{background:color-mix(in srgb,var(--tc) 19%,rgba(255,255,255,.6))}
+.theme-colore h2{color:var(--tf)}
+.theme-colore .theme-num{color:var(--tc)}
+.theme-colore .theme-go{color:var(--tf)}
+.theme-colore .prog-barre span{background:var(--tc)}
+.theme-bandeau{height:70px;margin:-1.4rem -1.4rem .9rem calc(-1.4rem - 5px);background-size:cover;background-position:center}
