@@ -120,20 +120,20 @@ ETUDES["a1-3"] = {
     etapes: [
       { titre:"First viewing", icone:"👀", activites: [
         { type:"questions", titre:"1. What did you hear?", consigne:"Après la première écoute, note les mots que tu as entendus pour chaque catégorie.", items:[
-          {q:"Characters (who?):"},
-          {q:"Place (where?):"},
-          {q:"Topic (what?):"} ]}
+          {q:"Characters (who?):", r:"A young Algonquin presenter (CBC Kids News), and the three Indigenous groups: First Nations, Inuit and Métis."},
+          {q:"Place (where?):", r:"Canada (all across the country, and the Arctic for the Inuit)."},
+          {q:"Topic (what?):", r:"The meaning of the word « Indigenous », and the right words to use."} ]}
       ]},
       { titre:"Listen for details", icone:"🎧", activites: [
-        { type:"questions", titre:"1. Second viewing", consigne:"Regarde à nouveau la vidéo et réponds aux questions. Ta professeure corrigera en classe.", items:[
-          {q:"Which First Nations communities do you hear?"},
-          {q:"How many Indigenous people live in Canada today?"},
-          {q:"For how many years have they lived in Canada?"},
-          {q:"Which words are offensive today?"},
-          {q:"How many Indigenous languages are there?"} ]},
+        { type:"questions", titre:"1. Second viewing", consigne:"Regarde à nouveau la vidéo et réponds aux questions, puis compare avec la proposition.", items:[
+          {q:"Which First Nations communities do you hear?", r:"Algonquin, Cree, Mohawk, Haudenosaunee… and many others."},
+          {q:"How many Indigenous people live in Canada today?", r:"About 1 million people identify as Indigenous."},
+          {q:"For how many years have they lived in Canada?", r:"For over 12,000 years, long before it was called Canada."},
+          {q:"Which words are offensive today?", r:"« Indian », « Native » and « Aboriginal » are not used much anymore, and they can be offensive. It is better to use the name of the Nation (Cree, Mohawk…), or « Indigenous »."},
+          {q:"How many Indigenous languages are there?", r:"The First Nations alone include over 50 different nations, with 50 different languages."} ]},
         { type:"questions", titre:"2. Third viewing: the culture", consigne:"Note les éléments de culture que tu entends, et ce que veut dire le mot « Canada ».", items:[
-          {q:"Elements of Indigenous culture:"},
-          {q:"The word « Canada » means…"} ]}
+          {q:"Elements of Indigenous culture:", r:"Each nation has its own culture, languages, laws and spiritual beliefs. They gave Canada words, inventions (the canoe, the kayak), ideas and games."},
+          {q:"The word « Canada » means…", r:"« Canada » comes from « kanata », a First Nations word from the St. Lawrence region that means « village » or « settlement »."} ]}
       ]},
       { titre:"Identity card", icone:"🧠", activites: [
         { type:"redaction", titre:"Indigenous culture in Canada", consigne:"Fais la « carte d'identité » de la culture autochtone du Canada : qui, où, depuis quand, quelles langues, quelles traditions.",
