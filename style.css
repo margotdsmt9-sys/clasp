@@ -600,3 +600,8 @@ footer .lien-aide:hover{opacity:1}
 .etape-interro .etape-num{background:#a2453f!important;color:#fff}
 .apres-quiz{text-align:center;margin:.6rem 0 0}
 .apres-quiz a{color:#a2453f;font-weight:700}
+/* Pages élargies + dessins dans les marges sur toutes les pages (2026-12-16) */
+header,main,footer{max-width:1200px}
+main,footer{position:relative;z-index:1}
+header{z-index:20}
+.deco-cotes .deco{color:var(--deco,#8a5f45)}
