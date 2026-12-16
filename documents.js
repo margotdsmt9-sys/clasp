@@ -40,6 +40,7 @@
     <a class="cote-lien r-gram" href="${lien('grammaire.html')}"><span class="cote-ico">✏️</span><span><strong>Grammaire</strong><small>${T.resume?T.resume.gram:'Les règles du thème'}</small></span></a>
     <a class="cote-lien r-ex" href="${lien('exercices.html')}"><span class="cote-ico">📝</span><span><strong>Exercices</strong><small>${nbEx} exercices corrigés</small></span></a>
     <a class="cote-lien r-quiz" href="${lien('quiz.html')}"><span class="cote-ico">🎯</span><span><strong>Quiz</strong><small>${nbQuiz} questions</small></span></a>
+    <a class="cote-lien r-interro" href="${lien('interro.html')}"><span class="cote-ico">📋</span><span><strong>Interro</strong><small>${lireLS(`clasp-interro-${NIV}-${TH}`)?'Déjà rendue : voir ma note':'Un seul essai, notée sur 20'}</small></span></a>
     <button class="cote-lien cote-imprimer" id="imprimer" type="button"><span class="cote-ico">🖨️</span><span><strong>Fiche de vocabulaire</strong><small>Tous les mots, à imprimer</small></span></button>
   </aside>`;
 
