@@ -79,7 +79,9 @@
     <div class="regle lecture-carte"><h2>${COMPREHENSION[L.id]?'✍️ Pour aller plus loin : réponds avec tes mots':'Questions de compréhension'}</h2>
       <ol class="questions-vo">${L.questions.map(([q,r])=>`<li>${q} <details><summary>Voir la réponse</summary> ${r}</details></li>`).join('')}</ol></div>
     ${L.recherche?'<div class="regle lecture-carte" id="recherche-vo"></div>':''}
-    ${L.exercice?'<div class="regle lecture-carte" id="exercice-vo"></div>':''}`;
+    ${L.exercice?'<div class="regle lecture-carte" id="exercice-vo"></div>':''}
+    <div class="regle lecture-carte" id="taches-vo"></div>`;
+  if(typeof tachesLecture==='function') tachesLecture(document.getElementById('taches-vo'), L, niv, liste.indexOf(L)); else document.getElementById('taches-vo').remove();
   if(COMPREHENSION[L.id] && typeof exerciceComprehension==='function') exerciceComprehension(document.getElementById('comprehension-vo'), COMPREHENSION[L.id]);
   if(L.recherche && typeof exerciceRecherche==='function') exerciceRecherche(document.getElementById('recherche-vo'), L.recherche, document.querySelector('.texte-vo'));
   if(L.exercice && typeof exerciceTrous==='function') exerciceTrous(document.getElementById('exercice-vo'), L.exercice);

@@ -230,3 +230,45 @@ if(typeof COMPREHENSION!=="undefined") Object.assign(COMPREHENSION, {
     {type:"ordre", q:"Put the story in order.", etapes:["Della counts her money.","She sells her hair.","She buys a chain for Jim's watch.","Jim gives her combs.","Jim says he sold his watch."]}
   ]
 });
+
+// ---------- A1-A2 : un texte plus long (5 à 10 min) ----------
+LECTURES.a1.push({
+  id: "hansel-gretel",
+  difficulte: 2,
+  resume: "Thème Halloween · Le conte de Hansel et Gretel : deux enfants perdus dans la forêt trouvent une maison en bonbons… et une sorcière !",
+  titre: "Hansel and Gretel",
+  auteur: "Adapted version from the Brothers Grimm",
+  source: "Adapted version from « Hansel and Gretel », Jacob et Wilhelm Grimm, Kinder- und Hausmärchen (1812). Domaine public.",
+  texte: `Once upon a time, a poor [woodcutter|bûcheron] lived near a big, dark [forest|forêt] with his two children, Hansel and Gretel, and their [stepmother|belle-mère].
+They were very poor. One winter, there was no more food in the house. "We have only one piece of bread," said the stepmother. "Tomorrow, we take the children into the forest and we leave them there."
+The father was very sad, but he said yes. Hansel was not asleep. He heard everything.
+That night, Hansel went out. The moon was bright, and there were small white [pebbles|cailloux] in front of the house. He put a lot of pebbles in his [pocket|poche].
+The next morning, the family walked into the forest. Every few minutes, Hansel dropped a white pebble on the path. In the middle of the forest, the parents made a fire. "Stay here and sleep," said the stepmother. "We are going to cut wood. We will come back tonight."
+But they did not come back. The night was dark and cold. Gretel cried. "Don't cry," said Hansel. "Wait for the moon." When the moon came up, the white pebbles were shining on the path. The children followed them, and in the morning they were home again!
+A few weeks later, there was no food again. This time, the stepmother locked the door at night, and Hansel could not take pebbles. In the forest, he dropped little pieces of bread on the path. But the birds were hungry: they ate all the bread! Hansel and Gretel could not find the way home. They were lost.
+They walked for three days. They were tired, cold and very hungry. Suddenly, they saw a beautiful white bird. It sang and flew in front of them, and they followed it.
+And then they saw it: a little house made of bread, with a roof of cake and windows of sugar! The children were so hungry! Hansel ate a piece of the roof, and Gretel ate a piece of the window.
+The door opened, and a very old woman came out. She had red eyes and a long nose. "Oh, poor children! Come in, come in!" she said with a soft voice. She gave them milk, pancakes, apples and nuts. Then she showed them two little white beds.
+But the old woman was not kind. She was a [witch|sorcière]! She built the house of sweets to catch children… and to eat them!
+The next morning, she took Hansel and locked him in a [cage|cage]. "Gretel, cook a lot of food for your brother," she shouted. "When he is fat, I will eat him!"
+Every morning, the witch said, "Hansel, show me your finger. Are you fat?" But the witch could not see very well. Hansel showed her a small bone. "Still too thin!" said the witch.
+After four weeks, the witch was angry. "Fat or thin, today I will eat him! Gretel, look in the [oven|four]. Is it hot?"
+Gretel was clever. "I don't know how to look in," she said. "You silly girl!" said the witch. "It's easy. Look!" And she put her head in the oven.
+Then Gretel pushed the witch into the oven with all her strength, and she closed the door. That was the end of the wicked witch!
+Gretel ran to the cage and opened it. "Hansel, we are free!" The children found boxes of gold and [jewels|bijoux] in the witch's house. They put them in their pockets.
+They walked through the forest and, at last, they saw their father's house. Their father was so happy! The stepmother was dead, and he was alone and sad. Now, with the gold and the jewels, the little family was never hungry again. And they lived happily ever after.`,
+  questions: [
+    ["Why do the parents leave the children in the forest?", "Because they are very poor and there is no more food."],
+    ["How do the children find their way home the first time?", "They follow the white pebbles in the moonlight."],
+    ["Why can't they find their way the second time?", "The birds ate the pieces of bread."],
+    ["What is the witch's house made of?", "Bread, cake and sugar."],
+    ["How does Gretel save her brother?", "She pushes the witch into the oven."]
+  ]
+});
+if(typeof COMPREHENSION!=="undefined") COMPREHENSION["hansel-gretel"] = [
+  {type:"qcm", q:"What does Hansel drop on the path the first time?", choix:["White pebbles","Pieces of bread","Gold","Apples"]},
+  {type:"vf", q:"The father wants to leave the children in the forest.", rep:false, why:"It is the stepmother's idea. The father is very sad."},
+  {type:"qcm", q:"Who eats the bread on the path?", choix:["The birds","The witch","Gretel","A wolf"]},
+  {type:"vf", q:"The witch can see very well.", rep:false, why:"She can't: Hansel shows her a bone and she thinks it's his finger."},
+  {type:"ordre", q:"Put the story in order.", etapes:["Hansel drops white pebbles.","The birds eat the bread.","The children find a house made of sweets.","The witch locks Hansel in a cage.","Gretel pushes the witch into the oven."]}
+];
