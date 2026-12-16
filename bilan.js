@@ -1,9 +1,13 @@
 // ===== Bilan de l'élève : à imprimer ou à envoyer au professeur sous forme de code =====
-// bilan.html → bilan de l'élève sur cet appareil ; bilan.html#code=… → lecture d'un bilan reçu (côté professeur)
+// bilan.html → bilan de l'élève sur cet appareil ; bilan.html#code=… → lecture d'un bilan reçu (côté professeur, depuis prof.html, page non liée sur le site)
 (function(){
   const z = document.getElementById('bilan'); if(!z) return;
   const echap = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  // Empreinte de contrôle : un code modifié à la main est repéré à la lecture
+  const empreinte = t => { let h=2166136261; for(const c of 'clasp·missD·'+t){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h.toString(36); };
+  const encBrut = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const enc = o => { const b=encBrut(o); return b+'.'+empreinte(b); };
+  const verifier = s => { s=s.trim(); const i=s.lastIndexOf('.'); if(i<0) return {b:s, ok:null}; const b=s.slice(0,i); return {b, ok: empreinte(b)===s.slice(i+1)}; };
   const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/-/g,'+').replace(/_/g,'/')))));
   const themes = [];
   Object.keys(COURS).forEach(k=>themesTries(k).forEach(([t])=>themes.push([k,t])));
@@ -47,8 +51,9 @@
 
   const m = location.hash.match(/code=([^&]+)/);
   if(m){ // Côté professeur
-    let r; try{ r=dec(decodeURIComponent(m[1])); }catch(e){}
-    z.innerHTML = `<h1>📋 Bilan reçu</h1>` + (r ? rendu(r,true)+`<p class="bl-actions"><button class="btn" onclick="print()">🖨️ Imprimer</button> <a class="btn btn-clair" href="bilan.html">Lire un autre code</a></p>`
+    let r, v; try{ v=verifier(decodeURIComponent(m[1])); r=dec(v.b); }catch(e){}
+    const alerte = !r ? '' : v.ok===false ? `<p class="bl-alerte">⚠️ <strong>Attention : ce code a été modifié</strong> après avoir été créé par Clasp. Les résultats affichés ne sont pas fiables.</p>` : v.ok===null ? `<p class="bl-alerte bl-ancien">ℹ️ Code créé avant le contrôle anti-modification : il ne peut pas être vérifié.</p>` : `<p class="bl-verifie">✅ Code vérifié : il n'a pas été modifié.</p>`;
+    z.innerHTML = `<h1>📋 Bilan reçu</h1>` + (r ? alerte+rendu(r,true)+`<p class="bl-actions"><button class="btn" onclick="print()">🖨️ Imprimer</button> <a class="btn btn-clair" href="prof.html">Lire un autre code</a></p>`
       : `<p class="astuce">Ce code n'est pas valide. Vérifie qu'il a été copié en entier.</p>`);
     return;
   }
@@ -61,14 +66,11 @@
     <div class="regle bl-envoi"><h2>📨 Envoyer mon bilan</h2>
       <p>Copie ce code et colle-le dans un message Pronote ou ENT à ton professeur :</p>
       <textarea id="bl-code" rows="3" readonly></textarea>
-      <p class="bl-actions"><button class="btn" id="bl-copier">📋 Copier le code</button> <button class="btn btn-clair" onclick="print()">🖨️ Imprimer mon bilan</button> <span id="bl-ok"></span></p></div>
-    <details class="regle bl-prof"><summary>🎓 Je suis professeur : lire le code d'un élève</summary>
-      <textarea id="bl-lire" rows="3" placeholder="Colle ici le code reçu…"></textarea><p><button class="btn" id="bl-voir">Voir le bilan</button></p></details>`;
+      <p class="bl-actions"><button class="btn" id="bl-copier">📋 Copier le code</button> <button class="btn btn-clair" onclick="print()">🖨️ Imprimer mon bilan</button> <span id="bl-ok"></span></p></div>`;
   const nom=document.getElementById('bl-nom'), cl=document.getElementById('bl-classe');
   nom.value=lireLS('clasp-eleve-nom')||''; cl.value=lireLS('clasp-eleve-classe')||'';
   const maj=()=>{ ecrireLS('clasp-eleve-nom',nom.value.trim()); ecrireLS('clasp-eleve-classe',cl.value.trim());
     const r=collecter(); document.getElementById('bl-rendu').innerHTML=rendu(r,false); document.getElementById('bl-code').value=enc(r); };
   nom.oninput=maj; cl.oninput=maj; maj();
   document.getElementById('bl-copier').onclick=()=>{ const t=document.getElementById('bl-code'); t.select(); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.resolve(document.execCommand('copy'))).then(()=>document.getElementById('bl-ok').textContent='✅ Code copié !'); };
-  document.getElementById('bl-voir').onclick=()=>{ const c=document.getElementById('bl-lire').value.trim(); if(c){ location.hash='code='+encodeURIComponent(c); location.reload(); } };
 })();

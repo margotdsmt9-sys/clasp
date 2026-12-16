@@ -657,3 +657,6 @@ header{z-index:20}
 .rv-type{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;color:#fff;background:#8a5f45;border-radius:6px;padding:0 .35rem;margin-right:.3rem}
 .rv-n{color:#a2453f;font-weight:700;font-size:.85rem}.rv-s{color:#2f6b2f;font-size:.82rem}
 @media(max-width:600px){#menu{gap:.15rem;flex-wrap:wrap;justify-content:center}#menu>a,#menu .deroulant>button{white-space:nowrap;font-size:.88rem;padding:.35rem .55rem}}
+.bl-alerte{background:#fbe3df;border-left:4px solid #a2453f;padding:.6rem .9rem;border-radius:10px}
+.bl-ancien{background:#fdf3dc;border-left-color:#b8892f}
+.bl-verifie{color:#2f6b2f;font-weight:700}

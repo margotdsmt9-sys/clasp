@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace professeur · Clasp</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css?v=202612161039">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇬🇧</text></svg>">
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="index.html"><span class="logo-nom">Clasp</span><span class="logo-sous">Miss D's online classroom</span></a>
+<nav id="menu"></nav>
+</div></header>
+<main>
+<h1>🎓 Espace professeur</h1>
+<p>Colle ici le code de bilan envoyé par un élève sur Pronote ou ÉcoleDirecte. Cette page n'est reliée à aucune autre page du site : garde son adresse dans tes favoris.</p>
+<div class="regle"><textarea id="pr-code" rows="4" placeholder="Colle ici le code reçu…" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:.85rem;padding:.6rem;border-radius:10px"></textarea>
+<p><button class="btn" id="pr-voir">Voir le bilan</button></p></div>
+<script>document.getElementById('pr-voir').onclick=()=>{const c=document.getElementById('pr-code').value.trim(); if(c) location.href='bilan.html#code='+encodeURIComponent(c);};</script>
+</main>
+<footer>Clasp · Miss D's online classroom · <a class="lien-aide" href="aide.html">❓ Aide</a></footer>
+<script src="data.js?v=202612161039"></script>
+<script src="commun.js?v=202612161039"></script>
+<script src="decos.js?v=202612161039"></script>
+<script src="icones.js?v=202612161039"></script>
+</body></html>
