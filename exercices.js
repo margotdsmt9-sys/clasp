@@ -26,6 +26,7 @@ function corriger(){
     const x=EX[d.dataset.i], v=norm(d.querySelector('input').value), ok=x.r.some(r=>norm(r)===v);
     d.classList.toggle('ok',ok); d.classList.toggle('ko',!ok);
     d.querySelector('.corr').textContent = ok ? '✅ '+x.e : `❌ Réponse : ${x.r[0]}. ${x.e}`;
+    if(typeof ERREURS!=='undefined' && v){ const E={type:'trou',niv:NIV,th:TH,q:x.p,a:x.a,r:x.r,e:x.e}; ok ? ERREURS.reussir(E) : ERREURS.noter(E); }
     if(ok) score++;
   });
   const b=document.getElementById('bilan');

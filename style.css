@@ -631,3 +631,29 @@ header{z-index:20}
 .sv-aide{font-size:.85rem;color:var(--texte-doux)}
 .sv-msg.ok{color:#2f6b2f;font-weight:700}.sv-msg.ko{color:#a2453f;font-weight:700}
 @media print{#sauvegarde{display:none}}
+/* Bouton Réviser du menu */
+.lien-reviser{position:relative}
+.pastille-rev{display:inline-block;min-width:1.2rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:#a2453f;color:#fff;font-size:.72rem;font-weight:800;line-height:1.2rem;text-align:center;vertical-align:1px}
+/* Page Réviser */
+.rv-onglets{display:flex;gap:.5rem;margin:1rem 0}
+.rv-onglets button{font:inherit;font-weight:700;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.6);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.rv-onglets button.actif{background:#8a5f45;color:#fff}
+.rv-carte{max-width:760px}
+.rv-stats{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.rv-stats div{flex:1;min-width:140px;background:rgba(255,255,255,.6);border-radius:14px;padding:.7rem;text-align:center}
+.rv-stats strong{display:block;font-family:'Fraunces',serif;font-size:2rem;color:#a2453f}
+.rv-stats span{font-size:.88rem;color:var(--texte-doux)}
+.rv-aide{color:var(--texte-doux);font-size:.9rem}
+.rv-compte{font-size:.85rem;color:var(--texte-doux)}
+.rv-tag{color:#a2453f;font-weight:700}
+.rv-q{font-size:1.15rem}
+.rv-q input,.rv-carte input{font:inherit;padding:.3rem .6rem;border-radius:8px;border:1px solid rgba(0,0,0,.25)}
+.rv-long{width:100%;box-sizing:border-box}
+.rv-bien{color:#2f6b2f;font-weight:600}.rv-mal{color:#8a2f28;font-weight:600}
+.rv-bien mark,.rv-mal mark{background:#ffe59a;padding:0 .15rem;border-radius:3px}
+.rv-score{font-family:'Fraunces',serif;font-size:2.6rem;margin:.2rem 0;color:#a2453f}
+.rv-liste{list-style:none;padding:0}
+.rv-liste li{padding:.35rem 0;border-bottom:1px dashed rgba(0,0,0,.1)}
+.rv-type{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;color:#fff;background:#8a5f45;border-radius:6px;padding:0 .35rem;margin-right:.3rem}
+.rv-n{color:#a2453f;font-weight:700;font-size:.85rem}.rv-s{color:#2f6b2f;font-size:.82rem}
+@media(max-width:600px){#menu{gap:.15rem;flex-wrap:wrap;justify-content:center}#menu>a,#menu .deroulant>button{white-space:nowrap;font-size:.88rem;padding:.35rem .55rem}}

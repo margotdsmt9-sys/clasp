@@ -67,6 +67,13 @@ if(RUBRIQUES.some(r=>r[0]===PAGE) || PAGE==='etude.html') ecrireLS('clasp-dernie
   if(!j.includes(auj)){ j.push(auj); ecrireLS('clasp-jours', JSON.stringify(j.slice(-60))); } }
 // Couleur de chaque niveau (cartes de l'accueil)
 const COULEURS_NIVEAUX = { a1:'#b8892f', b1:'#b25a3a', c1:'#6f7f45' };
+// Nombre de choses à revoir : erreurs du carnet + mots du vocabulaire arrivés à échéance
+function aRevoir(){
+  let n=0; try{ n=(JSON.parse(lireLS('clasp-erreurs'))||[]).length; }catch(e){}
+  const auj=new Date().toISOString().slice(0,10);
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('clasp-leitner-')){ const L=JSON.parse(localStorage.getItem(k))||{}; n+=Object.values(L).filter(x=>x&&x.d&&x.d<=auj).length; } } }catch(e){}
+  return n;
+}
 // Menu principal : Accueil, Cours (déroulant compact : niveau → noms des thèmes), Lecture VO
 (function(){
   const nav=document.getElementById('menu'); if(!nav) return;
@@ -84,6 +91,7 @@ const COULEURS_NIVEAUX = { a1:'#b8892f', b1:'#b25a3a', c1:'#6f7f45' };
   nav.innerHTML=`<a href="index.html" class="${PAGE==='index.html'?'actif':''}">Accueil</a>
     <div class="deroulant"><button class="${enCours?'actif':''}" aria-expanded="false" aria-haspopup="true">Cours <span class="fleche">▾</span></button>
     <div class="panneau">${cols}</div></div>
+    <a href="reviser.html" class="lien-reviser ${PAGE==='reviser.html'?'actif':''}">🔁 Réviser${(()=>{ const n=aRevoir(); return n?`<span class="pastille-rev">${n>99?'99+':n}</span>`:''; })()}</a>
     <div class="deroulant deroulant-lecture"><button class="${['lecture.html','carnet.html'].includes(PAGE)?'actif':''}" aria-expanded="false" aria-haspopup="true">Lecture VO <span class="fleche">▾</span></button>
     <div class="panneau panneau-liste">${Object.entries(NIVEAUX).map(([k,n])=>`<a href="lecture.html?niveau=${k}" class="${PAGE==='lecture.html'&&NIV===k?'actif':''}">📖 ${n.nom} <span>${n.titre}</span></a>`).join('')}
     <a href="carnet.html" class="lien-carnet-menu ${PAGE==='carnet.html'?'actif':''}">📒 Carnet de vocabulaire</a></div></div>`;

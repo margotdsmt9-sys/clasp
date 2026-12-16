@@ -22,6 +22,7 @@ function repondre(k){
   const Q=questions[i], btns=quizEl.querySelectorAll('.choix button'), ret=quizEl.querySelector('.retour');
   btns.forEach(b=>b.disabled=true);
   btns[Q.r].classList.add('bon');
+  const E={type:'qcm',niv:NIV,th:TH,q:Q.q,c:Q.c,r:Q.r,e:Q.e}; if(typeof ERREURS!=='undefined'){ k===Q.r ? ERREURS.reussir(E) : ERREURS.noter(E); }
   if(k===Q.r){score++; ret.innerHTML='✅ Bravo ! '+Q.e; ret.style.color='var(--vert)';}
   else{btns[k].classList.add('faux'); ret.innerHTML='❌ Pas tout à fait. '+Q.e; ret.style.color='var(--rouge)';}
   const s=document.createElement('button'); s.className='btn';

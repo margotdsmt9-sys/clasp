@@ -68,6 +68,10 @@
     if(nom) ecrireLS('clasp-eleve-nom',nom); if(cl) ecrireLS('clasp-eleve-classe',cl);
     fait = { s: sur20(points(rep).n), d: new Date().toISOString().slice(0,10), rep };
     ecrireLS(CLE, JSON.stringify(fait));
+    if(typeof ERREURS!=='undefined'){ const p=points(rep);
+      A.forEach((m,i)=>{ if(!p.okA[i]) ERREURS.noter({type:'mot',niv:NIV,th:TH,q:m[1],r:[m[0]]}); });
+      B.forEach((e,i)=>{ if(!p.okB[i]) ERREURS.noter({type:'trou',niv:NIV,th:TH,q:e.p,a:e.a,r:e.r,e:e.e}); });
+      C.forEach((q,i)=>{ if(!p.okC[i]) ERREURS.noter({type:'qcm',niv:NIV,th:TH,q:q.q,c:q.c,r:q.r,e:q.e}); }); }
     resultat(); scrollTo({top:0,behavior:'smooth'});
   }
 
