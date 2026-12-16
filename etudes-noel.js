@@ -10,10 +10,10 @@ ETUDES["b1-3"] = {
     doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/32aa8ea721bf41c5", alt:"Extrait vidéo : le début du film The Grinch", legende:"Regarde l'extrait trois fois : une première fois sans rien noter, une deuxième fois pour remplir le tableau, une troisième fois en te concentrant sur la consommation." },
     etapes: [
       { titre:"Before watching", icone:"🔮", activites: [
-        { type:"questions", titre:"1. Who is he?", consigne:"Regarde l'image du Grinch déguisé en Père Noël (dans la vidéo) et fais des hypothèses sur l'histoire.", items:[
+        { type:"questions", titre:"1. Who is he?", consigne:"Look at the picture of the Grinch dressed up as Santa (in the video) and make hypotheses about the story.", consigneFr:"Regarde l'image du Grinch déguisé en Père Noël (dans la vidéo) et fais des hypothèses sur l'histoire.", items:[
           {q:"Who is this character? What does he look like?", r:"He's the Grinch. He's a green, hairy creature. He looks ugly, angry and mean, and he is dressed as Santa Claus."},
           {q:"What do you think the story is about?", r:"I think it's a Christmas movie about a monster who hates Christmas and wants to steal it from the people in his town."} ]},
-        { type:"qcm", titre:"2. Are those words real?", consigne:"Dr. Seuss invente beaucoup de mots ! Ces mots existent-ils vraiment en anglais ?", items:[
+        { type:"qcm", titre:"2. Are those words real?", consigne:"Dr. Seuss makes up lots of words! Do these words really exist in English?", consigneFr:"Dr. Seuss invente beaucoup de mots ! Ces mots existent-ils vraiment en anglais ?", items:[
           {q:"Whoville", c:["Real word","Invented word"], r:1, e:"Whoville is the invented town of the Whos."},
           {q:"grumpy", c:["Real word","Invented word"], r:0, e:"grumpy = grincheux. It's a real word!"},
           {q:"Grinch", c:["Real word","Invented word"], r:1, e:"Invented by Dr. Seuss in 1957… but today “a grinch” means someone who hates Christmas!"},
@@ -22,17 +22,17 @@ ETUDES["b1-3"] = {
           {q:"jolly", c:["Real word","Invented word"], r:0, e:"jolly = joyeux. « Holly, jolly Christmas »."} ]}
       ]},
       { titre:"Watching", icone:"🎧", activites: [
-        { type:"questions", titre:"1. First viewing", consigne:"Première écoute, sans prendre de notes. Puis réponds avec ce que tu as retenu.", items:[
+        { type:"questions", titre:"1. First viewing", consigne:"First viewing: don't take any notes. Then answer with what you remember.", consigneFr:"Première écoute, sans prendre de notes. Puis réponds avec ce que tu as retenu.", items:[
           {q:"What type of document is it?", r:"It's an extract from an animated film: the opening of “The Grinch”."},
           {q:"What is the theme of the document?", r:"It's about Christmas, and about a character who hates Christmas and the people who celebrate it."},
           {q:"Were your hypotheses right?", r:"Yes: the Grinch is a mean, lonely creature who hates Christmas."} ]},
-        { type:"questions", titre:"2. Second viewing: fill in the table", consigne:"Deuxième écoute : prends des notes dans les trois colonnes (qui ? quoi ? où ? comment ?).", items:[
+        { type:"questions", titre:"2. Second viewing: fill in the table", consigne:"Second viewing: take notes in the three columns (who? what? where? how?).", consigneFr:"Deuxième écoute : prends des notes dans les trois colonnes (qui ? quoi ? où ? comment ?).", items:[
           {q:"Christmas elements (what you see and hear)", r:"Proposition : Christmas trees, lights, decorations, presents, snow, songs, a big crowd shopping in Whoville…"},
           {q:"Characters", r:"Proposition : the Grinch, his dog Max, the Whos (the inhabitants of Whoville)…"},
           {q:"Opinions / feelings", r:"Proposition : the Whos are happy, excited and jolly; the Grinch is grumpy, annoyed, angry and lonely. He hates the noise and the crowds."} ]},
-        { type:"classe", titre:"3. Third viewing: who feels what?", consigne:"Range chaque adjectif : décrit-il le Grinch ou les Whos ?", categories:["The Grinch","The Whos"], items:[
+        { type:"classe", titre:"3. Third viewing: who feels what?", consigne:"Sort each adjective: does it describe the Grinch or the Whos?", consigneFr:"Range chaque adjectif : décrit-il le Grinch ou les Whos ?", categories:["The Grinch","The Whos"], items:[
           ["grumpy",0],["lonely",0],["mean",0],["annoyed",0],["bitter",0],["jolly",1],["excited",1],["noisy",1],["cheerful",1],["generous",1] ]},
-        { type:"questions", titre:"4. Focus on consumption", consigne:"Troisième écoute : concentre-toi sur ce qui montre que l'on consomme beaucoup à Noël (images, paroles).", items:[
+        { type:"questions", titre:"4. Focus on consumption", consigne:"Third viewing: focus on what shows that people consume a lot at Christmas (pictures, words).", consigneFr:"Troisième écoute : concentre-toi sur ce qui montre que l'on consomme beaucoup à Noël (images, paroles).", items:[
           {q:"What shows that people buy a lot at Christmas?", r:"Proposition : the shops are full, people carry lots of bags and presents, there are huge decorations and lights everywhere, everything is about buying more."},
           {q:"Why do you think the Grinch hates Christmas?", r:"I think he hates the noise, the crowds and the excess. Maybe he is also lonely and sad because he has no one to celebrate with."} ]}
       ]},
@@ -70,16 +70,16 @@ ETUDES["b1-3"] = {
     source: { texte:"article de presse publié le 26 décembre 2023 (« What is Boxing Day: Origins, traditions, and evolving celebrations explained »)" },
     etapes: [
       { titre:"Before reading", icone:"🔮", activites: [
-        { type:"questions", titre:"1. “Boxing Day”?", consigne:"Avant de lire : d'après toi, qu'est-ce que le Boxing Day ?", items:[
+        { type:"questions", titre:"1. “Boxing Day”?", consigne:"Before reading: what do you think Boxing Day is?", consigneFr:"Avant de lire : d'après toi, qu'est-ce que le Boxing Day ?", items:[
           {q:"What do you think Boxing Day is?", r:"I think it is a holiday in Britain on 26th December. Maybe it has something to do with boxes… or with the sport!"} ]},
-        { type:"relie", titre:"2. Match the words to their synonyms", consigne:"Ces mots difficiles sont dans le texte : relie-les à un synonyme plus simple.", paires:[
+        { type:"relie", titre:"2. Match the words to their synonyms", consigne:"These tricky words appear in the text: match each one with a simpler synonym.", consigneFr:"Ces mots difficiles sont dans le texte : relie-les à un synonyme plus simple.", paires:[
           ["affluent","rich"],["the less fortunate","the poor"],["toil","hard work"],["to entice","to attract"],["substantial","big, important"],["to commence","to start"],["benevolence","kindness"],["to morph into","to turn into"] ]}
       ]},
       { titre:"Reading", icone:"🔍", activites: [
-        { type:"cherche", titre:"1. Find these words in the text", consigne:"Écris le mot anglais du texte. Quand il est juste, clique sur « Dans le texte » pour le voir.", mots:[
+        { type:"cherche", titre:"1. Find these words in the text", consigne:"Type the English word from the text. Once it's correct, click on « Dans le texte » to see it highlighted.", consigneFr:"Écris le mot anglais du texte. Quand il est juste, clique sur « Dans le texte » pour le voir.", mots:[
           ["les domestiques",["servants"]],["des friandises",["treats"]],["les commerçants",["retailers"]],["des réductions",["discounts"]],["les consommateurs",["consumers"]],
           ["la veille de Noël",["christmas eve"]],["la charité",["charity"]],["les dépenses",["spending"]],["un héritage (des héritages)",["legacies","legacy"]],["les festivités",["festivities"]] ]},
-        { type:"surligne", titre:"2. Highlight the key elements", consigne:"Choisis une couleur puis clique sur les mots : en vert ce qui parle de générosité (les origines), en rouge ce qui parle de commerce (aujourd'hui).", categories:[
+        { type:"surligne", titre:"2. Highlight the key elements", consigne:"Pick a colour, then click on the words: green for generosity (the origins), red for business (today).", consigneFr:"Choisis une couleur puis clique sur les mots : en vert ce qui parle de générosité (les origines), en rouge ce qui parle de commerce (aujourd'hui).", categories:[
           {nom:"Generosity", couleur:"#6f8f62", mots:["boxed","less","fortunate","servants","treats","needy","benevolence","charity","altruistic","charitable","legacies"]},
           {nom:"Commerce", couleur:"#b4483a", mots:["commercial","spectacle","shopping","retailers","entice","consumers","discounts","stores","online","consumerism","spending","makeover"]} ]},
         { type:"qcm", titre:"3. Who? Where? When? What?", items:[
@@ -96,17 +96,17 @@ ETUDES["b1-3"] = {
       ]},
       { titre:"Pronunciation: the Lion rule", icone:"🔊", activites: [
         { type:"grammaire", titre:"La règle du lion", ids:["g-lion"] },
-        { type:"phono", titre:"Find the stressed syllable", consigne:"Écoute chaque mot (🔊) et clique sur la syllabe accentuée (celle juste avant -ion, -ial, -ian…), puis vérifie.", mots:[
+        { type:"phono", titre:"Find the stressed syllable", consigne:"Listen to each word (🔊) and click on the stressed syllable (the one just before -ion, -ial, -ian…), then check.", consigneFr:"Écoute chaque mot (🔊) et clique sur la syllabe accentuée (celle juste avant -ion, -ial, -ian…), puis vérifie.", mots:[
           {mot:"tradition", syll:["tra","di","tion"], schwa:[1]}, {mot:"commercial", syll:["com","mer","cial"], schwa:[1]},
           {mot:"special", syll:["spe","cial"], schwa:[0]}, {mot:"substantial", syll:["sub","stan","tial"], schwa:[1]},
           {mot:"evolution", syll:["e","vo","lu","tion"], schwa:[2]}, {mot:"association", syll:["as","so","ci","a","tion"], schwa:[3]},
           {mot:"Victorian", syll:["Vic","to","rian"], schwa:[1]}, {mot:"celebration", syll:["ce","le","bra","tion"], schwa:[2]} ]}
       ]},
       { titre:"Grammar: the present perfect", icone:"✏️", activites: [
-        { type:"clic", titre:"1. Spot the present perfect", consigne:"Dans le texte, clique sur les participes passés des verbes au present perfect (has + participe passé), puis vérifie.", cibles:["morphed","become","stirred","shifted"], bonus:["evolved"],
+        { type:"clic", titre:"1. Spot the present perfect", consigne:"In the text, click on the past participles of the verbs in the present perfect (has + past participle), then check.", consigneFr:"Dans le texte, clique sur les participes passés des verbes au present perfect (has + participe passé), puis vérifie.", cibles:["morphed","become","stirred","shifted"], bonus:["evolved"],
           e:"has morphed, has become, has stirred, has shifted (et « How has Boxing Day evolved » dans le titre). On utilise le present perfect car ces changements ont commencé dans le passé et ont un résultat aujourd'hui." },
         { type:"grammaire", titre:"La leçon", ids:["g-pp"] },
-        { type:"trous", titre:"2. Present perfect or past simple?", consigne:"Conjugue le verbe au present perfect ou au prétérit.", items:[
+        { type:"trous", titre:"2. Present perfect or past simple?", consigne:"Put the verb in the present perfect or the simple past.", consigneFr:"Conjugue le verbe au present perfect ou au prétérit.", items:[
           {p:"In Victorian England, rich people ___ boxes to the poor.", a:"give", r:["gave"], e:"Moment passé terminé → prétérit."},
           {p:"Boxing Day ___ a big shopping day.", a:"become", r:["has become"], e:"Changement avec un résultat aujourd'hui → present perfect."},
           {p:"Shops ___ their sales yet.", a:"not / start", r:["haven't started","have not started"], e:"yet → present perfect."},
@@ -115,7 +115,7 @@ ETUDES["b1-3"] = {
           {p:"I ___ never ___ to London on Boxing Day.", a:"be (en un seul trou : have + never + been)", r:["have never been"], e:"have + never + been."} ]}
       ]},
       { titre:"Writing: mediation", icone:"🖊️", activites: [
-        { type:"redaction", titre:"Explain Boxing Day in your own words", consigne:"Reformule l'article avec tes propres mots, comme si tu l'expliquais à un camarade.", mots:"60 à 90 mots",
+        { type:"redaction", titre:"Explain Boxing Day in your own words", consigne:"Rephrase the article in your own words, as if you were explaining it to a classmate.", consigneFr:"Reformule l'article avec tes propres mots, comme si tu l'expliquais à un camarade.", mots:"60 à 90 mots",
           choix:[
             {titre:"Paragraph 1: the origins", sujet:"Explain where Boxing Day comes from and why it is called “Boxing” Day.", amorces:["Boxing Day comes from…","It is called Boxing Day because…","Rich people used to…","Servants received…"]},
             {titre:"Paragraph 2: a commercial day", sujet:"Explain how Boxing Day has changed and why some people criticise it.", amorces:["Today, Boxing Day has become…","Shops have…","Some people think that…","The focus has shifted from…"]} ],
@@ -136,10 +136,10 @@ ETUDES["b1-3"] = {
     doc: { type:"image", src:"documents/christmas/cartoon-consumerism.jpg", alt:"Dessin en deux cases. À gauche, un homme sur une échelle accroche une banderole « Happy Holidays » ; un passant crie « I'm sick of all this political correctness! Can we just call it what it is??? ». À droite, la banderole dit « Happy Make-Your-Kids-Into-Greedy-Little-Materialistic-Consumption-Addicts Day! » et l'homme demande « Better? ».", legende:"Dessin de presse signé Crowson, The Wichita Eagle (2005)." },
     etapes: [
       { titre:"Before looking", icone:"🔮", activites: [
-        { type:"questions", titre:"1. Is Christmas only celebrated by Christians?", consigne:"Réfléchis et donne ton avis en quelques mots.", items:[
+        { type:"questions", titre:"1. Is Christmas only celebrated by Christians?", consigne:"Think it over and give your opinion in a few words.", consigneFr:"Réfléchis et donne ton avis en quelques mots.", items:[
           {q:"Is Christmas only celebrated by Christians?", r:"No, it isn't. Today many people celebrate Christmas even if they are not religious: it's a time to be with family, give presents and have a nice meal."},
           {q:"Why do some people say “Happy Holidays” instead of “Merry Christmas”?", r:"Because not everybody is Christian: “Happy Holidays” includes everybody, whatever their religion."} ]},
-        { type:"relie", titre:"2. Find the antonym", consigne:"Ces mots sont dans le dessin : relie chacun à son contraire.", paires:[
+        { type:"relie", titre:"2. Find the antonym", consigne:"These words appear in the cartoon: match each one with its opposite.", consigneFr:"Ces mots sont dans le dessin : relie chacun à son contraire.", paires:[
           ["greedy","generous"],["little","big"],["materialistic","spiritual"],["sick of","fond of"],["better","worse"] ]}
       ]},
       { titre:"Describe the cartoon", icone:"🔍", activites: [
@@ -147,20 +147,20 @@ ETUDES["b1-3"] = {
           {q:"What type of document is it?", c:["A photo","A cartoon (dessin de presse)","An advert"], r:1, e:"It's a cartoon published in a newspaper."},
           {q:"How many pictures are there?", c:["one","two","three"], r:1, e:"Two panels: before and after."},
           {q:"Where was it published?", c:["The Wichita Eagle, a US newspaper","The Times","A school book"], r:0, e:"You can read “The Wichita Eagle” and the date (2005) along the right-hand edge of the drawing."} ]},
-        { type:"questions", titre:"2. Left panel", consigne:"Décris la case de gauche.", items:[
+        { type:"questions", titre:"2. Left panel", consigne:"Describe the left-hand panel.", consigneFr:"Décris la case de gauche.", items:[
           {q:"What can you see?", r:"A man is standing on a ladder against a lamppost. He is hanging a banner which says “Happy Holidays”. It's snowing. Another man is shouting at him."},
           {q:"What is the man in the street angry about?", r:"He's sick of “political correctness”: he wants the banner to say “Merry Christmas” instead of “Happy Holidays”. He wants to “call it what it is”."} ]},
-        { type:"questions", titre:"3. Right panel", consigne:"Décris la case de droite.", items:[
+        { type:"questions", titre:"3. Right panel", consigne:"Describe the right-hand panel.", consigneFr:"Décris la case de droite.", items:[
           {q:"What has changed?", r:"The banner now says “Happy Make-Your-Kids-Into-Greedy-Little-Materialistic-Consumption-Addicts Day!”. The man on the ladder asks “Better?”."},
           {q:"Why is it funny (ironic)?", r:"The man in the street wanted the real name of the holiday (Christmas, a religious celebration). The man on the ladder says what Christmas really is today: a day where children become greedy and addicted to buying things."},
           {q:"What does “Season's greedies” mean? Which expression does it imitate?", r:"It imitates “Season's greetings”. “Greedies” comes from “greedy”: Christmas has become the season of greed."} ]},
-        { type:"classe", titre:"4. Religious or commercial?", consigne:"Range chaque élément : est-ce lié au côté religieux de Noël ou à son côté commercial ?", categories:["Religious","Commercial"], items:[
+        { type:"classe", titre:"4. Religious or commercial?", consigne:"Sort each element: is it linked to the religious side of Christmas or to its commercial side?", consigneFr:"Range chaque élément : est-ce lié au côté religieux de Noël ou à son côté commercial ?", categories:["Religious","Commercial"], items:[
           ["the birth of Jesus",0],["going to church",0],["Christmas carols",0],["the nativity scene",0],
           ["greedy kids",1],["consumption addicts",1],["the sales",1],["Boxing Day shopping",1],["materialistic gifts",1] ]}
       ]},
       { titre:"Grammar: nouns in -ness", icone:"✏️", activites: [
         { type:"grammaire", titre:"La leçon", ids:["g-ness"] },
-        { type:"trous", titre:"Transform the adjective into a noun", consigne:"Ajoute -ness (attention au y qui devient i).", items:[
+        { type:"trous", titre:"Transform the adjective into a noun", consigne:"Add -ness (watch out: y turns into i).", consigneFr:"Ajoute -ness (attention au y qui devient i).", items:[
           {p:"correct → political ___", a:"-ness", r:["correctness"], e:"political correctness = le politiquement correct."},
           {p:"greedy → ___", a:"-ness", r:["greediness"], e:"y → i."},
           {p:"happy → ___", a:"-ness", r:["happiness"], e:"y → i."},
@@ -171,7 +171,7 @@ ETUDES["b1-3"] = {
           {p:"mad → ___", a:"-ness", r:["madness"], e:"la folie."},
           {p:"forgive → ___", a:"-ness", r:["forgiveness"], e:"le pardon."},
           {p:"selfish → ___", a:"-ness", r:["selfishness"], e:"l'égoïsme."} ]},
-        { type:"phono", titre:"Reminder: the Lion rule", consigne:"Clique sur la syllabe accentuée de ces mots du thème.", mots:[
+        { type:"phono", titre:"Reminder: the Lion rule", consigne:"Click on the stressed syllable of these words from the topic.", consigneFr:"Clique sur la syllabe accentuée de ces mots du thème.", mots:[
           {mot:"consumption", syll:["con","sump","tion"], schwa:[1]}, {mot:"religion", syll:["re","li","gion"], schwa:[1]},
           {mot:"religious", syll:["re","li","gious"], schwa:[1]}, {mot:"addiction", syll:["ad","dic","tion"], schwa:[1]} ]}
       ]},
@@ -211,13 +211,13 @@ ETUDES["b1-3"] = {
           ["a sleigh","a vehicle pulled by reindeer on the snow"],["wrapping","the paper around a present"],["a ribbon","a long thin piece of material to decorate a present"],["a tag","a small label with a name on it"],["tinsel","shiny decorations for the Christmas tree"],["a store","a shop"],["to steal","to take something that is not yours"] ]}
       ]},
       { titre:"Reading", icone:"🔍", activites: [
-        { type:"ordre", titre:"1. Sum up the story", consigne:"Remets les étapes du poème dans l'ordre (une phrase par strophe).", items:[
+        { type:"ordre", titre:"1. Sum up the story", consigne:"Put the stages of the poem back in order (one sentence per stanza).", consigneFr:"Remets les étapes du poème dans l'ordre (une phrase par strophe).", items:[
           "The Grinch sneaks into Whoville and steals all the presents, food and decorations.",
           "He takes everything to the top of Mt. Crumpit and looks down at Whoville.",
           "He is shocked: the Whos are singing without any presents.",
           "He thinks for a long time and understands that Christmas doesn't come from a store.",
           "His small heart grows three sizes." ]},
-        { type:"surligne", titre:"2. The rhymes", consigne:"Surligne en vert les mots qui riment à la fin des vers, et en bleu les répétitions (anaphores).", categories:[
+        { type:"surligne", titre:"2. The rhymes", consigne:"Highlight in green the words that rhyme at the end of the lines, and in blue the repetitions (anaphoras).", consigneFr:"Surligne en vert les mots qui riment à la fin des vers, et en bleu les répétitions (anaphores).", categories:[
           {nom:"Rhymes", couleur:"#6f8f62", mots:["say","day","wrapping","trappings","crumpit","dump","eyes","surprise","small","all","same","snow","so","tags","bags","sore","before","store","more"]},
           {nom:"Repetitions", couleur:"#5f7fa0", mots:["stole","came","without","puzzling","maybe","christmas"]} ]},
         { type:"qcm", titre:"3. Check your understanding", items:[
@@ -226,7 +226,7 @@ ETUDES["b1-3"] = {
           {q:"How do the Whos react?", c:["They cry","They sing together","They call the police"], r:1, e:"« Was singing! Without any presents at all! »"},
           {q:"What does the Grinch understand?", c:["Christmas means more than presents","He needs to steal more","The Whos are rich"], r:0, e:"« Maybe Christmas… means a little bit more! »"},
           {q:"What does “his heart grew three sizes” mean?", c:["He became ill","He became kinder and more generous","He became angrier"], r:1, e:"A bigger heart = more love and generosity."} ]},
-        { type:"questions", titre:"4. Poetry tools", consigne:"Repère les procédés poétiques.", items:[
+        { type:"questions", titre:"4. Poetry tools", consigne:"Spot the poetic devices.", consigneFr:"Repère les procédés poétiques.", items:[
           {q:"Find an anaphora (the same words at the beginning of several lines or phrases).", r:"« He stole all their presents, he stole all their wrapping, he stole all their food… » / « It came without ribbons! It came without tags! »"},
           {q:"Find an alliteration (the same sound repeated).", r:"« packed high on his sleigh » / « the tall and the small » / « puzzling and puzzling… his puzzler »."},
           {q:"Why do you think the poet uses so many exclamation marks?", r:"To show the Grinch's surprise and emotions, and to make the poem lively when we read it aloud."} ]}
@@ -293,12 +293,12 @@ ETUDES["b1-3"] = {
     {p:"So Boxing Day has changed a lot: it started as a day of generosity, and it has become a famous day of shopping. Today it mixes charity, family traditions, sport and a lot of shopping."}
   ];
   const oral = (doc, act) => E[doc].etapes.push({ titre:"Speak!", icone:"🎙️", activites:[act] });
-  oral('grinch', { type:"oral", titre:"Present the Grinch", consigne:"Enregistre-toi : présente le personnage du Grinch et dis pourquoi il déteste Noël (30 secondes à 1 minute).",
+  oral('grinch', { type:"oral", titre:"Present the Grinch", consigne:"Record yourself: introduce the Grinch and explain why he hates Christmas (30 seconds to 1 minute).", consigneFr:"Enregistre-toi : présente le personnage du Grinch et dis pourquoi il déteste Noël (30 secondes à 1 minute).",
     aide:["The Grinch is a green creature who…","He lives on Mount Crumpit…","He hates Christmas because…","I think he is…"] });
-  oral('boxingday', { type:"oral", titre:"Read aloud", consigne:"Écoute le modèle, puis lis ce passage à voix haute. Attention à la règle du lion : l'accent tonique ne tombe pas sur la fin des mots en -ion, -ic, -ical.",
+  oral('boxingday', { type:"oral", titre:"Read aloud", consigne:"Listen to the model, then read this passage aloud. Remember the « lion rule »: the stress never falls on the ending of words in -ion, -ic, -ical.", consigneFr:"Écoute le modèle, puis lis ce passage à voix haute. Attention à la règle du lion : l'accent tonique ne tombe pas sur la fin des mots en -ion, -ic, -ical.",
     modele:"The historical essence of Boxing Day has morphed with time into a commercial spectacle. Beyond traditional festivities, it has become a significant shopping day." });
-  oral('cartoon', { type:"oral", titre:"Describe the cartoon", consigne:"Enregistre-toi : décris le dessin et explique son message (1 minute environ).",
+  oral('cartoon', { type:"oral", titre:"Describe the cartoon", consigne:"Record yourself: describe the cartoon and explain its message (about 1 minute).", consigneFr:"Enregistre-toi : décris le dessin et explique son message (1 minute environ).",
     aide:["This is a cartoon by…","On the left, we can see…","On the right, the banner says…","The cartoonist criticizes…","I think the cartoonist wants to show that…"] });
-  oral('poeme', { type:"oral", titre:"Recite the poem", consigne:"Écoute le modèle, puis récite cette strophe en mettant le ton. Respecte bien le rythme et les rimes.", poeme:true,
+  oral('poeme', { type:"oral", titre:"Recite the poem", consigne:"Listen to the model, then recite this stanza with expression. Keep the rhythm and the rhymes.", consigneFr:"Écoute le modèle, puis récite cette strophe en mettant le ton. Respecte bien le rythme et les rimes.", poeme:true,
     modele:"And the Grinch, with his Grinch-feet ice-cold in the snow,\nStood puzzling and puzzling: 'How could it be so?'\n'It came without ribbons! It came without tags!'\n'It came without packages, boxes or bags!'" });
 })();

@@ -304,7 +304,7 @@
       ${D.pdf?`<p class="et-pdf">${D.pdf.map(p=>`<a class="btn btn-clair" href="${p.lien}" target="_blank" rel="noopener">⬇️ ${echap(p.titre)}</a>`).join(' ')}</p>`:''}</section>
     <section class="regle et-voc"><h2>📚 Vocabulaire du document</h2><p>Ces mots sont aussi dans l'onglet <a href="${lien('vocabulaire.html')}">Vocabulaire</a> du thème. Clique sur 🔊 pour les écouter.</p>
       <table>${voc.map(([en,fr])=>`<tr><td><button class="et-petit" aria-label="Écouter">🔊</button> ${echap(en)}</td><td>${echap(fr)}</td></tr>`).join('')}</table></section>`+
-    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act t-${a.type}" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?`<p class="et-consigne">${echap(a.consigne)}</p>`:''}${a.fiche?`<figure class="et-figure et-fiche"><img src="${a.fiche.src}" alt="${echap(a.fiche.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir"><figcaption>${echap(a.fiche.legende||'')} · 🔍 clique pour agrandir</figcaption></figure>`:''}</div>`).join('')}</section>`).join('') +
+    D.etapes.map((e,i)=>`<section class="et-etape" id="etape-${i}"><h2 class="et-titre-etape">${e.icone||''} ${echap(e.titre)}</h2>${e.activites.map((a,j)=>`<div class="regle et-act t-${a.type}" data-e="${i}" data-a="${j}"><h3>${echap(a.titre)}</h3>${a.consigne?(a.consigneFr?`<p class="et-consigne et-consigne-en" tabindex="0" role="button" title="Cliquer pour traduire en français" data-en="${echap(a.consigne)}" data-fr="${echap(a.consigneFr)}"><span class="et-cons-txt">${echap(a.consigne)}</span> <span class="et-cons-tr">🇫🇷 traduire</span></p>`:`<p class="et-consigne">${echap(a.consigne)}</p>`):''}${a.fiche?`<figure class="et-figure et-fiche"><img src="${a.fiche.src}" alt="${echap(a.fiche.alt||'')}" loading="lazy" class="et-zoomable" title="Clique pour agrandir"><figcaption>${echap(a.fiche.legende||'')} · 🔍 clique pour agrandir</figcaption></figure>`:''}</div>`).join('')}</section>`).join('') +
     (D.traceEcrite ? `<section class="regle et-trace"><h2>📝 Trace écrite : ${echap(D.traceEcrite.titre)}</h2><p>${echap(D.traceEcrite.texte||'')}</p>${D.traceEcrite.apercu?`<img class="et-zoomable" src="${D.traceEcrite.apercu}" alt="${echap(D.traceEcrite.titre)}" loading="lazy" title="Clique pour agrandir">`:''}<p class="et-trace-btn"><a class="btn" href="${D.traceEcrite.pdf}" download target="_blank" rel="noopener">⬇️ Télécharger la frise (PDF)</a></p></section>` : '') + (()=>{
       // Document suivant dans le parcours du thème
       const L=(T.documents||[]).filter(d=>d.etude), k=L.findIndex(d=>d.etude===docId), s=L[k+1];
@@ -431,3 +431,8 @@ document.addEventListener('click', e=>{
   const grand = fond.querySelector('.et-loupe-zone img');
   grand.onclick = () => grand.classList.toggle('et-loupe-x2');
 });
+
+// Consignes en anglais : un clic pour la traduction française, un autre pour revenir à l'anglais
+document.addEventListener('click',e=>{ const c=e.target.closest('.et-consigne-en'); if(!c) return;
+  const fr=c.classList.toggle('en-fr'); c.querySelector('.et-cons-txt').textContent=fr?c.dataset.fr:c.dataset.en; c.querySelector('.et-cons-tr').textContent=fr?'🇬🇧 English':'🇫🇷 traduire'; });
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('et-consigne-en')){ e.preventDefault(); e.target.click(); } });

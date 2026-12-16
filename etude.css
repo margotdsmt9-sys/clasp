@@ -186,3 +186,7 @@
 .et-voc,.et-act{background:linear-gradient(var(--rt),var(--rt)),rgba(255,255,255,.6);backdrop-filter:blur(8px)}
 .et-act input[type=text],.et-act select,.et-act textarea,.et-voc table{background:rgba(255,255,255,.75)}
 .et-oral-aide{font-size:.88rem;color:var(--texte-doux);margin:.3rem 0 0}
+.et-consigne-en{cursor:pointer;border-radius:8px;transition:background .15s}
+.et-consigne-en:hover{background:rgba(176,125,91,.1)}
+.et-cons-tr{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brun);background:rgba(176,125,91,.14);border-radius:999px;padding:.05rem .5rem;margin-left:.3rem;white-space:nowrap;vertical-align:middle}
+.et-consigne-en.en-fr .et-cons-txt{font-style:italic}

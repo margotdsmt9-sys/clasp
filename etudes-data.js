@@ -16,13 +16,13 @@ const ETUDES = {
         legende:"An advert said to have been placed in a London newspaper by Shackleton for his Endurance expedition." },
       etapes: [
         { titre:"Guess who?", icone:"🔮", activites: [
-          { type:"qcm", titre:"1. Great explorers", consigne:"Warm-up : qui a fait quoi ?", items:[
+          { type:"qcm", titre:"1. Great explorers", consigne:"Warm-up: who did what?", consigneFr:"Warm-up : qui a fait quoi ?", items:[
             {q:"Who reached the South Pole first, in 1911?", c:["Roald Amundsen","Christopher Columbus","Neil Armstrong"], r:0, e:"The Norwegian Roald Amundsen reached the South Pole on 14 December 1911."},
             {q:"Who sailed across the Atlantic to the Americas in 1492?", c:["James Cook","Christopher Columbus","Ernest Shackleton"], r:1, e:"Christopher Columbus, in 1492."},
             {q:"Who was the first man to walk on the Moon, in 1969?", c:["Yuri Gagarin","Neil Armstrong","Edmund Hillary"], r:1, e:"Neil Armstrong, on 21 July 1969."},
             {q:"Who first reached the top of Mount Everest, in 1953?", c:["Edmund Hillary and Tenzing Norgay","Amundsen and Scott","Lewis and Clark"], r:0, e:"Edmund Hillary and Tenzing Norgay, on 29 May 1953."},
             {q:"Who led the Endurance expedition to Antarctica in 1914?", c:["Robert Scott","Ernest Shackleton","Roald Amundsen"], r:1, e:"Sir Ernest Shackleton, a British-Irish explorer."} ]},
-          { type:"questions", titre:"2. “Hazardous journey…?”", consigne:"Avant de lire : à quoi te fait penser ce titre ?", items:[
+          { type:"questions", titre:"2. “Hazardous journey…?”", consigne:"Before reading: what does this title bring to mind?", consigneFr:"Avant de lire : à quoi te fait penser ce titre ?", items:[
             {q:"What is a hazardous journey? What could happen during this journey?", r:"A hazardous journey is a dangerous trip. The explorers could get lost, be very cold, get injured or even die."} ]}
         ]},
         { titre:"Reading", icone:"🔍", activites: [
@@ -34,7 +34,7 @@ const ETUDES = {
             {q:"What does Shackleton want?", c:["To sell a ship","To recruit men for his expedition","To find a job"], r:1, e:"“Men wanted”: he is looking for men to join his expedition."},
             {q:"What does “said to have been placed” mean?", c:["We are sure it was published","People say it was published, but we are not sure","It was never written"], r:1, e:"Historians have never found this ad in a newspaper: it may be a legend!"},
             {q:"What is the mood of the ad?", c:["Funny and relaxed","Serious and dangerous","Sad and romantic"], r:1, e:"Everything announces danger: cold, darkness, doubtful return."} ]},
-          { type:"classe", titre:"3. Pros and cons of this journey", consigne:"Range chaque élément : est-ce un risque (con) ou une récompense (pro) ?", categories:["Cons 😟","Pros 😃"], items:[
+          { type:"classe", titre:"3. Pros and cons of this journey", consigne:"Sort each element: is it a risk (con) or a reward (pro)?", consigneFr:"Range chaque élément : est-ce un risque (con) ou une récompense (pro) ?", categories:["Cons 😟","Pros 😃"], items:[
             ["hazardous journey",0],["low wages",0],["bitter cold",0],["long hours of complete darkness",0],["safe return doubtful",0],["honour",1],["recognition",1],["success",1] ]},
           { type:"questions", titre:"4. What do you think?", items:[
             {q:"Why would people answer this ad?", r:"I think they would answer because they want adventure, honour and recognition. They want to be part of history."},
@@ -42,7 +42,7 @@ const ETUDES = {
         ]},
         { titre:"Grammar & pronunciation", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon : les adjectifs en -ED et en -ING", ids:["g-edin"] },
-          { type:"trous", titre:"1. -ED or -ING?", consigne:"Transforme le verbe en adjectif en -ed ou en -ing.", items:[
+          { type:"trous", titre:"1. -ED or -ING?", consigne:"Turn the verb into an adjective ending in -ed or -ing.", consigneFr:"Transforme le verbe en adjectif en -ed ou en -ing.", items:[
             {p:"The journey was really ___.", a:"exhaust", r:["exhausting"], e:"Le voyage provoque la fatigue → -ing."},
             {p:"The men were ___ after months on the ice.", a:"exhaust", r:["exhausted"], e:"Ce que les hommes ressentent → -ed."},
             {p:"Complete darkness is ___.", a:"frighten", r:["frightening"], e:"Ce qui fait peur → -ing."},
@@ -51,7 +51,7 @@ const ETUDES = {
             {p:"The crew was ___ when they saw land.", a:"amaze", r:["amazed"], e:"Ce que l'équipage ressent → -ed."},
             {p:"Low wages are ___ for the sailors.", a:"disappoint", r:["disappointing"], e:"Ce qui déçoit → -ing."},
             {p:"Were you ___ by the ad?", a:"tempt", r:["tempted"], e:"Ce que tu ressens → -ed."} ]},
-          { type:"phono", titre:"2. Stress the -ING adjectives", consigne:"Écoute chaque mot (🔊) et clique sur la syllabe accentuée (celle qu'on prononce le plus fort).", mots:[
+          { type:"phono", titre:"2. Stress the -ING adjectives", consigne:"Listen to each word (🔊) and click on the stressed syllable (the one you say the loudest).", consigneFr:"Écoute chaque mot (🔊) et clique sur la syllabe accentuée (celle qu'on prononce le plus fort).", mots:[
             {mot:"exciting", syll:["ex","ci","ting"], schwa:[1]}, {mot:"terrifying", syll:["ter","ri","fy","ing"], schwa:[0]},
             {mot:"amazing", syll:["a","ma","zing"], schwa:[1]}, {mot:"frightening", syll:["fright","en","ing"], schwa:[0]},
             {mot:"exhausting", syll:["ex","haus","ting"], schwa:[1]}, {mot:"interesting", syll:["in","te","res","ting"], schwa:[0]},
@@ -104,8 +104,8 @@ const ETUDES = {
             {q:"14 February 1915", r:"Fighting against the ice"},
             {q:"7 August 1915", r:"Life on board and curious penguins"},
             {q:"26 October 1915", r:"Getting ready to abandon the ship"} ]},
-          { type:"clic", titre:"3. Feelings and difficulties", consigne:"Clique sur les mots qui montrent que le voyage est difficile et que Lee souffre.", cibles:["seasick","homesick","misery","suicidal","mad","restriction","confined","abandon"], bonus:["sink","dearly","slow"] },
-          { type:"ordre", titre:"4. The map: put the journey in order", consigne:"Regarde la carte sous le journal : on y trouve ces étapes. Remets-les dans l'ordre chronologique.", items:[
+          { type:"clic", titre:"3. Feelings and difficulties", consigne:"Click on the words showing that the journey is tough and that Lee is suffering.", consigneFr:"Clique sur les mots qui montrent que le voyage est difficile et que Lee souffre.", cibles:["seasick","homesick","misery","suicidal","mad","restriction","confined","abandon"], bonus:["sink","dearly","slow"] },
+          { type:"ordre", titre:"4. The map: put the journey in order", consigne:"Look at the map under the journal: you'll find these stages on it. Put them back in chronological order.", consigneFr:"Regarde la carte sous le journal : on y trouve ces étapes. Remets-les dans l'ordre chronologique.", items:[
             "18 January 1915: the Endurance is trapped in the ice.",
             "27 October 1915: the Endurance is crushed by the ice.",
             "21 November 1915: the Endurance sinks.",
@@ -116,7 +116,7 @@ const ETUDES = {
             "30 August 1916: the ship Yelcho reaches Elephant Island and rescues the rest of the crew." ]}
         ]},
         { titre:"Mix & match: the risks", icone:"🧩", activites: [
-          { type:"classe", titre:"The Orde-Lees diary: what kind of risk?", consigne:"Lis chaque citation et choisis la catégorie de risque qui lui correspond le mieux.", categories:["Ice pressure on the ship","Extreme temperatures and blizzards","The wreck of the Endurance","Despair and doubting the voyage","Suicidal thoughts at sea","Anxiety about the war and being far from home","Rationing and food shortages","Eating dog food","Blubber used as food","Camping on unstable ice floes","Lack of drinking water"], items:[
+          { type:"classe", titre:"The Orde-Lees diary: what kind of risk?", consigne:"Read each quotation and pick the type of risk it matches best.", consigneFr:"Lis chaque citation et choisis la catégorie de risque qui lui correspond le mieux.", categories:["Ice pressure on the ship","Extreme temperatures and blizzards","The wreck of the Endurance","Despair and doubting the voyage","Suicidal thoughts at sea","Anxiety about the war and being far from home","Rationing and food shortages","Eating dog food","Blubber used as food","Camping on unstable ice floes","Lack of drinking water"], items:[
             ["“Severe blizzard. Temperature -33. Dogs buried.”",1],
             ["“War between Germany and France had barely been declared… events developed with such alarming rapidity…”",5],
             ["“Seal's blubber is a wonderful fuel…”",8],
@@ -142,7 +142,7 @@ const ETUDES = {
           { type:"grammaire", titre:"La leçon : la voix passive", ids:["g-passif"] },
           { type:"questions", titre:"1. Translate", items:[
             {q:"“Another emperor penguin was secured today.”", r:"Un autre manchot empereur a été capturé aujourd'hui. (On ne dit pas qui l'a capturé : le passif met l'accent sur le manchot, la « victime ».)"} ]},
-          { type:"trous", titre:"2. Turn these sentences into the passive", consigne:"Complète la phrase au passif (même temps que la phrase active).", items:[
+          { type:"trous", titre:"2. Turn these sentences into the passive", consigne:"Complete the sentence in the passive voice (keep the same tense as the active sentence).", consigneFr:"Complète la phrase au passif (même temps que la phrase active).", items:[
             {p:"The ice crushed the ship. → The ship ___ by the ice.", a:"passif prétérit", r:["was crushed"], e:"crushed (prétérit) → was crushed."},
             {p:"The men lowered three boats. → Three boats ___ by the men.", a:"passif prétérit", r:["were lowered"], e:"Sujet pluriel → were + participe passé."},
             {p:"The crew abandoned the ship. → The ship ___ .", a:"passif prétérit", r:["was abandoned"], e:"Le complément d'agent (by the crew) peut disparaître."},
@@ -166,7 +166,7 @@ const ETUDES = {
       icone: "🌅",
       intro: "Malgré les dangers, l'équipage garde espoir. Qu'est-ce qui les fait tenir ? Neuf citations du journal de Thomas Orde-Lees.",
       vocab: "🌅 Doc 3 · Hopes and advantages",
-      doc: { type:"cartes", consigne:"Lis les neuf citations du journal.", ordreAffiche:[0,1,2,3,4,5,6,7,8], cartes:[
+      doc: { type:"cartes", consigne:"Read the nine quotations from the journal.", consigneFr:"Lis les neuf citations du journal.", ordreAffiche:[0,1,2,3,4,5,6,7,8], cartes:[
         "“Truly we are privileged in seeing these natural wonders.”",
         "“We are all confident, however, that one day soon the ice will suddenly split up in all directions and we shall find ourselves in one of the great mile-wide fifty mile long leads…”",
         "“Sir Ernest maintains his wonderfully buoyant spirits and betrays no trace of anxiety. He is so wonderfully hopeful all the time.”",
@@ -178,14 +178,14 @@ const ETUDES = {
         "“Even as it is one is sometimes a little inclined to wonder whether she will stand each successive and often progressive bump… That he means to win was obvious from his tone though he did not boast that he would do so.”" ] },
       etapes: [
         { titre:"By endurance we conquer", icone:"🔮", activites: [
-          { type:"questions", titre:"What is the mood?", consigne:"« By endurance we conquer » est la devise de la famille Shackleton. Qu'est-ce qu'elle veut dire ? Quelle ambiance annonce-t-elle ?", items:[
+          { type:"questions", titre:"What is the mood?", consigne:"« By endurance we conquer » is the Shackleton family motto. What does it mean? What kind of atmosphere does it set?", consigneFr:"« By endurance we conquer » est la devise de la famille Shackleton. Qu'est-ce qu'elle veut dire ? Quelle ambiance annonce-t-elle ?", items:[
             {q:"What does “By endurance we conquer” mean?", r:"It means that we win thanks to our patience and our resistance: if we never give up, we will succeed."},
             {q:"What is the mood of this motto?", r:"It is positive, determined and hopeful, even in difficult situations."} ]},
           { type:"relie", titre:"Match the words and their opposites", paires:[
             ["hopeful","desperate"],["confident","anxious"],["optimism","pessimism"],["privileged","unlucky"],["advantageous","disadvantageous"],["cheery","gloomy"],["warm","freezing"],["buoyant spirits","low spirits"] ]}
         ]},
         { titre:"Reading", icone:"🔍", activites: [
-          { type:"classe", titre:"1. Hopes and advantages", consigne:"Lis chaque citation et choisis la catégorie qui lui correspond le mieux.", categories:["Leadership and collective hope","The beauty and privilege of exploring","Hope of success despite obstacles","Concrete and logistical advantages"], items:[
+          { type:"classe", titre:"1. Hopes and advantages", consigne:"Read each quotation and pick the category it matches best.", consigneFr:"Lis chaque citation et choisis la catégorie qui lui correspond le mieux.", categories:["Leadership and collective hope","The beauty and privilege of exploring","Hope of success despite obstacles","Concrete and logistical advantages"], items:[
             ["“Truly we are privileged in seeing these natural wonders.”",1],
             ["“We are all confident, however, that one day soon the ice will suddenly split up in all directions…”",2],
             ["“Sir Ernest maintains his wonderfully buoyant spirits and betrays no trace of anxiety.”",0],
@@ -195,18 +195,18 @@ const ETUDES = {
             ["“It has been a great treat though to get a little normal exercise again.”",3],
             ["“Sir Ernest is deserving of all praise… but for his cheery optimism we should all be despondently irritable.”",0],
             ["“…one is sometimes a little inclined to wonder whether she will stand each successive bump… That he means to win was obvious…”",2] ]},
-          { type:"clic", titre:"2. Portrait of a leader", consigne:"Clique sur les mots qui décrivent le caractère de Shackleton.", cibles:["buoyant","hopeful","cheery","optimism","skill","experience"], bonus:["wonderfully","confidence","praise"] },
+          { type:"clic", titre:"2. Portrait of a leader", consigne:"Click on the words that describe Shackleton's personality.", consigneFr:"Clique sur les mots qui décrivent le caractère de Shackleton.", cibles:["buoyant","hopeful","cheery","optimism","skill","experience"], bonus:["wonderfully","confidence","praise"] },
           { type:"qcm", titre:"3. Check your understanding", items:[
             {q:"How does Shackleton behave?", c:["He is anxious and angry","He stays hopeful and optimistic","He wants to go home"], r:1, e:"“He is so wonderfully hopeful all the time.”"},
             {q:"What do the men think of him?", c:["They don't trust him","They have complete confidence in him","They want a new leader"], r:1, e:"“We all have such implicit confidence in his skill and experience”."},
             {q:"What are the men waiting for?", c:["The ice to split up and open a way","Summer holidays","A plane"], r:0, e:"They hope the ice will “split up” and open “leads” (passages in the ice)."},
             {q:"What would happen without Shackleton's optimism?", c:["The men would be irritable and discouraged","Nothing","The men would be happier"], r:0, e:"“but for his cheery optimism we should all be despondently irritable”."} ]},
-          { type:"questions", titre:"4. Shackleton's aspirations", consigne:"Résume en quelques lignes ce qui motive Shackleton et son équipage.", items:[
+          { type:"questions", titre:"4. Shackleton's aspirations", consigne:"Sum up in a few lines what drives Shackleton and his crew.", consigneFr:"Résume en quelques lignes ce qui motive Shackleton et son équipage.", items:[
             {q:"Why do they keep going?", r:"They keep going because they trust their leader, who is always optimistic. They feel privileged to see natural wonders and they hope the ice will open. Shackleton wants to win and bring everybody home safely."} ]}
         ]},
         { titre:"Grammar: the present participle", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon : le participe présent", ids:["g-ing"] },
-          { type:"trous", titre:"Build sentences with V-ing", consigne:"Complète avec le participe présent du verbe.", items:[
+          { type:"trous", titre:"Build sentences with V-ing", consigne:"Fill in the gap with the present participle of the verb.", consigneFr:"Complète avec le participe présent du verbe.", items:[
             {p:"___ to be rescued, the men waited for months.", a:"hope", r:["Hoping"], e:"hope → hoping (le e disparaît)."},
             {p:"___ the ice, they sailed towards the open sea.", a:"leave", r:["Leaving"], e:"leave → leaving."},
             {p:"___ the penguins, Lee wrote in his diary.", a:"watch", r:["Watching"], e:"watch → watching."},
@@ -239,7 +239,7 @@ const ETUDES = {
         source:{texte:"The Guardian, Esther Addley, « New images show remarkable state of preservation of Ernest Shackleton's ship », 10 October 2024", lien:"https://www.theguardian.com/world/2024/oct/10/new-images-show-remarkable-state-of-preservation-of-ernest-shackletons-ship"} },
       etapes: [
         { titre:"Anticipation", icone:"🔮", activites: [
-          { type:"questions", titre:"“3D scans reconstitution”", consigne:"Avant de lire : à quoi peuvent servir des scans en 3D ?", items:[
+          { type:"questions", titre:"“3D scans reconstitution”", consigne:"Before reading: what could 3D scans be used for?", consigneFr:"Avant de lire : à quoi peuvent servir des scans en 3D ?", items:[
             {q:"What is a 3D scan? What can we do with it?", r:"A 3D scan is a digital copy of an object in three dimensions. We can use it to study an object without touching it, for example a wreck at the bottom of the sea."} ]}
         ]},
         { titre:"Reading the article", icone:"🔍", activites: [
@@ -257,7 +257,7 @@ const ETUDES = {
             {q:"How do we discover today?", r:"We use technology: underwater robots, drones, satellites, 3D scans… They can go where humans can't go."} ]}
         ]},
         { titre:"Exploring with technology", icone:"🛰️", activites: [
-          { type:"relie", titre:"1. Match the challenge to the technology", consigne:"Quelle technologie résout aujourd'hui chaque problème des explorateurs d'autrefois ?", paires:[
+          { type:"relie", titre:"1. Match the challenge to the technology", consigne:"Which modern technology solves each problem faced by the explorers of the past?", consigneFr:"Quelle technologie résout aujourd'hui chaque problème des explorateurs d'autrefois ?", paires:[
             ["Explorers navigated only by the stars, a compass and dead reckoning, often getting lost.","Satellite navigation (GPS)"],
             ["A stranded crew had no way to call for help; rescue could take months or never come.","Satellite phones / emergency beacons"],
             ["Ships sailed into storms and pack ice with no warning at all.","Weather satellites"],
@@ -266,14 +266,14 @@ const ETUDES = {
             ["Aerial views of unexplored land were impossible without a manned, expensive flight.","Drones"],
             ["Astronomers could only study space through what a telescope on Earth could see.","Space telescopes"],
             ["Identifying a new plant or animal species took years of physical comparison.","DNA sequencing"] ]},
-          { type:"questions", titre:"2. Discussion", consigne:"Réponds avec des phrases complètes.", items:[
+          { type:"questions", titre:"2. Discussion", consigne:"Answer in full sentences.", consigneFr:"Réponds avec des phrases complètes.", items:[
             {q:"Choose ONE technology. Explain in 2-3 sentences how it would have changed the outcome of Shackleton's expedition.", r:"With satellite phones, Shackleton could have called for help when the ship was trapped. A rescue ship could have been sent quickly, so the men wouldn't have waited months on Elephant Island."},
             {q:"Does modern technology make exploration less adventurous or less dangerous? Give one argument for and one against.", r:"On the one hand, it is less dangerous because we can call for help and predict storms. On the other hand, it is still adventurous because nature remains unpredictable and technology can fail."},
             {q:"Name one place that still has not been fully explored. Why?", r:"The deep ocean has not been fully explored because it is very deep, dark and the pressure is enormous, so it is difficult and expensive to send machines there."} ]}
         ]},
         { titre:"Grammar: passive & relatives", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon", ids:["g-passif","g-relatifs"] },
-          { type:"trous", titre:"Talk about technology", consigne:"Complète avec le passif ou le bon pronom relatif.", items:[
+          { type:"trous", titre:"Talk about technology", consigne:"Fill in the gap with the passive or the correct relative pronoun.", consigneFr:"Complète avec le passif ou le bon pronom relatif.", items:[
             {p:"The wreck ___ by underwater robots in 2022.", a:"find, passif", r:["was found"], e:"Passif prétérit : was + participe passé."},
             {p:"Today, the ocean floor ___ by autonomous vehicles.", a:"map, passif présent", r:["is mapped"], e:"Passif présent : is + participe passé."},
             {p:"25,000 scans ___ to create the images.", a:"use, passif prétérit", r:["were used"], e:"Sujet pluriel → were."},
@@ -320,18 +320,18 @@ const ETUDES = {
             {q:"What is it?", r:"I suppose it is a colony created by English settlers who left England, maybe for religious reasons, to build a new society."} ]}
         ]},
         { titre:"Reading", icone:"🔍", activites: [
-          { type:"cherche", titre:"1. Find these words in the text", consigne:"Écris le mot anglais du texte. Quand il est juste, clique sur « Dans le texte » pour le voir.", mots:[
+          { type:"cherche", titre:"1. Find these words in the text", consigne:"Type the English word from the text. Once it's correct, click on « Dans le texte » to see it highlighted.", consigneFr:"Écris le mot anglais du texte. Quand il est juste, clique sur « Dans le texte » pour le voir.", mots:[
             ["un colon / des colons",["settlers","settler"]],["une étendue sauvage",["wilderness"]],["pieux, pieuse",["pious"]],["le culte",["worship"]],
             ["la foi",["faith"]],["un foyer / des foyers",["households","household"]],["la persécution",["persecution"]],["la survie",["survival"]],["purifier",["purify"]],["le commerce",["trade"]] ]},
-          { type:"clic", titre:"2. The environment", consigne:"Clique sur les adjectifs qui décrivent l'environnement que les puritains découvrent, puis vérifie.", cibles:["harsh","rocky","unfamiliar","challenging"], bonus:["difficult"],
+          { type:"clic", titre:"2. The environment", consigne:"Click on the adjectives describing the environment the Puritans discover, then check.", consigneFr:"Clique sur les adjectifs qui décrivent l'environnement que les puritains découvrent, puis vérifie.", cibles:["harsh","rocky","unfamiliar","challenging"], bonus:["difficult"],
             e:"harsh winters (des hivers rudes), rocky soil (un sol rocailleux), an unfamiliar environment (un environnement inconnu), challenging (difficile, éprouvant)." },
-          { type:"surligne", titre:"3. Highlight the key ideas", consigne:"Choisis une couleur puis clique sur les mots : en vert ce qui fait penser à la religion, en bleu aux difficultés de la vie, en violet à la place des femmes.", categories:[
+          { type:"surligne", titre:"3. Highlight the key ideas", consigne:"Pick a colour, then click on the words: green for anything related to religion, blue for the hardships of daily life, purple for the place of women.", consigneFr:"Choisis une couleur puis clique sur les mots : en vert ce qui fait penser à la religion, en bleu aux difficultés de la vie, en violet à la place des femmes.", categories:[
             {nom:"Religion", couleur:"#6f8f62", mots:["religious","convictions","Protestants","purify","Church","Catholicism","Bible-centered","worship","God","faith","persecution","pious","values"]},
             {nom:"Difficultés", couleur:"#5f7fa0", mots:["wilderness","harsh","winters","rocky","soil","unfamiliar","survival","challenging","difficult","survive","relied"]},
             {nom:"Femmes", couleur:"#8e6a96", mots:["women","gender","roles","pious","obedient","dedicated","families","excluded","households","children","power"]} ]}
         ]},
         { titre:"Post-reading", icone:"💬", activites: [
-          { type:"qcm", titre:"1. Right or wrong?", consigne:"Choisis la bonne réponse.", items:[
+          { type:"qcm", titre:"1. Right or wrong?", consigne:"Choose the correct answer.", consigneFr:"Choisis la bonne réponse.", items:[
             {q:"The Puritans wanted to purify the Church of England.", c:["Right","Wrong"], r:0, e:"« who wanted to “purify” the Church of England »."},
             {q:"The Puritans were Catholics.", c:["Right","Wrong"], r:1, e:"They were Protestants. They thought the Church had kept too many Catholic practices."},
             {q:"Salem was founded before the Massachusetts Bay Colony.", c:["Right","Wrong"], r:1, e:"The colony was established in 1629 and Salem became one of its first settlements."},
@@ -343,7 +343,7 @@ const ETUDES = {
             {q:"Why did the Puritans come to New England?", c:["To find gold","To escape religious persecution","To fight the Indigenous peoples"], r:1, e:"« to escape religious persecution in England »."},
             {q:"What did they believe?", c:["That God had chosen them to build a new society","That the King was always right","That women should lead the colony"], r:0, e:"« They believed God had chosen them to build a new society in the wilderness »."},
             {q:"What role did women play?", c:["They had a lot of political power","They maintained households and passed on religious values","They were judges"], r:1, e:"« women played vital roles in maintaining households and passing on religious values to their children »."} ]},
-          { type:"questions", titre:"3. Answer and quote the text", consigne:"Réponds en anglais et cite le texte pour justifier.", items:[
+          { type:"questions", titre:"3. Answer and quote the text", consigne:"Answer in English and quote the text to back up your answer.", consigneFr:"Réponds en anglais et cite le texte pour justifier.", items:[
             {q:"What is the difference between Puritans and Catholics?", r:"The Puritans were Protestants. They believed the Church of England “had retained too many practices from Roman Catholicism” and they wanted “a simpler, more Bible-centered form of worship”."},
             {q:"Why did the Puritans create the Massachusetts Bay Colony?", r:"They wanted “to escape religious persecution in England” and they believed “God had chosen them to build a new society in the wilderness”."},
             {q:"Where does the name “Salem” come from? Why is it interesting?", r:"It comes from the Hebrew word “shalom”, meaning peace. It is ironic because Salem later became famous for the violent witch trials of 1692."},
@@ -353,11 +353,11 @@ const ETUDES = {
         ]},
         { titre:"Grammar: obligation, interdiction & social pressure", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon", ids:["g-pression"] },
-          { type:"classe", titre:"1. Classify the expressions", consigne:"Range chaque expression dans la bonne colonne.", categories:["Obligation","Interdiction","Pression sociale"], items:[
+          { type:"classe", titre:"1. Classify the expressions", consigne:"Put each expression in the right column.", consigneFr:"Range chaque expression dans la bonne colonne.", categories:["Obligation","Interdiction","Pression sociale"], items:[
             ["must",0],["have to",0],["need to",0],["be required to",0],["be forced to",0],["be told to",0],
             ["mustn't",1],["can't",1],["be forbidden to",1],["be not allowed to",1],["be not permitted to",1],["shouldn't",1],
             ["should",2],["be expected to",2],["be pressured to",2],["be meant to",2],["be important to",2] ]},
-          { type:"trous", titre:"2. Talk about the text", consigne:"Complète avec la bonne forme au passé.", items:[
+          { type:"trous", titre:"2. Talk about the text", consigne:"Fill in the gap with the correct past form.", consigneFr:"Complète avec la bonne forme au passé.", items:[
             {p:"Puritan women ___ to be pious and obedient.", a:"expect, pression sociale", r:["were expected"], e:"be expected to au prétérit : were expected to."},
             {p:"Women ___ allowed to have leadership roles.", a:"be, négatif", r:["were not","weren't"], e:"Interdiction au passé : weren't allowed to."},
             {p:"The settlers ___ to rely on trade and fishing to survive.", a:"have, obligation", r:["had"], e:"Obligation au passé : had to."},
@@ -384,7 +384,7 @@ const ETUDES = {
       doc: { type:"image", src:"documents/salem/witch-trial-baker-1892.jpg", alt:"Lithographie : une jeune femme accusée de sorcellerie se tient debout dans un tribunal, face aux juges et à une foule effrayée.", legende:"Figure 1 · Lithograph representing a witch on trial in Salem, by Joseph E. Baker, c. 1892." },
       etapes: [
         { titre:"Before looking", icone:"🔮", activites: [
-          { type:"questions", titre:"What is a trial?", consigne:"Réponds en quelques mots, en anglais.", items:[
+          { type:"questions", titre:"What is a trial?", consigne:"Answer in a few words, in English.", consigneFr:"Réponds en quelques mots, en anglais.", items:[
             {q:"What is a trial? What happens there?", r:"A trial is a meeting in a court where judges decide if an accused person is guilty or innocent. Lawyers speak, witnesses testify and the judge gives a sentence."},
             {q:"Who takes part in a trial?", r:"The judge, the jury, the accused, the lawyers (the defence and the prosecution), the witnesses and sometimes a crowd."} ]}
         ]},
@@ -393,7 +393,7 @@ const ETUDES = {
             ["courtroom","A place where trials happen"],["accused","Someone who is on trial"],["judge","The person who decides guilt or innocence"],["crowd","People gathered together in one place"],
             ["fearful","Very scared"],["shouting","Speaking loudly, often in panic or anger"],["collapsed","Fallen to the ground, unable to stand"],["shackles","Metal restraints used to limit a person's movements"],
             ["light beam","A strong ray of light coming from above"],["chaos","Disorder, confusion, no control"] ]},
-          { type:"image", titre:"2. Find them in the picture", consigne:"Choisis un mot, puis clique sur l'image à l'endroit qui correspond.", src:"documents/salem/witch-trial-baker-1892.jpg", alt:"La lithographie du procès", cibles:[
+          { type:"image", titre:"2. Find them in the picture", consigne:"Select a word, then click on the matching spot in the picture.", consigneFr:"Choisis un mot, puis clique sur l'image à l'endroit qui correspond.", src:"documents/salem/witch-trial-baker-1892.jpg", alt:"La lithographie du procès", cibles:[
             {nom:"the judges", zone:[2,8,30,52]}, {nom:"the accused", zone:[62,20,82,58]}, {nom:"the light beam", zone:[42,4,64,42]},
             {nom:"the collapsed man", zone:[32,80,75,99]}, {nom:"the guards", zone:[80,18,100,92]}, {nom:"the shackles", zone:[36,30,47,42]}, {nom:"the crowd", zone:[40,32,72,65]} ]}
         ]},
@@ -411,26 +411,26 @@ const ETUDES = {
             {q:"What details show fear or violence?", r:"The raised hands, the open mouths, the collapsed man, the shackles in the air and the guards with spears and swords."},
             {q:"What does the image suggest about justice in Salem?", r:"It suggests that justice was based on fear and chaos, not on facts or real evidence."},
             {q:"Does the image make you think the trial is fair or unfair? What is it based on?", r:"I think it is unfair because the crowd is in panic, the woman is alone against everybody and nobody seems to listen to her."} ]},
-          { type:"questions", titre:"3. Present the document", consigne:"Présente le document en 4 ou 5 phrases (nature, auteur, date, ce que l'on voit, le message).", items:[
+          { type:"questions", titre:"3. Present the document", consigne:"Introduce the document in 4 or 5 sentences (type, author, date, what you can see, the message).", consigneFr:"Présente le document en 4 ou 5 phrases (nature, auteur, date, ce que l'on voit, le message).", items:[
             {q:"Present the document.", r:"This document is a lithograph by Joseph E. Baker, made around 1892. It represents a witch trial in Salem in 1692. In the foreground, a young woman is standing with her arms raised and a man has collapsed on the floor. In the background, there are judges, a fearful crowd and guards. The artist shows that the trials were based on fear and hysteria."} ]}
         ]},
         { titre:"Grammar & pronunciation", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon : exprimer son opinion", ids:["g-opinion","g-decrire"] },
-          { type:"trous", titre:"Give your opinion about the picture", consigne:"Complète avec le mot qui manque.", items:[
+          { type:"trous", titre:"Give your opinion about the picture", consigne:"Fill in the missing word.", consigneFr:"Complète avec le mot qui manque.", items:[
             {p:"In my ___, the trial is unfair.", a:"opinion / avis", r:["opinion","view"], e:"In my opinion / In my view = à mon avis."},
             {p:"I ___ that the woman is innocent.", a:"croire", r:["believe","think"], e:"I believe that… = je crois que…"},
             {p:"It ___ to me that the judges are afraid.", a:"sembler", r:["seems"], e:"It seems to me that… = il me semble que…"},
             {p:"In the ___, there is a collapsed man.", a:"premier plan", r:["foreground"], e:"in the foreground = au premier plan ; in the background = à l'arrière-plan."},
             {p:"The woman ___ to be praying.", a:"sembler", r:["seems","appears"], e:"She seems to… = elle semble…"},
             {p:"I'm ___ that this trial is based on fear.", a:"convaincu", r:["convinced","sure"], e:"I'm convinced that… = je suis convaincu(e) que…"} ]},
-          { type:"phono", titre:"Pronunciation: the schwa /ə/", consigne:"Écoute chaque mot (🔊) et clique sur la ou les syllabes prononcées /ə/ (un « e » très court et neutre).", mots:[
+          { type:"phono", titre:"Pronunciation: the schwa /ə/", consigne:"Listen to each word (🔊) and click on the syllable(s) pronounced /ə/ (a very short, neutral « e » sound).", consigneFr:"Écoute chaque mot (🔊) et clique sur la ou les syllabes prononcées /ə/ (un « e » très court et neutre).", mots:[
             {mot:"accused", syll:["ac","cused"], schwa:[0]}, {mot:"witness", syll:["wit","ness"], schwa:[1]},
             {mot:"innocent", syll:["in","no","cent"], schwa:[1,2]}, {mot:"evidence", syll:["e","vi","dence"], schwa:[2]},
             {mot:"Salem", syll:["Sa","lem"], schwa:[1]}, {mot:"Puritan", syll:["Pu","ri","tan"], schwa:[2]},
             {mot:"America", syll:["A","me","ri","ca"], schwa:[0,3]} ]}
         ]},
         { titre:"Writing", icone:"🖊️", activites: [
-          { type:"redaction", titre:"Choose one creative subject", consigne:"Choisis un sujet, écris ton texte puis présente-le à la classe.", mots:"80 à 120 mots",
+          { type:"redaction", titre:"Choose one creative subject", consigne:"Choose a topic, write your text, then present it to the class.", consigneFr:"Choisis un sujet, écris ton texte puis présente-le à la classe.", mots:"80 à 120 mots",
             choix:[
               {titre:"⚖️ You are the JUDGE", sujet:"Write a short speech explaining why the person in the image is guilty.", amorces:["This woman stands before us and…","Her actions have caused…","The people of Salem are…","Such behaviour shows…","Therefore, I declare…"]},
               {titre:"🙏 You are the ACCUSED", sujet:"Write a plea explaining why you are innocent.", amorces:["I am innocent because…","I only raised my arms to…","The fear in this room comes from…","I am a simple woman who…","I beg you to…"]} ],
@@ -449,7 +449,7 @@ const ETUDES = {
       intro: "Comment tout a commencé, comment la peur s'est répandue et comment les procès ont pris fin.",
       vocab: "🕰️ Doc 3 · A chronology of events",
       traceEcrite: { titre:"La frise chronologique des procès de Salem", texte:"Voici la trace écrite à garder : la frise complète, de janvier 1692 à 1711. Télécharge-la ou imprime-la pour la coller dans ton cahier.", pdf:"documents/salem/frise-salem-witch-trials.pdf", apercu:"documents/salem/frise-salem-apercu.jpg" },
-      doc: { type:"cartes", consigne:"Voici les 8 événements de la chronologie, dans le désordre. Lis-les attentivement.",
+      doc: { type:"cartes", consigne:"Here are the 8 events of the timeline, in random order. Read them carefully.", consigneFr:"Voici les 8 événements de la chronologie, dans le désordre. Lis-les attentivement.",
         ordreAffiche:[4,0,6,2,7,1,5,3],
         cartes:[
           "Two young cousins, Betty Parris and Abigail Williams, began having violent fits. They screamed, convulsed, and claimed to see spirits.",
@@ -462,12 +462,12 @@ const ETUDES = {
           "The government officially cleared many names and offered compensation to families. The Trials later became a symbol of mass hysteria, injustice, and the dangers of fear-driven societies." ] },
       etapes: [
         { titre:"Imagine!", icone:"🔮", activites: [
-          { type:"questions", titre:"Make hypotheses", consigne:"Avant de lire : comment les procès ont-ils commencé et fini ? Combien de temps ont-ils duré ?", items:[
+          { type:"questions", titre:"Make hypotheses", consigne:"Before reading: how do you think the trials began and ended? How long did they last?", consigneFr:"Avant de lire : comment les procès ont-ils commencé et fini ? Combien de temps ont-ils duré ?", items:[
             {q:"How did it start?", r:"I think it started with young girls who behaved strangely and accused other people of witchcraft."},
             {q:"How did it end? For how long?", r:"I suppose it ended when important people were accused. The trials lasted about one year, from 1692 to 1693."} ]}
         ]},
         { titre:"Reading", icone:"🔍", activites: [
-          { type:"ordre", titre:"1. Put the events in the right order", consigne:"Utilise les flèches ▲▼ pour remettre les 8 événements dans l'ordre, puis vérifie.", items:[
+          { type:"ordre", titre:"1. Put the events in the right order", consigne:"Use the ▲▼ arrows to put the 8 events back in order, then check.", consigneFr:"Utilise les flèches ▲▼ pour remettre les 8 événements dans l'ordre, puis vérifie.", items:[
             "Betty Parris and Abigail Williams began having violent fits.",
             "A local doctor suggested they were under an “evil hand.”",
             "Under pressure, the girls accused Tituba, Sarah Good and Sarah Osborne.",
@@ -480,11 +480,11 @@ const ETUDES = {
             ["Betty Parris","One of the two young cousins who began having fits"],["Abigail Williams","Betty's cousin, one of the first accusers"],
             ["Tituba","Betty's slave, one of the first accused"],["Sarah Good","A poor beggar accused of witchcraft"],
             ["Sarah Osborne","An elderly woman who did not attend church regularly"],["William Phips","The governor who dissolved the special court"] ]},
-          { type:"cherche", titre:"3. Find these words in the text", consigne:"Retrouve dans les cartes le mot anglais qui correspond.", mots:[
+          { type:"cherche", titre:"3. Find these words in the text", consigne:"Find the matching English word in the cards.", consigneFr:"Retrouve dans les cartes le mot anglais qui correspond.", mots:[
             ["des crises",["fits"]],["avoir des convulsions (prétérit)",["convulsed"]],["une mendiante",["beggar"]],["âgée",["elderly"]],
             ["condamné (en justice)",["convicted"]],["s'est répandue",["spread"]],["qui a son franc-parler",["outspoken"]],["exécutés",["executed"]],
             ["a dissous",["dissolved"]],["un dédommagement",["compensation"]],["l'hystérie collective",["mass hysteria"]],["une injustice",["injustice"]] ]},
-          { type:"surligne", titre:"4. Victims and causes", consigne:"En rouge, surligne les mots qui désignent les victimes ; en bleu, ceux qui expliquent pourquoi les procès ont eu lieu.", categories:[
+          { type:"surligne", titre:"4. Victims and causes", consigne:"Highlight in red the words referring to the victims, and in blue those explaining why the trials took place.", consigneFr:"En rouge, surligne les mots qui désignent les victimes ; en bleu, ceux qui expliquent pourquoi les procès ont eu lieu.", categories:[
             {nom:"Victimes", couleur:"#b8665a", mots:["Tituba","Sarah","Good","Osborne","beggar","elderly","slave","women","outspoken","marginal","executed","wife"]},
             {nom:"Causes", couleur:"#5f7fa0", mots:["fits","evil","pressure","spectral","evidence","fear","spread","save","hysteria"]} ]}
         ]},
@@ -502,20 +502,20 @@ const ETUDES = {
         ]},
         { titre:"Grammar & pronunciation", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon : cause et conséquence", ids:["g-cause"] },
-          { type:"trous", titre:"1. Link the events", consigne:"Complète avec un mot de liaison (because, because of, so, therefore, as a result…).", items:[
+          { type:"trous", titre:"1. Link the events", consigne:"Fill in the gap with a linking word (because, because of, so, therefore, as a result…).", consigneFr:"Complète avec un mot de liaison (because, because of, so, therefore, as a result…).", items:[
             {p:"The girls had violent fits, ___ a doctor suggested they were under an evil hand.", a:"conséquence", r:["so","therefore","as a result","consequently","and so"], e:"Conséquence → so, therefore…"},
             {p:"Many innocent people were convicted ___ spectral evidence.", a:"cause + nom", r:["because of"], e:"because of + nom."},
             {p:"Other girls accused people ___ they wanted to save their lives.", a:"cause + phrase", r:["because","as","since"], e:"because + phrase."},
             {p:"Fear spread quickly. ___, 200 people were accused.", a:"conséquence, début de phrase", r:["as a result","therefore","consequently"], e:"En début de phrase : As a result, / Therefore, / Consequently,"},
             {p:"___ his wife was accused, the governor dissolved the court.", a:"cause, début de phrase", r:["as","since","because"], e:"As + phrase = comme (cause)."},
             {p:"There was no real evidence; ___, the trials are seen as a terrible injustice.", a:"conséquence", r:["therefore","as a result","consequently","so"], e:"therefore = par conséquent."} ]},
-          { type:"trous", titre:"2. The past (prétérit & passif)", consigne:"Mets le verbe à la bonne forme.", items:[
+          { type:"trous", titre:"2. The past (prétérit & passif)", consigne:"Put the verb in the correct form.", consigneFr:"Mets le verbe à la bonne forme.", items:[
             {p:"In January 1692, two girls ___ having violent fits.", a:"begin", r:["began"], e:"begin → began."},
             {p:"Fear ___ quickly in the village.", a:"spread", r:["spread"], e:"spread → spread (même forme)."},
             {p:"Twenty people ___ in 1692.", a:"execute, passif", r:["were executed"], e:"Passif au prétérit : were + participe passé."},
             {p:"Tituba ___ of witchcraft.", a:"accuse, passif", r:["was accused"], e:"was accused of = a été accusée de."},
             {p:"Spectral evidence ___ no longer accepted after October 1692.", a:"be", r:["was"], e:"be au prétérit, singulier : was."} ]},
-          { type:"phono", titre:"Pronunciation: the schwa /ə/", consigne:"Écoute chaque mot (🔊) et clique sur la ou les syllabes prononcées /ə/.", mots:[
+          { type:"phono", titre:"Pronunciation: the schwa /ə/", consigne:"Listen to each word (🔊) and click on the syllable(s) pronounced /ə/.", consigneFr:"Écoute chaque mot (🔊) et clique sur la ou les syllabes prononcées /ə/.", mots:[
             {mot:"settlement", syll:["set","tle","ment"], schwa:[1,2]}, {mot:"Massachusetts", syll:["Mas","sa","chu","setts"], schwa:[1]},
             {mot:"governor", syll:["go","ver","nor"], schwa:[1,2]}, {mot:"colony", syll:["co","lo","ny"], schwa:[1]},
             {mot:"pressure", syll:["pres","sure"], schwa:[1]}, {mot:"persecution", syll:["per","se","cu","tion"], schwa:[3]} ]}
@@ -539,30 +539,30 @@ const ETUDES = {
       doc: { type:"video", src:"https://ladigitale.dev/digiview/#/v/0b858b7c1948955c", alt:"Vidéo Viator : History and Haunting Walking Tour of Salem, Massachusetts", legende:"Regarde la vidéo trois fois : une première fois sans rien noter, puis deux fois en prenant des notes pour les activités." },
       etapes: [
         { titre:"Look and react!", icone:"🔮", activites: [
-          { type:"questions", titre:"What is Salem today?", consigne:"Avant de regarder : que sais-tu de Salem aujourd'hui ? Fais des hypothèses.", items:[
+          { type:"questions", titre:"What is Salem today?", consigne:"Before watching: what do you know about Salem today? Make some hypotheses.", consigneFr:"Avant de regarder : que sais-tu de Salem aujourd'hui ? Fais des hypothèses.", items:[
             {q:"What is Salem today? What can tourists do there?", r:"Salem is a small town in Massachusetts which is very touristic. People come to visit museums, memorials and cemeteries, to take ghost tours and to celebrate Halloween."},
             {q:"Why do you think so many tourists go to Salem in October?", r:"I think they go there for Halloween, because Salem is famous for its witches."} ]},
-          { type:"relie", titre:"Words you will need", consigne:"Relie chaque mot à sa définition.", paires:[
+          { type:"relie", titre:"Words you will need", consigne:"Match each word with its definition.", consigneFr:"Relie chaque mot à sa définition.", paires:[
             ["a walking tour","A visit of a town on foot, with a guide"],["a tour guide","The person who shows tourists around"],["haunted","Visited by ghosts"],
             ["a legend","An old story that may not be true"],["spooky","Strange and a bit frightening"],["a memorial","A place built to remember people who died"],
             ["a souvenir shop","A shop where tourists buy objects to remember their trip"],["accurate","Correct, true to the facts"] ]}
         ]},
         { titre:"Listening", icone:"🎧", activites: [
-          { type:"questions", titre:"1. First listening: what is the video about?", consigne:"Première écoute, sans prendre de notes. Puis réponds.", items:[
+          { type:"questions", titre:"1. First listening: what is the video about?", consigne:"First viewing: don't take any notes. Then answer.", consigneFr:"Première écoute, sans prendre de notes. Puis réponds.", items:[
             {q:"What kind of document is it?", r:"It's a promotional video (an advertisement) for a guided walking tour of Salem, sold on Viator, a website that sells tours and activities."},
             {q:"What is the video about?", r:"It presents a tour that mixes the real history of the 1692 witch trials with ghost stories and haunted places."},
             {q:"Who is the video for?", r:"It is for tourists who want to visit Salem and book a tour."} ]},
-          { type:"questions", titre:"2. Second listening: take notes", consigne:"Deuxième écoute : note ce que tu entends et ce que tu vois. Trouve toi-même les catégories, puis compare avec la proposition.", items:[
+          { type:"questions", titre:"2. Second listening: take notes", consigne:"Second viewing: write down what you hear and what you see. Come up with your own categories, then compare with the suggested answer.", consigneFr:"Deuxième écoute : note ce que tu entends et ce que tu vois. Trouve toi-même les catégories, puis compare avec la proposition.", items:[
             {q:"Places you can see or visit", r:"Proposition de catégorie : PLACES (cemetery, houses, streets, memorial…)."},
             {q:"Facts about the history of the trials", r:"Proposition de catégorie : HISTORY (1692, the trials, the accused, the judges…)."},
             {q:"Ghosts, legends and haunted places", r:"Proposition de catégorie : HAUNTING / ENTERTAINMENT (ghost stories, spooky places, legends…)."},
             {q:"Practical information for tourists", r:"Proposition de catégorie : TOURISM (the guide, the length of the tour, the price, how to book…)."} ]},
-          { type:"classe", titre:"3. History or entertainment?", consigne:"Range chaque élément : est-ce de l'histoire, ou du divertissement pour touristes ?", categories:["History","Entertainment"], items:[
+          { type:"classe", titre:"3. History or entertainment?", consigne:"Sort each element: is it history, or entertainment for tourists?", consigneFr:"Range chaque élément : est-ce de l'histoire, ou du divertissement pour touristes ?", categories:["History","Entertainment"], items:[
             ["the 1692 witch trials",0],["the names of the victims",0],["the judges and the court",0],["a memorial to the victims",0],["Puritan houses",0],["spectral evidence",0],
             ["ghost stories",1],["haunted houses",1],["witch costumes",1],["souvenir shops",1],["spooky legends",1],["Halloween parties",1] ]}
         ]},
         { titre:"Think about it", icone:"💬", activites: [
-          { type:"qcm", titre:"1. What do you think?", consigne:"Il n'y a pas toujours une seule bonne réponse : lis bien l'explication.", items:[
+          { type:"qcm", titre:"1. What do you think?", consigne:"There isn't always one single right answer: read the explanation carefully.", consigneFr:"Il n'y a pas toujours une seule bonne réponse : lis bien l'explication.", items:[
             {q:"What is the main goal of a video like this one?", c:["To teach history in a neutral way","To make people want to book a tour","To judge the victims"], r:1, e:"It's a promotional video: its goal is to attract tourists, even if it also gives some history."},
             {q:"The victims of 1692 were…", c:["real witches","innocent people accused because of fear","actors"], r:1, e:"They were innocent people: the trials were based on fear and spectral evidence."},
             {q:"Mixing history and ghost stories can…", c:["make history more attractive but less accurate","make history more accurate","have no effect"], r:0, e:"It can attract people to history, but it can also distort the facts."} ]},
@@ -572,7 +572,7 @@ const ETUDES = {
         ]},
         { titre:"Grammar: debating", icone:"✏️", activites: [
           { type:"grammaire", titre:"La leçon : donner son avis et débattre", ids:["g-opinion","g-debat"] },
-          { type:"trous", titre:"Build your arguments", consigne:"Complète avec le mot qui manque.", items:[
+          { type:"trous", titre:"Build your arguments", consigne:"Fill in the missing word.", consigneFr:"Complète avec le mot qui manque.", items:[
             {p:"On the one hand, tourism helps people learn history. On the ___ hand, it can be disrespectful.", a:"d'un autre côté", r:["other"], e:"On the one hand… on the other hand…"},
             {p:"I see your ___, but I disagree.", a:"point de vue", r:["point"], e:"I see your point, but… = je comprends ton point de vue, mais…"},
             {p:"I ___ with you: it's a good way to remember the victims.", a:"être d'accord", r:["agree"], e:"I agree with you. (sans « am » !)"},
@@ -581,7 +581,7 @@ const ETUDES = {
             {p:"___ my view, ghost tours are disrespectful.", a:"à mon avis", r:["in"], e:"In my view = à mon avis."} ]}
         ]},
         { titre:"Debate", icone:"🖊️", activites: [
-          { type:"redaction", titre:"Is it acceptable to turn history into entertainment?", consigne:"Choisis ton camp et prépare tes arguments pour le débat en classe. Tu peux prendre d'autres exemples : le Titanic, la Révolution française…", mots:"80 à 120 mots",
+          { type:"redaction", titre:"Is it acceptable to turn history into entertainment?", consigne:"Pick a side and prepare your arguments for the class debate. Feel free to use other examples: the Titanic, the French Revolution…", consigneFr:"Choisis ton camp et prépare tes arguments pour le débat en classe. Tu peux prendre d'autres exemples : le Titanic, la Révolution française…", mots:"80 à 120 mots",
             choix:[
               {titre:"👍 Yes, it is acceptable", sujet:"Explain why turning history into entertainment can be a good thing.", amorces:["Firstly,…","Thanks to tourism, people…","It helps young people…","Moreover,…","For example, the Titanic…","To conclude,…"]},
               {titre:"👎 No, it isn't", sujet:"Explain why turning history into entertainment can be a problem.", amorces:["Firstly,…","The victims were…","It is disrespectful because…","Moreover, companies make money out of…","However,…","To conclude,…"]} ],

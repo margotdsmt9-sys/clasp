@@ -543,3 +543,21 @@ body.p-accueil main,body.p-accueil footer{position:relative;z-index:1}
 body.p-accueil header{z-index:20}
 @media(max-width:1000px){.accueil-trio{grid-template-columns:1fr 1fr}.accueil-trio .wotd{grid-column:1/-1}}
 @media(max-width:760px){.accueil-trio{grid-template-columns:1fr}}
+/* Page « Comment utiliser Clasp » */
+.aide-intro{font-size:1.1rem;max-width:760px}
+.aide-etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+.aide-etape{position:relative;margin:0;padding-top:1.6rem}
+.aide-etape h3{margin:.2rem 0 .5rem;color:#5a3a26}
+.aide-num{position:absolute;top:-.8rem;left:1.1rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fffaf3;background:linear-gradient(135deg,var(--brun),#6b4532);box-shadow:0 4px 10px rgba(107,69,50,.3)}
+.aide-couleurs{display:flex;flex-wrap:wrap;gap:.4rem}
+.pastille{font-size:.82rem;font-weight:700;color:#fff;background:var(--c);padding:.2rem .65rem;border-radius:999px}
+.aide-attention{margin-top:1.4rem;border-left:5px solid #c0652f;background:linear-gradient(rgba(192,101,47,.1),rgba(192,101,47,.1)),rgba(255,255,255,.6)}
+.aide-parents ul{margin:.4rem 0 0;padding-left:1.2rem;color:var(--texte-doux)}
+.aide-parents li{margin:.35rem 0}
+.aide-fin{text-align:center;margin-top:1.6rem}
+/* Liens d'aide discrets */
+footer .lien-aide{color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
+footer .lien-aide:hover{opacity:1}
+.aide-ligne{text-align:right;margin:.3rem .4rem 0;font-size:.82rem}
+.aide-ligne a{color:var(--texte-doux);opacity:.7;text-decoration:none}
+.aide-ligne a:hover{opacity:1;text-decoration:underline}
